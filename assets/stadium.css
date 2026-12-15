@@ -33,3 +33,13 @@
 @keyframes shine{0%,100%{opacity:0}50%{opacity:1}to{transform:rotate(0)}}
 @media(max-width:600px){article .stadium{width:calc(100% + 30px);margin:-15px -15px 16px;height:88px}.brand img{width:38px}.hero{padding:32px 0}}
 @media(prefers-reduced-motion:reduce){.kong-intro,.kong-intro *,.kong-intro:before,.kong-intro:after{animation:none!important}.crest svg{display:none}}
+.kong-night{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#073b27,#010a08)}
+.kong-night:before{content:"";position:absolute;inset:-4%;background:url(icon.png) center 29%/cover;opacity:.28;animation:kongPan 16s ease-in-out infinite alternate}
+.kong-night:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00100b22,#020d0ac9),repeating-conic-gradient(from 15deg at 0 0,transparent 0 10deg,#71ffad14 13deg,transparent 17deg 30deg);animation:kongLight 7s ease-in-out infinite alternate}
+.kong-night i{position:absolute;bottom:-10px;left:var(--x);width:3px;height:3px;border-radius:50%;background:var(--glow);box-shadow:0 0 9px 2px var(--glow);animation:kongDust var(--speed) linear var(--delay) infinite}
+@keyframes kongPan{to{transform:scale(1.06) translateY(-2%);filter:brightness(1.35)}}
+@keyframes kongLight{to{transform:skewX(-12deg) scale(1.3);opacity:.55}}
+@keyframes kongDust{0%,100%{opacity:0}30%,65%{opacity:.7}to{transform:translate(11vw,-104vh)}}
+body:has(.hero){isolation:isolate}
+body:has(.hero) .kong-night:before{opacity:.18}
+@media(prefers-reduced-motion:reduce){.kong-night:before,.kong-night:after{animation:none}.kong-night i{display:none}}

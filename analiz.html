@@ -10,31 +10,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=202612152031">
-<style>:root{--acc:#b2fa51;--acc2:#71ac37;--bg:#090d11;--panel:#12191f} #title:before{content:"";} .top{flex-wrap:wrap}</style><link rel="preload" as="image" href="assets/icon.png"><link rel="stylesheet" href="assets/stadium.css"><script defer src="assets/stadium.js"></script><link rel="icon" href="assets/icon.png"></head>
+<link rel="preload" as="image" href="assets/icon.png"><link rel="stylesheet" href="assets/stadium.css?v=5"><script defer src="assets/stadium.js?v=5"></script><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="assets/arena.css"></head>
 <body>
 <div class="loader"><i id="loadbar"></i></div>
-<div class="app">
-  <aside class="side">
-    <a href="./" class="brand" style="text-decoration:none;color:inherit"><img width="38" src="assets/icon.png" alt=""><div><b>BET KONG</b><small>BET365 ARŞİVİ</small></div></a>
-    <button class="stadium" aria-label="BET KONG açılışını tekrar oynat"><span>▶ &nbsp; Açılışı izle</span></button><nav class="nav" id="nav"></nav>
-    <div class="foot">18+ · İstatistik platformu<br>Yalnızca araştırma amaçlıdır. Geçmiş sonuçlar geleceği garanti etmez.</div>
-  </aside>
-  <main>
-    <div class="top"><a href="./" style="color:var(--acc);text-decoration:none"><img src="assets/icon.png" alt="" width="40" style="vertical-align:middle;border-radius:28%"> Ana sayfa</a>
-      <div><h1 id="title">Panel</h1><div class="sub" id="subtitle"></div></div>
-      <div class="spacer"></div>
-      <div class="seg booksel" id="bookbar" data-keep></div>
-      <span class="pill" id="status"><span class="dot"></span><span>Yükleniyor…</span></span>
-    </div>
-    <section id="view"></section>
-  </main>
-</div>
-<nav class="bnav" id="bnav"></nav>
+<header class="arena">
+<div class="rail"><a href="./" class="brand"><img src="assets/icon.png" alt=""><div>BET <em>KONG</em><small>BET365 ARŞİVİ</small></div></a>
+<nav id="nav" aria-label="Analiz bölümleri"></nav>
+<span class="pill" id="status"><span class="dot"></span><span>Yükleniyor…</span></span></div>
+</header>
+<main>
+<section class="billboard">
+<div><h1 id="title">BET KONG</h1><div id="subtitle"></div></div>
+<button class="stadium" aria-label="Açılışı tekrar oynat"><span>▶ Açılışı izle</span></button>
+</section>
+<div class="provider"><b>Oran kaynağı</b><div class="seg booksel" id="bookbar" data-keep></div></div>
+<section id="view"></section>
+<footer>18+ · Geçmiş sonuçlar geleceği garanti etmez.</footer>
+</main>
 <div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
 <script src="assets/surprise.js?v=202612152031"></script>
-<script src="assets/analysis.js?v=202612152031"></script>
-<script src="assets/desk.js?v=202612152031"></script>
-<script src="assets/app.js?v=202612152031"></script>
+<script src="assets/app.js?v=202612152210"></script>
 </body>
 </html>
+
+
 

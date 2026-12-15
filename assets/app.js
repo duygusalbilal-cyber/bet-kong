@@ -243,7 +243,7 @@ function filterBar(onChange) {
   const lgs = DB.leagues.filter(l => l.n).sort((a, b) => (a.country + a.name).localeCompare(b.country + b.name, 'tr'));
   const el = document.createElement('div'); el.className = 'card'; el.style.marginBottom = '14px';
   el.innerHTML = `<h3>Filtreler <span class="tag">${G.leagues.length ? G.leagues.length + ' lig' : 'Tüm ligler'}</span></h3>
-    <div class="chips" id="fl">${lgs.map(l => `<span class="chip ${G.leagues.includes(l.code) ? 'on' : ''}" data-c="${esc(l.code)}">${esc(l.country)} ${esc(l.name)}<small>${NF(l.n)}</small></span>`).join('')}</div>
+    <details class="league-picker"><summary>Lig ve kupa seç</summary><input type="search" class="sel" placeholder="Ülke veya lig ara" aria-label="Ülke veya lig ara"><div class="chips" id="fl">${lgs.map(l => `<span class="chip ${G.leagues.includes(l.code) ? 'on' : ''}" data-c="${esc(l.code)}">${esc(l.country)} ${esc(l.name)}<small>${NF(l.n)}</small></span>`).join('')}</div><p hidden>Lig bulunamadı.</p></details>
     <div class="row" style="margin-top:12px">
       <div class="fld"><label>Sezon başı (yıl)</label><div class="rng"><input id="fy1" inputmode="numeric" value="${G.y1 > ymin ? G.y1 : ymin}"><span>–</span><input id="fy2" inputmode="numeric" value="${G.y2 < ymax ? G.y2 : ymax}"></div></div>
       <div class="fld" style="min-width:160px"><label>Takım (opsiyonel)</label><input id="ftm" placeholder="ör. Galatasaray" value="${esc(G.team)}"></div>
@@ -252,6 +252,15 @@ function filterBar(onChange) {
     </div>`;
   el.querySelector('#frel').value = G.minRel;
   const commit = () => { ls.set('G', G); onChange(); };
+  el.querySelector('.league-picker input').oninput = e => {
+    const query=fold(e.target.value);
+    let count=0;
+    for(const item of el.querySelectorAll('#fl .chip')){
+      item.hidden=!fold(item.firstChild.textContent).includes(query);
+      if(!item.hidden)count++;
+    }
+    el.querySelector('.league-picker p').hidden=count>0;
+  };
   el.querySelector('#fl').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; const code = c.dataset.c; G.leagues = G.leagues.includes(code) ? G.leagues.filter(x => x !== code) : [...G.leagues, code]; c.classList.toggle('on'); el.querySelector('h3 .tag').textContent = G.leagues.length ? G.leagues.length + ' lig' : 'Tüm ligler'; commit(); };
   el.querySelector('#fy1').onchange = e => { G.y1 = +e.target.value || 0; commit(); };
   el.querySelector('#fy2').onchange = e => { G.y2 = +e.target.value || 9999; commit(); };
@@ -363,31 +372,23 @@ const ICON = {
   src: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6M8 8h4"/></svg>',
 };
 const VIEWS = [
-  { id: 'desk', t: 'Oran masası', sub: 'Futbol  /  Tarihsel oran masası', ic: 'dash', short: 'Masa' },
-  { id: 'surprise', t: 'Sürpriz İY/MS', sub: 'Bet365 · Bugün ve yarın · Türkiye saati', ic:'move', short:'Sürpriz' },
-  { id: 'form', t: 'Takım karşılaştır', sub: 'Form · gol dağılımı · karşılıklı gol · ikili geçmiş', ic:'stats', short:'Form' },
-  { id: 'tracks', t: 'Bet365 zaman çizgisi', sub: 'Maç öncesi • 2018–2026 • bağımsız tarihsel kayıtlar', ic:'move', short:'Zaman' },
-  { id: 'multi', t: 'Çoklu analiz', sub: 'Aynı tarih sınırı ile farklı oran gruplarını karşılaştır', ic:'search', short:'Çoklu' },
-  { id: 'toto', t: '15 maç hesabı', sub: 'Tam sistem dağılımı · elle girilen sonuçlar', ic:'tools', short:'15 maç' },
-  { id: 'guide', t: 'Yöntem ve sözlük', sub: 'Kaynaklar, örneklem ve sınırlamalar', ic:'data', short:'Rehber' },
-  { id: 'lab', t: 'Hesaplayıcılar', sub: 'Marj, olasılık, oran değişimi ve Poisson skor modeli', ic: 'stats', short: 'Hesap' },
-  { id: 'today', t: 'Bugünün Maçları', sub: 'Günlük bülten ve benzer geçmiş maçlar', ic: 'today', short: 'Bugün' },
-  { id: 'tools', t: 'Araçlar', sub: 'Güvenilir maçlar, oran hareketi arama, takım & karşılaşma, tahmin günlüğü', ic: 'tools', short: 'Araçlar' },
-  { id: 'manual', t: 'Oran Gir', sub: 'Oranları seç → birebir aynı oranlarla açılmış geçmiş maçlar', ic: 'search', short: 'Oran Gir' },
-  { id: 'dash', t: 'Panel', sub: 'Veritabanı özeti ve kapsam', ic: 'dash', short: 'Panel' },
-  { id: 'search', t: 'Benzer Oranlar', sub: 'Oran aralığına uyan geçmiş maçlar ve sonuç dağılımı', ic: 'search', short: 'Ara' },
-  { id: 'move', t: 'Oran Hareketi', sub: 'Açılış (erken) → kapanış değişimi ve sonuç ilişkisi', ic: 'move', short: 'Hareket' },
-  { id: 'stats', t: 'Analiz Merkezi', sub: 'Lig, sezon, oran bandı ve takım istatistikleri', ic: 'stats', short: 'Analiz' },
-  { id: 'data', t: 'Veri Merkezi', sub: 'Kapsam, içe aktarma, mükerrer ve eksik veri kontrolü', ic: 'data', short: 'Veri' },
-  { id: 'src', t: 'Kaynak Araştırması', sub: 'İncelenen ücretsiz ve ücretli kaynaklar', ic: 'src', short: 'Kaynak' },
+ {id:'today',t:'Bugünün Maçları',short:'Bugün',ic:'today',sub:'Günün bülteninden bir maç seç ve geçmiş sonuçlarla karşılaştır.'},
+ {id:'surprise',t:'Sürpriz İY/MS',short:'Sürpriz',ic:'tools',sub:'İlk yarı ve maç sonucu değişen karşılaşmaları incele.'},
+ {id:'manual',t:'Oran Gir',short:'Oran Gir',ic:'stats',sub:'Elindeki oranları gir ve arşivdeki eşleşmeleri bul.'},
+ {id:'search',t:'Benzer Oranlar',short:'Benzer',ic:'search',sub:'Oran aralıklarına göre geçmiş maçları ve skor dağılımını keşfet.'},
+ {id:'move',t:'Oran Hareketi',short:'Hareket',ic:'move',sub:'Erken ve kapanış fiyatlarını karşılaştır, favorinin nasıl değiştiğini gör.'}
 ];
-/** Menüde gösterilmeyen sekmeler (kod duruyor; geri açmak için listeden çıkarmak yeterli) */
-const HIDDEN = ['src'];
-let VIEW = (location.hash || '#desk').slice(1); if (HIDDEN.includes(VIEW)) VIEW = 'today'; if (!VIEWS.find(v => v.id === VIEW)) VIEW = 'today';
-function nav() {
-  const mk = small => VIEWS.filter(v => !HIDDEN.includes(v.id)).map(v => `<button data-v="${v.id}" class="${v.id === VIEW ? 'on' : ''}">${ICON[v.ic]}${small ? v.short : v.t}</button>`).join('');
-  $('#nav').innerHTML = mk(false); $('#bnav').innerHTML = mk(true);
-  for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => { VIEW = b.dataset.v; location.hash = VIEW; render(); window.scrollTo(0, 0); };
+function route(){
+ const id=location.hash.slice(1);
+ if(VIEWS.some(x=>x.id===id))return id;
+ const fallback=id==='tracks'?'move':'today';
+ history.replaceState(null,'','#'+fallback);
+ return fallback;
+}
+let VIEW=route();
+function nav(){
+ $('#nav').innerHTML=VIEWS.map(v=>`<a href="#${v.id}" aria-label="${v.t}" ${v.id===VIEW?'aria-current="page"':''}>${ICON[v.ic]}<span>${v.t}</span><small>${v.short}</small></a>`).join('');
+ document.body.dataset.view=VIEW;
 }
 function render() {
   document.querySelector('.archive-info')?.remove();
@@ -397,81 +398,23 @@ function render() {
   $('#bookbar').querySelectorAll('[data-book]').forEach(x => x.onclick = () => { if (x.dataset.book !== BOOK) setBook(x.dataset.book); });
   document.querySelector('.brand small').textContent = BK.name.toUpperCase() + ' ARŞİVİ';
   const root = $('#view'); root.innerHTML = '';
-  $('#bnav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
   if (!S.ready) { root.innerHTML = `<div class="empty">Veritabanı yükleniyor…<div class="progress"><i style="width:${S.total ? 100 * S.loaded / S.total : 5}%"></i></div></div>`; return; }
-  if(BOOK==='b365'&&['manual','today','move','tools','search','stats','data','dash'].includes(VIEW)){
+  if(BOOK==='b365'&&['manual','today','move','search'].includes(VIEW)){
     const info=document.createElement('div');info.className='note info archive-info';
-    info.textContent='Arşivde Açılış* alanı erken, ilk veya zamanı belirsiz tek fiyatı gösterir. Kaynak ayrıntısı maç kartındadır. Tek fiyatlar hareket hesabına girmez.';
+    info.textContent='Açılış* erken, ilk veya zamanı bilinmeyen fiyatı gösterir. Tek fiyatlar hareket hesabına katılmaz.';
     root.before(info);
   }
-  ({ surprise:surpriseView, form:teamForm,tracks:trackView,multi:multiView,toto:totoView,guide:guideView,desk: oddsDesk, lab: oddsLab, today: vToday, tools: vTools, manual: vManual, dash: vDash, search: vSearch, move: vMove, stats: vStats, data: vData, src: vSrc })[VIEW](root);
+  ({surprise:surpriseView,today:vToday,manual:vManual,search:vSearch,move:vMove})[VIEW](root);
 }
 function emptyDB(root) {
   root.insertAdjacentHTML('beforeend', `<div class="empty"><h3 style="color:var(--tx)">Henüz gerçek veri yüklenmedi</h3>
-    <p>Gerçek Bet365 verileri GitHub Actions tarafından football-data.co.uk'tan otomatik indirilir (<span class="mono">.github/workflows/update-data.yml</span>). İlk çalıştırma birkaç dakika sürer; tamamlanınca bu sayfayı yenileyin.</p>
-    <p>Beklerken <b>Veri Merkezi</b>'nden kendi CSV / Excel / JSON dosyanızı içe aktarabilirsiniz.</p>
+    <p>Bağlantını kontrol edip sayfayı yenile.</p>
+
     <p class="muted">Bu platform hiçbir zaman örnek/sahte veri göstermez.</p></div>`);
 }
 
-/* ---------- PANEL ---------- */
-function vDash(root) {
-  if (!DB.n) return emptyDB(root);
-  const C = DB.cols; let real = 0, close = 0, pre = 0, ht = 0, ou = 0, minD = 99999999, maxD = 0;
-  const bySeason = new Map();
-  for (let i = 0; i < DB.n; i++) {
-    if (C.rel[i] === 2) real++;
-    const hp = !isNaN(C.oH[i]), hc = !isNaN(C.cH[i]);
-    if (hp) pre++; if (hc) close++; if (C.hh[i] >= 0) ht++; if (!isNaN(C.oO[i])) ou++;
-    if (C.dt[i] < minD) minD = C.dt[i]; if (C.dt[i] > maxD) maxD = C.dt[i];
-    const y = seasonYear(DB.seasons[C.se[i]]); if (!y) continue;
-    let b = bySeason.get(y); if (!b) bySeason.set(y, b = { pre: 0, both: 0, close: 0, fav: 0, favN: 0, n: 0, H: 0, D: 0, A: 0 });
-    b.n++; if (hp && hc) b.both++; else if (hp) b.pre++; else if (hc) b.close++;
-    const r = res(i); if (r) { b[r]++; const pfx = hc ? 'c' : 'o', o = { H: C[pfx + 'H'][i], D: C[pfx + 'D'][i], A: C[pfx + 'A'][i] };
-      if (o.H > 1 && o.A > 1) { const f = o.H <= o.A ? 'H' : 'A'; b.favN++; if (r === f) b.fav++; } }
-  }
-  const years = [...bySeason.keys()].sort((a, b) => a - b), lab = years.map(y => "'" + String(y).slice(2));
-  const lgN = DB.leagues.filter(l => l.n).length;
-  const all = stats(baseIdxAll());
-  root.innerHTML = `
-  <div class="grid g6">
-    ${kpi('Toplam maç', NF(DB.n), `${NF(real)} doğrulanmış Bet365`)}
-    ${kpi('Lig', lgN, `${new Set(DB.leagues.filter(l => l.n).map(l => l.country)).size} ülke`)}
-    ${kpi('Tarih aralığı', String(minD).slice(0, 4) + '–' + String(maxD).slice(0, 4), dateStr(maxD) + ' son maç')}
-    ${kpi('Açılış* 1X2', P(pre, DB.n, 0) + '%', NF(pre) + ' maç')}
-    ${kpi('Kapanış 1X2', P(close, DB.n, 0) + '%', NF(close) + ' maç')}
-    ${kpi('İY skoru', P(ht, DB.n, 0) + '%', NF(ht) + ' maç · 2.5 Ü/A oranı ' + P(ou, DB.n, 0) + '%')}
-  </div>
-  <div class="note" style="margin-top:14px"><b>* Açılış oranı hakkında:</b> Ücretsiz kaynaklarda Bet365'in gerçek açılış oranı toplu olarak bulunmuyor. "Açılış*" alanı football-data.co.uk'un <span class="mono">B365H/D/A</span> sütunudur: hafta sonu maçları için Cuma, hafta içi maçlar için Salı öğleden sonra kaydedilen erken (kapanış öncesi) Bet365 oranı. Kapanış oranı (<span class="mono">B365CH/CD/CA</span>) ise maç başlamadan önceki son oran.</div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>Sezon bazında veri kapsamı</h3>${barChart({ labels: lab, stacked: true, series: [
-      { name: 'Açılış* + Kapanış', color: HEX.acc, values: years.map(y => bySeason.get(y).both) },
-      { name: 'Yalnız açılış*', color: '#3a6dff', values: years.map(y => bySeason.get(y).pre) },
-      { name: 'Yalnız kapanış', color: HEX.gold, values: years.map(y => bySeason.get(y).close) }], fmt: v => v >= 1000 ? (v / 1000).toFixed(0) + 'b' : v.toFixed(0) })}</div>
-    <div class="card"><h3>Sezonlara göre sonuç dağılımı (%)</h3>${lineChart({ labels: lab, ymin: 0, ymax: 60, fmt: v => v.toFixed(0), series: [
-      { name: 'Ev (1)', color: HEX.H, values: years.map(y => { const b = bySeason.get(y), t = b.H + b.D + b.A; return t ? 100 * b.H / t : NaN; }) },
-      { name: 'Beraberlik (X)', color: HEX.D, values: years.map(y => { const b = bySeason.get(y), t = b.H + b.D + b.A; return t ? 100 * b.D / t : NaN; }) },
-      { name: 'Deplasman (2)', color: HEX.A, values: years.map(y => { const b = bySeason.get(y), t = b.H + b.D + b.A; return t ? 100 * b.A / t : NaN; }) },
-      { name: 'Favori kazandı', color: HEX.gold, values: years.map(y => { const b = bySeason.get(y); return b.favN ? 100 * b.fav / b.favN : NaN; }) }] })}</div>
-  </div>
-  <div class="grid g3" style="margin-top:14px">
-    <div class="card"><h3>Genel sonuç dağılımı <span class="tag">${NF(all.ft)} maç</span></h3>${bar3(all)}
-      <div style="margin-top:12px">${hbar('2.5 Üst', all.o25, all.ft, HEX.acc)}${hbar('KG Var', all.btts, all.ft, HEX.gold)}${hbar('İY 0.5 Üst', all.h05, all.ht, '#3a6dff')}</div></div>
-    <div class="card" style="grid-column:span 2"><h3>En geniş ligler</h3><div class="tw" style="max-height:330px">${leagueCovTable(8)}</div></div>
-  </div>`;
-}
 function baseIdxAll() { const C = DB.cols, o = new Int32Array(DB.n); let k = 0; for (let i = 0; i < DB.n; i++) if (C.rel[i] >= 1) o[k++] = i; return o.subarray(0, k); }
 const kpi = (l, v, d) => `<div class="card kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="det">${d}</div></div>`;
-function leagueCovTable(limit) {
-  const m = S.manifest?.leagues || {};
-  const rows = DB.leagues.filter(l => l.n).sort((a, b) => b.n - a.n).slice(0, limit || 999);
-  return `<table><thead><tr><th>Lig</th><th class="n">Maç</th><th>Sezonlar</th><th class="n">Açılış*</th><th class="n">Kapanış</th><th class="n">İY</th><th class="n">2.5 Ü/A</th><th class="n">Asya H.</th><th>Kaynak</th></tr></thead><tbody>${rows.map(l => {
-    const mm = m[l.code], cv = mm?.coverage, ss = mm ? Object.keys(mm.seasons) : [];
-    const closeFrom = mm ? Object.entries(mm.seasons).find(([, v]) => v.close1x2 > 50)?.[0] : null;
-    return `<tr><td>${esc(l.country)} <b>${esc(l.name)}</b> <span class="muted mono">${esc(l.code)}</span></td><td class="n">${NF(l.n)}</td><td class="mono">${ss.length ? esc(ss[0]) + ' → ' + esc(ss[ss.length - 1]) : '–'}</td>
-      <td class="n">${cv ? cv.pre1x2 + '%' : '–'}</td><td class="n" title="Kapanış oranı %50+ olan ilk sezon">${cv ? cv.close1x2 + '%' : '–'}${closeFrom ? ` <span class="muted">(${esc(closeFrom)}→)</span>` : ''}</td><td class="n">${cv ? cv.ht + '%' : '–'}</td><td class="n">${cv ? cv.ou + '%' : '–'}</td><td class="n">${cv && cv.ah != null ? cv.ah + '%' : '–'}</td>
-      <td>${mm ? '<span class="tag real">football-data</span>' : '<span class="tag user">içe aktarım</span>'}</td></tr>`; }).join('')}</tbody></table>`;
-}
-
 /* ---------- BUGÜNÜN MAÇLARI ---------- */
 const manualKey = 'manualOdds_' + BOOK;
 const emptyManual = { h: '', d: '', a: '', o: '', u: '', l: '', x: '', y: '', tol: 0, basis: 'o', lg: '', title: '' };
@@ -879,185 +822,6 @@ function showResult(el, idx, cs, pool, title, mv) {
 }
 const sampleBadge = n => n >= 100 ? ['Yüksek', 'real'] : n >= 30 ? ['Orta', 'user'] : n >= 10 ? ['Düşük', 'unk'] : ['Çok düşük', 'unk'];
 
-function vTools(root) {
-  const tabs = [['rank', 'Güvenilir Maçlar'], ['mv', 'Oran Hareketi Arama'], ['team', 'Takım & Karşılaşma'], ['log', 'Tahmin Günlüğü']];
-  root.innerHTML = `<div class="chips" id="tstab" style="margin-bottom:14px">${tabs.map(([k, l]) => `<span class="chip ${TS.tab === k ? 'on' : ''}" data-v="${k}" style="font-size:13px;padding:8px 12px">${l}</span>`).join('')}</div><div id="tbody"></div>`;
-  root.querySelector('#tstab').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; TS.tab = c.dataset.v; ls.set('TS', TS); render(); };
-  const body = root.querySelector('#tbody');
-  if (!DB.n) return emptyDB(body);
-  ({ rank: tRank, mv: tMove, team: tTeam, log: tLog })[TS.tab](body);
-}
-
-/* ---- 4) Bugünkü maçları güvenilirliğe göre sırala ---- */
-async function tRank(el) {
-  el.innerHTML = '<div class="empty">Hesaplanıyor…</div>';
-  const fx = await loadFixtures(); if (VIEW !== 'tools' || TS.tab !== 'rank') return;
-  const rows = fxRows(fx), tol = TS.rtol ?? 0.02;
-  if (!rows.length) { el.innerHTML = '<div class="empty">Şu an oranı yayınlanmış yaklaşan maç yok (kaynak Salı ve Cuma günleri yükler).</div>'; return; }
-  const items = rows.map((r, k) => { const q = quickStats(r, tol); const best = q.n ? ['H', 'D', 'A'].sort((a, b) => q[b] - q[a])[0] : null; return { r, k, q, best }; })
-    .sort((a, b) => b.q.n - a.q.n);
-  el.innerHTML = `<div class="note info" style="margin-bottom:12px">Yaklaşan maçlar, geçmişte <b>aynı açılış oranlarıyla</b> kaç maç oynandığına göre sıralandı. Çok maçlı eşleşmeler daha güvenilir bir tablo verir; 10'dan az maçlı sonuçlar büyük ölçüde şanstır. "En sık sonuç" geçmişte en çok görüleni gösterir, tahmin değildir.</div>
-    <div class="row" style="margin-bottom:12px"><span class="muted" style="font-size:12px">Eşleşme:</span><div class="chips" id="rtol">${[0, 0.02, 0.05].map(t => `<span class="chip ${tol === t ? 'on' : ''}" data-v="${t}">${t ? '±' + t : 'Birebir'}</span>`).join('')}</div></div>
-    ${items.map(({ r, k, q, best }) => { const [bl, bc] = sampleBadge(q.n), [lo, hi] = best ? wilson(q[best], q.n) : [0, 0];
-      return `<div class="grp" data-k="${k}" style="margin-bottom:8px;cursor:pointer;${q.n < 10 ? 'opacity:.55' : ''}">
-        <div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><div style="min-width:0"><span class="mono muted" style="font-size:11px">${esc(r.trd.slice(5))} ${esc(r.trt)}</span> <b>${esc(r.h)} – ${esc(r.a)}</b><div class="muted" style="font-size:11px">${esc(lgName(r.lg))} · <span class="mono">${F2(r.oH)} / ${F2(r.oD)} / ${F2(r.oA)}</span></div></div>
-          <span class="tag ${bc}">${bl} · ${NF(q.n)} maç</span></div>
-        ${q.n ? `<div style="font-size:12.5px;margin-top:6px">En sık sonuç: <b style="color:${HEX[best]}">MS ${RK[best]} · %${P(q[best], q.n, 0)}</b> <span class="muted mono" style="font-size:11px">(GA %${(lo * 100).toFixed(0)}–${(hi * 100).toFixed(0)})</span>
-          <span class="muted mono" style="font-size:11px"> · 1 %${P(q.H, q.n, 0)} X %${P(q.D, q.n, 0)} 2 %${P(q.A, q.n, 0)}</span></div>` : '<div class="muted" style="font-size:12px;margin-top:6px">Bu oranlarla geçmiş maç yok.</div>'}</div>`; }).join('')}`;
-  el.querySelector('#rtol').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; TS.rtol = +c.dataset.v; ls.set('TS', TS); tRank(el); };
-  el.querySelectorAll('[data-k]').forEach(d => d.onclick = () => { FXSEL = +d.dataset.k; fixtureTol = tol; VIEW = 'today'; location.hash = 'today'; window.scrollTo(0, 0); render(); });
-}
-
-/* ---- 1) Oran hareketine göre arama ---- */
-const MV = Object.assign({ oH: '', oD: '', oA: '', cH: '', cD: '', cA: '', tol: 0.02, out: 'H', dir: 'down', pct: 5, lg: '' }, ls.get('MV', {}));
-function tMove(el) {
-  const lgs = DB.leagues.filter(l => l.n).sort((a, b) => (a.country + a.name).localeCompare(b.country + b.name, 'tr'));
-  const inp = (k, l) => `<div class="fld"><label>${l}</label><input data-m="${k}" inputmode="decimal" placeholder="—" value="${esc(MV[k])}" style="text-align:center;font-size:17px"></div>`;
-  el.innerHTML = `<div class="card"><h3>Açılış → kapanış hareketiyle ara</h3>
-    <div class="muted" style="font-size:12px;margin-bottom:10px">Örnek: açılışı 1.80 olan ve kapanışa kadar %5'ten fazla düşen ev sahipleri nasıl bitti? Hem açılış* hem kapanış oranı olan maçlar (çoğu 2019/20 sonrası) aranır. Boş alan filtrelenmez.</div>
-    <div class="gh" style="font-size:12px;color:var(--tx2);margin-bottom:6px">Açılış* oranları</div>
-    <div class="fgrid" style="grid-template-columns:repeat(3,1fr)">${inp('oH', 'MS 1')}${inp('oD', 'MS X')}${inp('oA', 'MS 2')}</div>
-    <div class="gh" style="font-size:12px;color:var(--tx2);margin:12px 0 6px">Kapanış oranları (ops.)</div>
-    <div class="fgrid" style="grid-template-columns:repeat(3,1fr)">${inp('cH', 'MS 1')}${inp('cD', 'MS X')}${inp('cA', 'MS 2')}</div>
-    <div class="fld" style="margin-top:12px"><label>Hareket koşulu</label><div class="row">
-      <select class="sel" id="mvout" style="width:auto"><option value="H">MS 1 oranı</option><option value="D">MS X oranı</option><option value="A">MS 2 oranı</option></select>
-      <select class="sel" id="mvdir" style="width:auto"><option value="down">en az şu kadar düştü</option><option value="up">en az şu kadar yükseldi</option><option value="flat">en fazla şu kadar değişti</option><option value="any">koşul yok</option></select>
-      <div class="rng" style="width:110px"><input id="mvpct" inputmode="decimal" value="${esc(MV.pct)}"><span>%</span></div></div></div>
-    <div class="fld" style="margin-top:12px"><label>Tolerans (oranlar için)</label><div class="chips" id="mvtol">${[0, 0.02, 0.05, 0.1].map(t => `<span class="chip ${+MV.tol === t ? 'on' : ''}" data-v="${t}">${t ? '±' + t : 'Birebir'}</span>`).join('')}</div></div>
-    <div class="fld" style="margin-top:12px"><label>Lig</label><select class="sel" id="mvlg"><option value="">Tüm ligler</option>${lgs.map(l => `<option value="${esc(l.code)}" ${MV.lg === l.code ? 'selected' : ''}>${esc(l.country)} ${esc(l.name)}</option>`).join('')}</select></div>
-    <button class="btn pri" id="mvgo" style="width:100%;margin-top:14px;padding:13px;font-size:15px">Hareketi eşleşen maçları bul</button></div>
-    <div id="mvres"></div>`;
-  el.querySelector('#mvout').value = MV.out; el.querySelector('#mvdir').value = MV.dir;
-  el.querySelectorAll('input[data-m]').forEach(i => i.oninput = () => { MV[i.dataset.m] = i.value.trim(); ls.set('MV', MV); });
-  el.querySelector('#mvout').onchange = e => { MV.out = e.target.value; ls.set('MV', MV); };
-  el.querySelector('#mvdir').onchange = e => { MV.dir = e.target.value; ls.set('MV', MV); };
-  el.querySelector('#mvpct').oninput = e => { MV.pct = e.target.value; ls.set('MV', MV); };
-  el.querySelector('#mvlg').onchange = e => { MV.lg = e.target.value; ls.set('MV', MV); };
-  el.querySelector('#mvtol').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; MV.tol = +c.dataset.v; ls.set('MV', MV); el.querySelectorAll('#mvtol .chip').forEach(x => x.classList.toggle('on', x === c)); };
-  el.querySelector('#mvgo').onclick = () => {
-    const C = DB.cols, tol = +MV.tol || 0, e = 1e-4, cs = [];
-    for (const k of ['oH', 'oD', 'oA', 'cH', 'cD', 'cA']) { const x = pf(MV[k]); if (x > 1) cs.push([k, x - tol - e, x + tol + e]); }
-    const o = MV.out, pct = Math.abs(pf(MV.pct)) || 0, dir = MV.dir, li = MV.lg ? DB.lgIdx.get(MV.lg) : null;
-    const arrs = cs.map(c => [C[c[0]], c[1], c[2]]), out = []; let pool = 0;
-    outer: for (let i = 0; i < DB.n; i++) {
-      if (C.rel[i] < 1 || (li != null && C.lg[i] !== li)) continue;
-      if (!(C.oH[i] > 1 && C.cH[i] > 1)) continue; pool++;
-      for (const [a, lo, hi] of arrs) { const v = a[i]; if (!(v >= lo && v <= hi)) continue outer; }
-      if (dir !== 'any') { const p = mvPct(i, o); if (isNaN(p)) continue; if (dir === 'down' && !(p <= -pct)) continue; if (dir === 'up' && !(p >= pct)) continue; if (dir === 'flat' && !(Math.abs(p) <= pct)) continue; }
-      out.push(i);
-    }
-    const dtxt = dir === 'any' ? '' : ` · MS ${RK[o]} ${dir === 'down' ? '≥%' + pct + ' düştü' : dir === 'up' ? '≥%' + pct + ' yükseldi' : '±%' + pct + ' içinde'}`;
-    showResult(el.querySelector('#mvres'), out, cs, pool, 'Açılış → kapanış eşleşen maçlar' + dtxt, true);
-    el.querySelector('#mvres').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-}
-
-/* ---- 2) Takım & karşılaşma geçmişi ---- */
-const TM = Object.assign({ a: '', b: '', min: '', max: '', side: 'all', basis: 'o' }, ls.get('TM', {}));
-function teamIdxSet(name) { const q = normTeam(name); const s = new Set(); if (!q) return s; DB.teams.forEach((t, i) => { if (normTeam(t) === q) s.add(i); }); if (!s.size) DB.teams.forEach((t, i) => { if (normTeam(t).includes(q)) s.add(i); }); return s; }
-function tTeam(el) {
-  const names = [...new Set(DB.teams)].sort((a, b) => a.localeCompare(b, 'tr'));
-  el.innerHTML = `<datalist id="teamlist">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-    <div class="card"><h3>Takım geçmişi ve karşılaşmalar</h3>
-    <div class="muted" style="font-size:12px;margin-bottom:10px">İsimler kaynakta İngilizce yazılır (ör. Galatasaray, Fenerbahce, Man City, Real Madrid). Yazmaya başlayınca öneriler çıkar.</div>
-    <div class="fgrid" style="grid-template-columns:1fr 1fr">
-      <div class="fld"><label>Takım</label><input id="tma" list="teamlist" value="${esc(TM.a)}" placeholder="ör. Chelsea" style="font-family:inherit"></div>
-      <div class="fld"><label>Rakip (ops., karşılaşma geçmişi)</label><input id="tmb" list="teamlist" value="${esc(TM.b)}" placeholder="ör. Crystal Palace" style="font-family:inherit"></div></div>
-    <div class="fld" style="margin-top:12px"><label>Takımın kendi MS oranı aralığı (ops.)</label><div class="row">
-      <div class="rng" style="width:170px"><input id="tmmin" inputmode="decimal" placeholder="min" value="${esc(TM.min)}"><span>–</span><input id="tmmax" inputmode="decimal" placeholder="maks" value="${esc(TM.max)}"></div>
-      <select class="sel" id="tmbas" style="width:auto"><option value="o">Açılış*</option><option value="c">Kapanış</option></select>
-      <select class="sel" id="tmside" style="width:auto"><option value="all">Ev + deplasman</option><option value="home">Sadece evinde</option><option value="away">Sadece deplasmanda</option></select></div></div>
-    <button class="btn pri" id="tmgo" style="width:100%;margin-top:14px;padding:13px;font-size:15px">Göster</button></div><div id="tmres"></div>`;
-  el.querySelector('#tmbas').value = TM.basis; el.querySelector('#tmside').value = TM.side;
-  const sv = () => { TM.a = el.querySelector('#tma').value.trim(); TM.b = el.querySelector('#tmb').value.trim(); TM.min = el.querySelector('#tmmin').value.trim(); TM.max = el.querySelector('#tmmax').value.trim(); TM.basis = el.querySelector('#tmbas').value; TM.side = el.querySelector('#tmside').value; ls.set('TM', TM); };
-  el.querySelector('#tmgo').onclick = () => { sv(); runTeam(el.querySelector('#tmres')); };
-  if (TM.a) runTeam(el.querySelector('#tmres'));
-}
-function runTeam(out) {
-  const C = DB.cols, A = teamIdxSet(TM.a), B = TM.b ? teamIdxSet(TM.b) : null;
-  if (!A.size) { out.innerHTML = `<div class="empty" style="margin-top:14px">"${esc(TM.a)}" bulunamadı. Önerilerden seçmeyi dene.</div>`; return; }
-  const lo = pf(TM.min), hi = pf(TM.max), p = TM.basis, idx = [], h2h = [];
-  const rec = { n: 0, W: 0, D: 0, L: 0, gf: 0, ga: 0 };
-  for (let i = 0; i < DB.n; i++) {
-    if (C.rel[i] < 1) continue;
-    const home = A.has(C.ht[i]), away = A.has(C.at[i]); if (!home && !away) continue;
-    if (B && ((home && B.has(C.at[i])) || (away && B.has(C.ht[i])))) h2h.push(i);
-    if (TM.side === 'home' && !home) continue; if (TM.side === 'away' && !away) continue;
-    const own = C[p + (home ? 'H' : 'A')][i];
-    if ((isFinite(lo) || isFinite(hi)) && !(own > 1 && (!isFinite(lo) || own >= lo - 1e-4) && (!isFinite(hi) || own <= hi + 1e-4))) continue;
-    idx.push(i);
-    const r = res(i); if (!r) continue; rec.n++; const gf = home ? C.fh[i] : C.fa[i], ga = home ? C.fa[i] : C.fh[i]; rec.gf += gf; rec.ga += ga; rec[gf > ga ? 'W' : gf < ga ? 'L' : 'D']++;
-  }
-  const rng = isFinite(lo) || isFinite(hi) ? ` · kendi ${p === 'o' ? 'açılış*' : 'kapanış'} oranı ${isFinite(lo) ? lo.toFixed(2) : '…'}–${isFinite(hi) ? hi.toFixed(2) : '…'}` : '';
-  const side = TM.side === 'home' ? ' · evinde' : TM.side === 'away' ? ' · deplasmanda' : '';
-  let html = `<div class="card" style="margin-top:14px"><h3>${esc(TM.a)}${side}${rng} <span class="tag">${NF(rec.n)} maç</span></h3>
-    ${rec.n ? `${hbar('Kazandı', rec.W, rec.n, HEX.g)}${hbar('Berabere', rec.D, rec.n, HEX.D)}${hbar('Kaybetti', rec.L, rec.n, HEX.r)}
-    <div class="muted" style="font-size:12px">Maç başı attığı <b class="mono">${(rec.gf / rec.n).toFixed(2)}</b>, yediği <b class="mono">${(rec.ga / rec.n).toFixed(2)}</b></div>` : '<div class="muted">Bu koşulda maç yok.</div>'}</div>`;
-  if (B) {
-    const s = { n: 0, W: 0, D: 0, L: 0 }; for (const i of h2h) { const r = res(i); if (!r) continue; s.n++; const aHome = A.has(C.ht[i]); const w = r === 'D' ? 'D' : (r === 'H') === aHome ? 'W' : 'L'; s[w]++; }
-    html += `<div class="card" style="margin-top:14px"><h3>Karşılaşma geçmişi: ${esc(TM.a)} – ${esc(TM.b)} <span class="tag">${NF(h2h.length)} maç</span></h3>
-      ${s.n ? `<div style="font-size:13px;margin-bottom:8px">${esc(TM.a)}: <b style="color:var(--down)">${s.W} G</b> · <b>${s.D} B</b> · <b style="color:var(--up)">${s.L} M</b></div>` : ''}${matchList(h2h, { limit: 60, empty: 'Bu iki takım veritabanında karşılaşmamış.' })}</div>`;
-  }
-  html += `<div class="card" style="margin-top:14px"><h3>Maçlar <span class="tag">${NF(idx.length)}</span></h3>${matchList(idx, { limit: 60 })}</div>`;
-  out.innerHTML = html; bindRows(out);
-}
-
-/* ---- 3) Tahmin günlüğü (bu cihazda saklanır) ---- */
-const PICKS = { '1': 'MS 1', 'X': 'MS X', '2': 'MS 2', 'O': '2.5 Üst', 'U': '2.5 Alt', 'KY': 'KG Var', 'KN': 'KG Yok' };
-function pickOdds(r, pk) { return { '1': r.oH, 'X': r.oD, '2': r.oA, 'O': r.oO, 'U': r.oU }[pk] || ''; }
-function evalPick(e) {
-  const li = DB.lgIdx.get(e.lg); if (li == null) return null;
-  const i = DB.keys.get(li + '|' + dateInt(e.d) + '|' + normTeam(e.h) + '|' + normTeam(e.a)); if (i == null) return null;
-  const C = DB.cols, h = C.fh[i], a = C.fa[i]; if (h < 0) return null;
-  const ok = { '1': h > a, 'X': h === a, '2': h < a, 'O': h + a > 2.5, 'U': h + a < 2.5, 'KY': h > 0 && a > 0, 'KN': !(h > 0 && a > 0) }[e.pk];
-  return { ok, score: h + '-' + a, i };
-}
-async function tLog(el) {
-  const fx = await loadFixtures(); if (VIEW !== 'tools' || TS.tab !== 'log') return;
-  const rows = fxRows(fx), J = ls.get('journal', []);
-  const ev = J.map(e => ({ e, r: evalPick(e) }));
-  const done = ev.filter(x => x.r), hit = done.filter(x => x.r.ok).length;
-  let net = 0, netN = 0; for (const x of done) { const o = pf(x.e.odds); if (o > 1) { netN++; net += x.r.ok ? o - 1 : -1; } }
-  const byPick = {}, byBand = {}; const band = o => !(o > 1) ? 'oran yok' : o < 1.5 ? '< 1.50' : o < 2 ? '1.50–1.99' : o < 3 ? '2.00–2.99' : '3.00+';
-  for (const x of done) { for (const [m, k] of [[byPick, PICKS[x.e.pk]], [byBand, band(pf(x.e.odds))]]) { m[k] = m[k] || [0, 0]; m[k][0]++; if (x.r.ok) m[k][1]++; } }
-  const tbl = (m) => Object.entries(m).map(([k, [n, w]]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td class="n"><b>%${P(w, n, 0)}</b></td><td class="n muted">${ciTxt(w, n).replace('%95 GA: ', '')}</td></tr>`).join('');
-  el.innerHTML = `
-  <div class="card"><h3>Yeni tahmin ekle</h3>
-    <div class="fld"><label>Maç (yaklaşan maçlardan)</label><select class="sel" id="jfx"><option value="">— seç —</option>${rows.map((r, k) => `<option value="${k}">${esc(r.trd.slice(5))} ${esc(r.trt)} · ${esc(r.h)} – ${esc(r.a)}</option>`).join('')}</select></div>
-    <div class="fgrid" style="grid-template-columns:1fr 1fr;margin-top:10px">
-      <div class="fld"><label>Tahmin</label><select class="sel" id="jpk">${Object.entries(PICKS).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
-      <div class="fld"><label>Oran (ops.)</label><input id="jod" inputmode="decimal" placeholder="—" style="text-align:center"></div></div>
-    <div class="fld" style="margin-top:10px"><label>Not (ops.)</label><input id="jnote" placeholder="neden bu tahmin?" style="font-family:inherit"></div>
-    <button class="btn pri" id="jadd" style="width:100%;margin-top:12px;padding:12px">Günlüğe ekle</button>
-    <div class="muted" style="font-size:11.5px;margin-top:8px">Maç bitip sonuç veritabanına girince (genelde 1–3 gün) tahmin otomatik kontrol edilir. Kayıtlar <b>bu cihazda</b> saklanır; yedek için aşağıdan dışa aktar.</div></div>
-  <div class="grid g3" style="margin-top:14px">
-    ${kpi('Sonuçlanan', NF(done.length), `${J.length - done.length} bekliyor`)}
-    ${kpi('İsabet', done.length ? '%' + P(hit, done.length) : '–', done.length ? `${hit}/${done.length} · ${ciTxt(hit, done.length)}` : 'henüz sonuç yok')}
-    ${kpi('Sabit 1 birim', netN ? (net >= 0 ? '+' : '') + net.toFixed(2) : '–', netN ? `${netN} oranlı tahmin · getiri %${(100 * net / netN).toFixed(1)}` : 'oran girilmiş tahmin yok')}</div>
-  ${done.length ? `<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Tahmin türüne göre</h3><table><thead><tr><th></th><th class="n">n</th><th class="n">İsabet</th><th class="n">%95 GA</th></tr></thead><tbody>${tbl(byPick)}</tbody></table></div>
-    <div class="card"><h3>Oran aralığına göre</h3><table><thead><tr><th></th><th class="n">n</th><th class="n">İsabet</th><th class="n">%95 GA</th></tr></thead><tbody>${tbl(byBand)}</tbody></table></div></div>` : ''}
-  ${done.length && done.length < 50 ? `<div class="note" style="margin-top:14px">${done.length} sonuçlanmış tahmin, gerçek isabet oranını ölçmek için henüz az. Güven aralığı daralana kadar (en az 100 tahmin) yüzdeleri temkinli oku.</div>` : ''}
-  <div class="card" style="margin-top:14px"><h3>Tahminler <span class="tag">${J.length}</span></h3>
-    ${ev.length ? ev.slice().reverse().map(({ e, r }) => `<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line);gap:8px;flex-wrap:nowrap">
-      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(e.h)} – ${esc(e.a)}</div><div class="muted" style="font-size:11px">${esc(e.d)} · ${esc(lgName(e.lg))} · <b style="color:var(--tx)">${PICKS[e.pk]}</b>${e.odds ? ' @ ' + esc(e.odds) : ''}${e.note ? ' · ' + esc(e.note) : ''}</div></div>
-      <div style="text-align:right">${r ? `<div class="mono" style="font-weight:700">${r.score}</div><span class="tag ${r.ok ? 'real' : 'unk'}">${r.ok ? 'Tuttu' : 'Tutmadı'}</span>` : '<span class="tag">Bekliyor</span>'}</div>
-      <button class="btn sm" data-del="${esc(e.id)}" title="Sil">✕</button></div>`).join('') : '<div class="muted">Henüz tahmin yok.</div>'}
-    <div class="row" style="margin-top:12px"><button class="btn sm" id="jexp">Dışa aktar (yedek)</button><button class="btn sm" id="jimp">İçe aktar</button><input type="file" id="jfile" accept=".json" hidden></div></div>`;
-  const fxSel = el.querySelector('#jfx'), pk = el.querySelector('#jpk'), od = el.querySelector('#jod');
-  const fill = () => { const r = rows[+fxSel.value]; if (r && fxSel.value !== '') { const o = pickOdds(r, pk.value); od.value = o ? (+o).toFixed(2) : ''; } };
-  fxSel.onchange = fill; pk.onchange = fill;
-  el.querySelector('#jadd').onclick = () => {
-    if (fxSel.value === '') return alert('Önce bir maç seç.');
-    const r = rows[+fxSel.value];
-    J.push({ id: 'j' + Date.now(), lg: r.lg, d: r.d, h: r.h, a: r.a, pk: pk.value, odds: od.value.trim(), note: el.querySelector('#jnote').value.trim(), at: new Date().toISOString() });
-    ls.set('journal', J); tLog(el);
-  };
-  el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Bu tahmin silinsin mi?')) return; ls.set('journal', J.filter(e => e.id !== b.dataset.del)); tLog(el); });
-  el.querySelector('#jexp').onclick = () => { const b = new Blob([JSON.stringify(J, null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'oran-krali-tahmin-gunlugu.json'; a.click(); };
-  el.querySelector('#jimp').onclick = () => el.querySelector('#jfile').click();
-  el.querySelector('#jfile').onchange = async e => { try { const arr = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(arr)) throw 0; const ids = new Set(J.map(x => x.id)); for (const x of arr) if (x && x.id && !ids.has(x.id)) J.push(x); ls.set('journal', J); tLog(el); } catch { alert('Dosya okunamadı.'); } };
-}
-
 /* ---------- BENZER ORAN ARAMA ---------- */
 const Q = Object.assign({ mode: 'tol', tol: 0.05, v: {}, r: {} }, ls.get('Q', {}));
 let lastResult = null, page = 0, sortKey = 'dt', sortDir = -1;
@@ -1276,7 +1040,7 @@ function vMove(root) {
   const draw = () => {
     const C = DB.cols, base = baseIdx(), both = [];
     for (const i of base) if (C.oH[i] > 1 && C.cH[i] > 1 && C.oA[i] > 1 && C.cA[i] > 1 && res(i)) both.push(i);
-    if (!both.length) { body.innerHTML = `<div class="empty">Seçili filtrede hem açılış* hem kapanış oranı olan maç yok. Kapanış oranları football-data.co.uk'ta yalnızca son sezonlarda bulunur — Veri Merkezi'ndeki kapsam tablosuna bakın.</div>`; return; }
+    if (!both.length) { body.innerHTML = `<div class="empty">Seçili filtrede hem açılış* hem kapanış oranı olan maç yok. Kapanış oranları football-data.co.uk'ta yalnızca son sezonlarda bulunur.</div>`; return; }
     const tbl = o => BUCKETS.map(([lo, hi, l]) => { let n = 0, w = 0, imp = 0, roi = 0; for (const i of both) { const p = mvPct(i, o); if (!(p > lo && p <= hi) && !(lo === -Infinity && p <= hi)) continue; n++; const won = res(i) === o; if (won) w++; const im = implied(i, 'c'); if (im) imp += im[o]; roi += won ? C['c' + o][i] - 1 : -1; } return { l, n, w, imp: n ? imp / n : NaN, roi: n ? roi / n : NaN }; });
     const T = { H: tbl('H'), D: tbl('D'), A: tbl('A') };
     const hist = BUCKETS.map(([lo, hi]) => ['H', 'D', 'A'].map(o => both.filter(i => { const p = mvPct(i, o); return p > lo && p <= hi || (lo === -Infinity && p <= hi); }).length));
@@ -1306,242 +1070,8 @@ function vMove(root) {
   draw();
 }
 
-/* ---------- ANALİZ MERKEZİ ---------- */
-const BANDS = [1.01, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4, 5, 7, 10, 1000];
-const AS = Object.assign({ out: 'H', basis: 'c' }, ls.get('AS', {}));
-function vStats(root) {
-  if (!DB.n) return emptyDB(root);
-  const body = document.createElement('div');
-  root.appendChild(filterBar(() => draw())); root.appendChild(body);
-  const draw = () => {
-    const C = DB.cols, base = baseIdx();
-    // lig tablosu
-    const byLg = new Map(), byYear = new Map(), byCal = new Map();
-    for (const i of base) {
-      const r = res(i); if (!r) continue;
-      const g = C.fh[i] + C.fa[i], pfx = C.cH[i] > 1 ? 'c' : 'o', oh = C[pfx + 'H'][i], oa = C[pfx + 'A'][i], im = implied(i, pfx);
-      const fav = oh > 1 && oa > 1 ? (oh <= oa ? 'H' : 'A') : null;
-      for (const [map, key] of [[byLg, C.lg[i]], [byYear, seasonYear(DB.seasons[C.se[i]])], [byCal, Math.floor(C.dt[i] / 10000)]]) {
-        let b = map.get(key); if (!b) map.set(key, b = { n: 0, H: 0, D: 0, A: 0, g: 0, o25: 0, btts: 0, fav: 0, favN: 0, m: 0, mN: 0 });
-        b.n++; b[r]++; b.g += g; if (g > 2.5) b.o25++; if (C.fh[i] > 0 && C.fa[i] > 0) b.btts++; if (fav) { b.favN++; if (fav === r) b.fav++; } if (im) { b.m += im.m; b.mN++; }
-      }
-    }
-    // oran bandı kalibrasyonu
-    const o = AS.out, oa = C[AS.basis + o];
-    const bands = []; for (let b = 0; b < BANDS.length - 1; b++) bands.push({ lo: BANDS[b], hi: BANDS[b + 1], n: 0, w: 0, imp: 0, roi: 0 });
-    for (const i of base) { const od = oa[i], r = res(i); if (!(od > 1) || !r) continue; const b = bands.find(x => od >= x.lo && od < x.hi); if (!b) continue; const im = implied(i, AS.basis); b.n++; if (r === o) b.w++; b.imp += im ? im[o] : 1 / od; b.roi += r === o ? od - 1 : -1; }
-    const yrs = [...byYear.keys()].filter(Boolean).sort((a, b) => a - b), cal = [...byCal.keys()].sort((a, b) => a - b);
-    const lgRows = [...byLg.entries()].sort((a, b) => b[1].n - a[1].n);
-    body.innerHTML = `
-    <div class="card"><h3>Oran bandına göre başarı (kalibrasyon)
-        <span class="tag" style="padding:0;border:0;margin-left:auto"><select class="sel" id="aso" style="width:auto;padding:5px"><option value="H">MS 1</option><option value="D">MS X</option><option value="A">MS 2</option></select>
-        <select class="sel" id="asb" style="width:auto;padding:5px"><option value="c">Kapanış</option><option value="o">Açılış*</option></select></span></h3>
-      <div class="grid g2"><div>${barChart({ labels: bands.filter(b => b.n).map(b => b.lo.toFixed(2)), fmt: v => v.toFixed(0) + '%', series: [{ name: 'Gerçekleşen', color: HEX[o], values: bands.filter(b => b.n).map(b => 100 * b.w / b.n) }, { name: 'İma edilen', color: '#4a5568', values: bands.filter(b => b.n).map(b => 100 * b.imp / b.n) }] })}</div>
-      <div class="tw" style="max-height:300px"><table><thead><tr><th>Oran bandı</th><th class="n">Maç</th><th class="n">Gerçekleşen</th><th class="n">%95 GA</th><th class="n">İma</th><th class="n">Getiri</th></tr></thead><tbody>
-        ${bands.filter(b => b.n).map(b => `<tr><td class="mono">${b.lo.toFixed(2)} – ${b.hi >= 1000 ? '∞' : b.hi.toFixed(2)}</td><td class="n">${NF(b.n)}</td><td class="n"><b>%${P(b.w, b.n)}</b></td><td class="n muted">${ciTxt(b.w, b.n).replace('%95 GA: ', '')}</td><td class="n">%${(100 * b.imp / b.n).toFixed(1)}</td><td class="n ${b.roi >= 0 ? 'mv dn' : 'mv up'}">${(100 * b.roi / b.n).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div></div></div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>Sezonlara göre: ev / beraberlik / deplasman (%)</h3>${lineChart({ labels: yrs.map(y => "'" + String(y).slice(2)), ymin: 0, ymax: 60, series: ['H', 'D', 'A'].map(k => ({ name: RK[k], color: HEX[k], values: yrs.map(y => 100 * byYear.get(y)[k] / byYear.get(y).n) })) })}</div>
-      <div class="card"><h3>Sezonlara göre: gol, 2.5 Üst, KG, favori</h3>${lineChart({ labels: yrs.map(y => "'" + String(y).slice(2)), ymin: 0, ymax: 80, series: [
-        { name: '2.5 Üst %', color: HEX.acc, values: yrs.map(y => 100 * byYear.get(y).o25 / byYear.get(y).n) },
-        { name: 'KG Var %', color: HEX.gold, values: yrs.map(y => 100 * byYear.get(y).btts / byYear.get(y).n) },
-        { name: 'Favori kazandı %', color: '#3a6dff', values: yrs.map(y => { const b = byYear.get(y); return b.favN ? 100 * b.fav / b.favN : NaN; }) },
-        { name: 'Ort. gol ×20', color: '#ef5a5a', values: yrs.map(y => 20 * byYear.get(y).g / byYear.get(y).n) }] })}</div>
-    </div>
-    <div class="card" style="margin-top:14px"><h3>Takvim yılına göre sonuç dağılımı</h3>${barChart({ labels: cal.map(String), stacked: true, fmt: v => v >= 1000 ? (v / 1000).toFixed(0) + 'b' : v.toFixed(0), series: ['H', 'D', 'A'].map(k => ({ name: RK[k], color: HEX[k], values: cal.map(y => byCal.get(y)[k]) })) })}</div>
-    <div class="card" style="margin-top:14px"><h3>Liglere göre performans</h3><div class="tw"><table><thead><tr><th>Lig</th><th class="n">Maç</th><th class="n">Ev %</th><th class="n">X %</th><th class="n">Dep %</th><th class="n">Ort. gol</th><th class="n">2.5Ü %</th><th class="n">KG %</th><th class="n">Favori %</th><th class="n">Ort. marj</th></tr></thead><tbody>
-      ${lgRows.map(([l, b]) => `<tr><td>${esc(DB.leagues[l].country)} <b>${esc(DB.leagues[l].name)}</b></td><td class="n">${NF(b.n)}</td><td class="n">${P(b.H, b.n)}</td><td class="n">${P(b.D, b.n)}</td><td class="n">${P(b.A, b.n)}</td><td class="n">${(b.g / b.n).toFixed(2)}</td><td class="n">${P(b.o25, b.n)}</td><td class="n">${P(b.btts, b.n)}</td><td class="n">${P(b.fav, b.favN)}</td><td class="n">${b.mN ? (100 * b.m / b.mN).toFixed(1) + '%' : '–'}</td></tr>`).join('')}</tbody></table></div></div>
-    ${G.team ? teamBlock(base) : `<div class="note info" style="margin-top:14px">Takım bazlı ev/deplasman analizi için yukarıdaki filtrede <b>Takım</b> alanına bir isim yazın.</div>`}
-    <div class="note" style="margin-top:14px">Tüm yüzdeler geçmiş maçların sayımıdır ve örneklem büyüklüğüyle birlikte okunmalıdır. Geçmiş performans gelecekteki sonucu garanti etmez.</div>`;
-    const so = body.querySelector('#aso'), sb = body.querySelector('#asb'); so.value = AS.out; sb.value = AS.basis;
-    so.onchange = () => { AS.out = so.value; ls.set('AS', AS); draw(); }; sb.onchange = () => { AS.basis = sb.value; ls.set('AS', AS); draw(); };
-  };
-  draw();
-}
-function teamBlock(base) {
-  const C = DB.cols, q = fold(G.team), side = { home: { n: 0, W: 0, D: 0, L: 0, gf: 0, ga: 0 }, away: { n: 0, W: 0, D: 0, L: 0, gf: 0, ga: 0 }, fav: { n: 0, W: 0 }, dog: { n: 0, W: 0 } };
-  const names = new Set();
-  for (const i of base) {
-    const r = res(i); if (!r) continue; const hn = DB.teams[C.ht[i]], an = DB.teams[C.at[i]], isH = fold(hn).includes(q);
-    const b = side[isH ? 'home' : 'away']; names.add(isH ? hn : an);
-    b.n++; const gf = isH ? C.fh[i] : C.fa[i], ga = isH ? C.fa[i] : C.fh[i]; b.gf += gf; b.ga += ga; b[gf > ga ? 'W' : gf < ga ? 'L' : 'D']++;
-    const pfx = C.cH[i] > 1 ? 'c' : 'o', my = C[pfx + (isH ? 'H' : 'A')][i], op = C[pfx + (isH ? 'A' : 'H')][i];
-    if (my > 1 && op > 1) { const f = side[my < op ? 'fav' : 'dog']; f.n++; if (gf > ga) f.W++; }
-  }
-  const t = (l, b) => `<tr><td>${l}</td><td class="n">${b.n}</td><td class="n">${b.W} (%${P(b.W, b.n)})</td><td class="n">${b.D} (%${P(b.D, b.n)})</td><td class="n">${b.L} (%${P(b.L, b.n)})</td><td class="n">${b.n ? (b.gf / b.n).toFixed(2) : '–'}</td><td class="n">${b.n ? (b.ga / b.n).toFixed(2) : '–'}</td></tr>`;
-  return `<div class="card" style="margin-top:14px"><h3>Takım: ${esc([...names].slice(0, 3).join(', ') || G.team)}</h3><div class="tw"><table><thead><tr><th></th><th class="n">Maç</th><th class="n">G</th><th class="n">B</th><th class="n">M</th><th class="n">Attığı/maç</th><th class="n">Yediği/maç</th></tr></thead><tbody>${t('Evinde', side.home)}${t('Deplasmanda', side.away)}</tbody></table></div>
-    <div class="row" style="margin-top:10px;font-size:12.5px"><span>Favori olduğu maçlar: <b>${side.fav.n}</b>, kazandı <b>%${P(side.fav.W, side.fav.n)}</b></span><span>Favori olmadığı maçlar: <b>${side.dog.n}</b>, kazandı <b>%${P(side.dog.W, side.dog.n)}</b></span></div></div>`;
-}
-
-/* ---------- VERİ MERKEZİ ---------- */
-const ALIASES = {
-  d: ['date', 'tarih', 'matchdate', 'maçtarihi', 'mactarihi'], t: ['time', 'saat'], s: ['season', 'sezon'],
-  lg: ['div', 'league', 'lig', 'ligkodu', 'competition'], country: ['country', 'ulke', 'ülke'],
-  h: ['hometeam', 'home', 'evsahibi', 'ev', 'homename'], a: ['awayteam', 'away', 'deplasman', 'dep', 'awayname', 'misafir'],
-  fh: ['fthg', 'hg', 'msev', 'evgol', 'homegoals'], fa: ['ftag', 'ag', 'msdep', 'depgol', 'awaygoals'], hh: ['hthg', 'iyev'], ha: ['htag', 'iydep'],
-  ftscore: ['msskor', 'skor', 'ftscore', 'score', 'sonuc', 'mssonuc', 'ft'], htscore: ['iyskor', 'htscore', 'ht', 'ilkyari'],
-  oH: ['b365h', 'acms1', 'ms1acilis', 'acilis1', 'ms1ac', 'open1', 'openinghome'], oD: ['b365d', 'acmsx', 'msxacilis', 'acilisx', 'msxac', 'openx', 'openingdraw'], oA: ['b365a', 'acms2', 'ms2acilis', 'acilis2', 'ms2ac', 'open2', 'openingaway'],
-  cH: ['b365ch', 'kpms1', 'kapms1', 'ms1kapanis', 'kapanis1', 'ms1', 'close1', 'closinghome'], cD: ['b365cd', 'kpmsx', 'kapmsx', 'msxkapanis', 'kapanisx', 'msx', 'closex', 'closingdraw'], cA: ['b365ca', 'kpms2', 'kapms2', 'ms2kapanis', 'kapanis2', 'ms2', 'close2', 'closingaway'],
-  oO: ['b365>2.5', 'ust25acilis', 'acust25', 'over25'], oU: ['b365<2.5', 'alt25acilis', 'acalt25', 'under25'],
-  cO: ['b365c>2.5', 'ust25', '2.5ust', 'kpust25', 'closeover25'], cU: ['b365c<2.5', 'alt25', '2.5alt', 'kpalt25', 'closeunder25'],
-  iH: ['iy1', 'ht1', 'iyms1'], iD: ['iyx', 'htx', 'iymsx'], iA: ['iy2', 'ht2', 'iyms2'],
-  kY: ['kgvar', 'bttsyes', 'kg_var', 'gg'], kN: ['kgyok', 'bttsno', 'ng'],
-  ahL: ['b365ah', 'ahh', 'ahcizgi'], ahH: ['b365ahh', 'ahev'], ahA: ['b365aha', 'ahdep'], cahL: ['b365cah', 'ahch'], cahH: ['b365cahh'], cahA: ['b365caha'],
-  i05O: ['iy05ust', 'iy0.5ust', 'ht05over'], i05U: ['iy05alt', 'iy0.5alt', 'ht05under'], i15O: ['iy15ust', 'iy1.5ust', 'ht15over'], i15U: ['iy15alt', 'iy1.5alt', 'ht15under'],
-};
-const TARGETS = ['d', 's', 'lg', 'country', 'h', 'a', 'fh', 'fa', 'hh', 'ha', 'ftscore', 'htscore', ...ODDS, ...LINES];
-const TLABEL = { d: 'Tarih *', s: 'Sezon', lg: 'Lig', country: 'Ülke', h: 'Ev sahibi *', a: 'Deplasman *', fh: 'MS ev gol', fa: 'MS dep gol', hh: 'İY ev gol', ha: 'İY dep gol', ftscore: 'MS skor (2-1)', htscore: 'İY skor (1-0)', ...FIELD };
-let IMP = null;
-function vData(root) {
-  const m = S.manifest;
-  root.innerHTML = `
-  <button class="btn sm" id="gopanel" style="margin-bottom:12px">Panel / genel özet ›</button>
-  <div class="grid g4">${kpi('Veritabanı', NF(DB.n) + ' maç', `${NF(countRel(2))} doğrulanmış Bet365`)}
-    ${kpi('Son otomatik güncelleme', m ? m.generated_at.replace('T', ' ').slice(0, 16) : '—', m ? 'GitHub Actions · günlük' : 'Henüz çalışmadı')}
-    ${kpi('Son çalıştırma', m?.last_run ? '+' + NF(m.last_run.added) : '—', m?.last_run ? `${m.last_run.files} dosya · ${NF(m.last_run.dup)} mükerrer · ${NF(m.last_run.skipped_no_b365)} B365'siz satır atlandı` : '')}
-    ${kpi('İçe aktarımlar', S.imports.length, 'tarayıcıda (IndexedDB) kalıcı')}</div>
-  <div class="card" style="margin-top:14px"><h3>Lig bazında veri kapsamı <span class="tag real">gerçek veri</span></h3><div class="tw">${DB.n ? leagueCovTable() : '<div class="empty">Henüz veri yok</div>'}</div>
-    <div class="muted" style="font-size:11.5px;margin-top:8px">Yüzdeler, ligdeki maçlardan ilgili alanı dolu olanların oranıdır. Eksik alanlar boş bırakılır; tahmin ile doldurulmaz. Parantez içi sezon: kapanış oranlarının %50'den fazla maçta bulunduğu ilk sezon.</div></div>
-  ${m ? `<div class="card" style="margin-top:14px"><h3>Sezon × alan kapsam matrisi</h3><div class="row" style="margin-bottom:10px"><select class="sel" id="covlg" style="max-width:320px">${Object.entries(m.leagues).sort((a, b) => b[1].matches - a[1].matches).map(([c, l]) => `<option value="${c}">${esc(l.country)} ${esc(l.name)}</option>`).join('')}</select></div><div id="covm"></div></div>` : ''}
-  <div class="card" style="margin-top:14px"><h3>Veri içe aktar · CSV / Excel / JSON</h3>
-    <div class="drop" id="drop">Dosyayı buraya bırakın veya <b>seçmek için dokunun</b><br><span class="muted" style="font-size:12px">football-data.co.uk CSV'leri, Kaggle aynaları veya kendi tablolarınız. Sütunlar otomatik eşlenir, sonra kontrol edebilirsiniz.</span></div>
-    <input type="file" id="file" accept=".csv,.txt,.json,.xlsx,.xls" multiple hidden>
-    <div id="impui"></div></div>
-  <div class="card" style="margin-top:14px"><h3>İçe aktarma geçmişi</h3>${S.imports.length ? `<div class="tw"><table><thead><tr><th>Tarih</th><th>Kaynak</th><th class="n">Kayıt</th><th>Güvenilirlik</th><th></th></tr></thead><tbody>${S.imports.map(im => `<tr><td class="mono">${esc(im.date.slice(0, 16).replace('T', ' '))}</td><td>${esc(im.name)}</td><td class="n">${NF(im.records.length)}</td><td><span class="tag ${REL[im.rel][1]}">${REL[im.rel][0]}</span></td><td><button class="btn sm" data-del="${im.id}">Kaldır</button></td></tr>`).join('')}</tbody></table></div>` : '<span class="muted">Henüz içe aktarım yok.</span>'}</div>
-  <div class="card" style="margin-top:14px"><h3>Otomatik güncelleme sistemi</h3><div style="font-size:13px;color:var(--tx2)">
-    <p><b>.github/workflows/update-data.yml</b> her gün çalışır ve <b>scripts/build_data.py</b> ile football-data.co.uk'tan son iki sezonu indirir. Elle çalıştırıp <i>full</i> seçeneğiyle 2000/01'den itibaren tüm arşivi yeniden tarayabilirsiniz (GitHub → Actions → "Bet365 veri güncelle" → Run workflow).</p>
-    <p>Kurallar: yalnızca <span class="mono">B365*</span> sütunları Bet365 olarak kaydedilir · Bet365 oranı olmayan satırlar atlanır · mevcut kayıt silinmez, sadece boş alanlar doldurulur · mükerrerler (lig + tarih + ev + deplasman) birleştirilir · her dosyanın indirme kaydı <a href="data/fetch_log.json" target="_blank">data/fetch_log.json</a> dosyasında tutulur.</p></div>
-    <div class="row"><button class="btn sm" id="dlall">Tüm veritabanını CSV indir</button></div></div>`;
-  root.querySelector('#gopanel').onclick = () => { VIEW = 'dash'; location.hash = 'dash'; render(); };
-  const drop = root.querySelector('#drop'), file = root.querySelector('#file');
-  drop.onclick = () => file.click();
-  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over');
-  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); readFiles(e.dataTransfer.files); };
-  file.onchange = () => readFiles(file.files);
-  root.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Bu içe aktarımı kaldırmak istiyor musunuz? (football-data kayıtları etkilenmez)')) return; await IDB.del(b.dataset.del); location.reload(); });
-  root.querySelector('#dlall').onclick = () => exportCSV(Array.from({ length: DB.n }, (_, i) => i));
-  const covlg = root.querySelector('#covlg');
-  if (covlg) { const dr = () => { const L = m.leagues[covlg.value]; root.querySelector('#covm').innerHTML = `<div class="tw" style="max-height:420px"><table><thead><tr><th>Sezon</th><th class="n">Maç</th><th class="n">Açılış* 1X2</th><th class="n">Kapanış 1X2</th><th class="n">İY skor</th><th class="n">2.5 Ü/A açılış*</th><th class="n">2.5 Ü/A kapanış</th><th class="n">AH açılış*</th><th class="n">AH kapanış</th></tr></thead><tbody>${Object.entries(L.seasons).reverse().map(([s, v]) => `<tr><td class="mono">${esc(s)}</td><td class="n">${v.n}</td>${['pre1x2', 'close1x2', 'ht', 'ou', 'closeOU', 'ah', 'closeAH'].map(k => `<td class="n" style="background:rgba(53,211,192,${((v[k] || 0) / 100 * 0.35).toFixed(2)})">${v[k] ?? '–'}%</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }; covlg.onchange = dr; dr(); }
-  if (IMP) renderImport();
-}
-async function readFiles(files) {
-  const all = [];
-  for (const f of files) {
-    try {
-      let rows;
-      if (/\.json$/i.test(f.name)) { const j = JSON.parse(await f.text()); rows = Array.isArray(j) ? j : j.rows && j.cols ? j.rows.map(r => Object.fromEntries(j.cols.map((c, i) => [c, r[i]]))) : j.matches || j.data || []; }
-      else if (/\.xlsx?$/i.test(f.name)) { await loadXLSX(); const wb = XLSX.read(await f.arrayBuffer(), { cellDates: false }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }); }
-      else rows = parseCSV(await decodeText(await f.arrayBuffer()));
-      all.push({ name: f.name, rows, guessLg: /^([A-Z]{1,3}\d?)\.csv$/i.exec(f.name)?.[1]?.toUpperCase() || '' });
-    } catch (e) { alert(f.name + ' okunamadı: ' + e.message); }
-  }
-  if (!all.length) return;
-  const rows = all.flatMap(x => x.rows.map(r => ({ ...r, __lg: x.guessLg })));
-  const cols = [...new Set(rows.slice(0, 200).flatMap(r => Object.keys(r)))].filter(c => c !== '__lg');
-  const map = {}; const fc = cols.map(c => [c, fold(c)]);
-  for (const t of TARGETS) { const al = ALIASES[t] || [t]; const hit = fc.find(([, f]) => al.map(fold).includes(f)); if (hit) map[t] = hit[0]; }
-  const isFD = cols.includes('B365H') || cols.includes('B365CH');
-  IMP = { files: all.map(x => x.name), rows, cols, map, isFD, rel: isFD ? 1 : 0, name: all.map(x => x.name).join(', '), url: '', league: all[0].guessLg || '' };
-  renderImport();
-}
-function decodeText(buf) { try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^﻿/, ''); } catch { return new TextDecoder('windows-1252').decode(buf); } }
-function parseCSV(txt) {
-  const first = txt.split(/\r?\n/, 1)[0], dl = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
-  const out = [], row = []; let f = '', q = false, rows = [];
-  for (let i = 0; i < txt.length; i++) {
-    const ch = txt[i];
-    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
-    else if (ch === '"') q = true; else if (ch === dl) { row.push(f); f = ''; }
-    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; row.push(f); rows.push(row.splice(0)); f = ''; }
-    else f += ch;
-  }
-  if (f || row.length) { row.push(f); rows.push(row.splice(0)); }
-  const head = rows.shift()?.map(h => h.trim()) || [];
-  for (const r of rows) { if (!r.some(c => c.trim())) continue; const o = {}; head.forEach((h, i) => { if (h) o[h] = r[i] ?? ''; }); out.push(o); }
-  return out;
-}
-function loadXLSX() { return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = () => no(new Error('Excel kütüphanesi yüklenemedi')); document.head.appendChild(s); }); }
-function convertRows() {
-  const { rows, map } = IMP, out = [], miss = { d: 0, h: 0, a: 0, ft: 0, odds: 0 };
-  const sc = v => { const m = /(\d+)\s*[-:]\s*(\d+)/.exec(String(v || '')); return m ? [+m[1], +m[2]] : null; };
-  for (const r of rows) {
-    const g = t => map[t] ? r[map[t]] : undefined, rec = {};
-    rec.d = parseDateAny(g('d')); rec.h = String(g('h') ?? '').trim(); rec.a = String(g('a') ?? '').trim();
-    rec.s = String(g('s') ?? '').trim() || null; rec.lg = String(g('lg') ?? '').trim() || r.__lg || IMP.league || 'USER';
-    const ip = v => { const x = parseInt(v); return isFinite(x) ? x : null; };
-    rec.fh = ip(g('fh')); rec.fa = ip(g('fa')); rec.hh = ip(g('hh')); rec.ha = ip(g('ha'));
-    if (rec.fh == null && map.ftscore) { const s = sc(g('ftscore')); if (s) [rec.fh, rec.fa] = s; }
-    if (rec.hh == null && map.htscore) { const s = sc(g('htscore')); if (s) [rec.hh, rec.ha] = s; }
-    let anyOdd = false; for (const k of ODDS) { const v = pf(g(k)); rec[k] = v > 1 ? v : null; if (v > 1) anyOdd = true; }
-    for (const k of LINES) { const v = pf(g(k)); rec[k] = isFinite(v) ? v : null; }
-    if (!rec.d) miss.d++; if (!rec.h) miss.h++; if (!rec.a) miss.a++; if (rec.fh == null) miss.ft++; if (!anyOdd) miss.odds++;
-    if (rec.d && rec.h && rec.a) out.push(rec);
-  }
-  return { out, miss };
-}
-function renderImport() {
-  const el = $('#impui'); if (!el || !IMP) return;
-  const { out, miss } = convertRows();
-  const seen = new Set(); let dupIn = 0; for (const r of out) { const k = r.lg + r.d + normTeam(r.h) + normTeam(r.a); if (seen.has(k)) dupIn++; seen.add(k); }
-  let dupDb = 0; for (const r of out) { const li = DB.lgIdx.get(r.lg); if (li != null && DB.keys.has(li + '|' + dateInt(r.d) + '|' + normTeam(r.h) + '|' + normTeam(r.a))) dupDb++; }
-  el.innerHTML = `<div class="sec-title">${esc(IMP.files.join(', '))} · ${NF(IMP.rows.length)} satır</div>
-    <div class="grid g2"><div class="grp"><div class="gh">Sütun eşleme (otomatik — kontrol edin)</div><div class="fgrid">${TARGETS.map(t => `<div class="fld"><label>${TLABEL[t]}</label><select class="sel" data-t="${t}" style="font-size:12px;padding:6px"><option value="">—</option>${IMP.cols.map(c => `<option ${IMP.map[t] === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>`).join('')}</div></div>
-    <div><div class="grp"><div class="gh">Kaynak ve güvenilirlik</div>
-      <div class="fld"><label>Kaynak adı</label><input id="iname" value="${esc(IMP.name)}"></div>
-      <div class="fld" style="margin-top:8px"><label>Kaynak bağlantısı</label><input id="iurl" placeholder="https://…" value="${esc(IMP.url)}"></div>
-      <div class="fld" style="margin-top:8px"><label>Lig kodu (dosyada lig yoksa)</label><input id="ilg" value="${esc(IMP.league)}" placeholder="ör. T1"></div>
-      <div class="fld" style="margin-top:8px"><label>Oranların bahisçisi</label><select class="sel" id="irel"><option value="1">Bet365 — kaynağını ben doğruladım</option><option value="0">Belirsiz / başka bahisçi (Bet365 olarak sayılmaz)</option></select></div>
-      ${IMP.isFD ? '<div class="note info" style="margin-top:8px">Dosyada B365 sütunları bulundu (football-data biçimi).</div>' : '<div class="note" style="margin-top:8px">Dosyada B365 sütun adı yok. Bet365 olduğunu doğrulayamıyorsanız "Belirsiz" seçin.</div>'}</div>
-      <div class="grp" style="margin-top:12px"><div class="gh">Kontrol raporu</div><div style="font-size:12.5px;line-height:1.9">
-        Geçerli kayıt: <b>${NF(out.length)}</b> / ${NF(IMP.rows.length)}<br>Tarihi okunamayan: <b>${miss.d}</b> · takım eksik: <b>${miss.h + miss.a}</b><br>
-        Skoru eksik: <b>${miss.ft}</b> · hiç oranı olmayan: <b>${miss.odds}</b><br>Dosya içi mükerrer: <b>${dupIn}</b> · veritabanında zaten var: <b>${dupDb}</b> (birleştirilir, silinmez)</div></div>
-      <div class="row" style="margin-top:12px"><button class="btn pri" id="idoit">İçe aktar</button><button class="btn" id="icancel">Vazgeç</button></div></div></div>
-    <div class="tw" style="margin-top:12px;max-height:260px"><table><thead><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>MS</th><th>İY</th>${ODDS.filter(k => IMP.map[k]).map(k => `<th class="n">${FIELD[k]}</th>`).join('')}</tr></thead><tbody>${out.slice(0, 15).map(r => `<tr><td class="mono">${r.d}</td><td>${esc(r.lg)}</td><td>${esc(r.h)} – ${esc(r.a)}</td><td class="mono">${r.fh ?? '–'}-${r.fa ?? '–'}</td><td class="mono">${r.hh ?? '–'}-${r.ha ?? '–'}</td>${ODDS.filter(k => IMP.map[k]).map(k => `<td class="n">${F2(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  el.querySelector('#irel').value = IMP.rel;
-  el.querySelectorAll('select[data-t]').forEach(s => s.onchange = () => { IMP.map[s.dataset.t] = s.value; renderImport(); });
-  el.querySelector('#iname').onchange = e => IMP.name = e.target.value; el.querySelector('#iurl').onchange = e => IMP.url = e.target.value;
-  el.querySelector('#ilg').onchange = e => { IMP.league = e.target.value.trim().toUpperCase(); renderImport(); };
-  el.querySelector('#irel').onchange = e => IMP.rel = +e.target.value;
-  el.querySelector('#icancel').onclick = () => { IMP = null; el.innerHTML = ''; };
-  el.querySelector('#idoit').onclick = async () => {
-    const im = { id: 'imp_' + Date.now(), name: IMP.name || 'İçe aktarım', url: IMP.url, rel: IMP.rel, league: IMP.league, date: new Date().toISOString(), records: out };
-    const st = { add: 0, dup: 0, filled: 0, bad: 0 }; applyImport(im, st);
-    const ok = await IDB.put(im); S.imports.push(im); DB.ver++; IMP = null;
-    alert(`İçe aktarıldı: ${st.add} yeni maç, ${st.dup} mükerrer birleştirildi (${st.filled} boş alan dolduruldu), ${st.bad} geçersiz.${ok ? '' : '\nUyarı: tarayıcı depolaması kullanılamadı; aktarım sayfa yenilenince kaybolur.'}`);
-    render();
-  };
-}
-
-/* ---------- KAYNAK ARAŞTIRMASI ---------- */
-function vSrc(root) {
-  root.setAttribute('data-keep', '1'); setTimeout(() => root.removeAttribute('data-keep'), 0);
-  const R = [
-    ['football-data.co.uk — ana ligler', 'CSV (doğrudan indirme)', 'Ücretsiz', 'Yok', 'B365 1X2 erken oran, B365 2.5 Ü/A erken oran, B365 kapanış 1X2 ve 2.5 Ü/A (son sezonlar), MS ve İY skorları', '22 lig (Süper Lig dahil), 2000/01 → bugün', 'real', 'KULLANILIYOR'],
-    ['football-data.co.uk — ek ligler (new/*.csv)', 'CSV', 'Ücretsiz', 'Yok', 'Dosyada bulunan B365 sütunları (çoğunlukla kapanış); İY skoru yok', '16 lig (Brezilya, Arjantin, ABD, Japonya, İskandinavya…)', 'real', 'KULLANILIYOR (B365 sütunu olmayan satırlar atlanır)'],
-    ['Kaggle veri setleri', 'CSV indirme', 'Ücretsiz (hesap gerekir)', 'Kaggle hesabı', 'Çoğu football-data.co.uk arşivinin kopyası', 'Değişken', 'user', 'İçe aktarma ile desteklenir — mükerrer kontrolü yapılır'],
-    ['GitHub açık veri setleri / soccerdata kütüphanesi', 'CSV / Python', 'Ücretsiz', 'Yok', 'Oran verisi olanlar football-data.co.uk\'u kaynak alıyor', 'Aynı', 'user', 'Ayrı kaynak değil; içe aktarılabilir'],
-    ['OddsPortal / BetExplorer', 'Web sayfası', 'Ücretsiz görüntüleme', 'Yok', 'Maç başına açılış ve kapanış oranı, oran geçmişi', 'Geniş', 'unk', 'KULLANILMADI — toplu indirme sunmuyor; otomatik kazıma kullanım koşulları açısından uygun değil'],
-    ['Bet365 (resmi)', '—', '—', '—', 'Tarihsel oran arşivi veya dışa aktarma sunmuyor', '—', 'unk', 'Kaynak yok'],
-    ['Ücretli oran API\'leri (ör. The Odds API, Sportmonks, TheStatsAPI)', 'REST API', 'Ücretli / abonelik', 'API anahtarı', 'Bazıları Bet365 açılış/kapanış ve geniş pazar geçmişi sunduğunu belirtiyor', 'Geniş', 'unk', 'KULLANILMADI — ücretsiz değil; anahtar istemedik'],
-    ['Apify football-data kazıyıcıları', 'Bulut servisi', 'Ücretli kullanım', 'Hesap', 'football-data.co.uk ile aynı veri', 'Aynı', 'unk', 'Gereksiz — veri zaten ücretsiz alınıyor'],
-  ];
-  root.innerHTML = `
-  <div class="note info"><b>Sonuç:</b> API anahtarı ve ücret gerektirmeyen, toplu indirilebilir ve sütunları açıkça Bet365 olarak etiketlenmiş tek kapsamlı kaynak <b>football-data.co.uk</b>. Platformdaki tüm "doğrulanmış Bet365" kayıtları buradan gelir.</div>
-  <div class="card" style="margin-top:14px"><h3>İncelenen kaynaklar</h3><div class="tw"><table><thead><tr><th>Kaynak</th><th>Biçim</th><th>Ücret</th><th>Gereken</th><th>Bet365 alanları</th><th>Kapsam</th><th>Durum</th></tr></thead><tbody>
-    ${R.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td style="white-space:normal;min-width:240px">${esc(r[4])}</td><td style="white-space:normal;min-width:160px">${esc(r[5])}</td><td style="white-space:normal;min-width:200px"><span class="tag ${r[6]}">${esc(r[7])}</span></td></tr>`).join('')}</tbody></table></div></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>Ücretsiz olarak bulunamayan Bet365 verileri</h3><ul style="margin:0;padding-left:18px;color:var(--tx2);font-size:13px;line-height:1.8">
-      <li><b>Gerçek açılış oranı:</b> toplu ücretsiz kaynak yok. Yerine football-data'nın erken (Cuma/Salı) <span class="mono">B365H/D/A</span> oranı "Açılış*" olarak gösterilir.</li>
-      <li><b>İlk yarı 1X2 oranları</b></li><li><b>Karşılıklı gol (KG) oranları</b></li><li><b>İY 0.5 / 1.5 Üst/Alt oranları</b></li>
-      <li><b>Dakika dakika oran değişim geçmişi</b> (yalnızca erken → kapanış farkı mevcut)</li></ul>
-      <div class="note" style="margin-top:10px">Bu alanlar platformda hazır; elinizde doğrulanmış bir dosya olursa Veri Merkezi'nden içe aktarabilirsiniz. Tahminle doldurulmaz.</div></div>
-    <div class="card"><h3>Alan sözlüğü (football-data.co.uk)</h3><table><tbody>
-      ${[['B365H / D / A', 'Açılış* (erken) 1X2', 'oH oD oA'], ['B365CH / CD / CA', 'Kapanış 1X2', 'cH cD cA'], ['B365>2.5 / <2.5', 'Açılış* 2.5 Ü/A', 'oO oU'], ['B365C>2.5 / C<2.5', 'Kapanış 2.5 Ü/A', 'cO cU'], ['FTHG / FTAG', 'MS gol', 'fh fa'], ['HTHG / HTAG', 'İY gol', 'hh ha']].map(r => `<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td class="mono muted">${r[2]}</td></tr>`).join('')}</tbody></table>
-      <div class="muted" style="font-size:11.5px;margin-top:8px">Kaynak: <a href="https://www.football-data.co.uk/notes.txt" target="_blank" rel="noopener">football-data.co.uk/notes.txt</a></div></div></div>
-  <div class="note" style="margin-top:14px">Bu platform bir araştırma aracıdır; bahis tavsiyesi vermez. Geçmiş performans gelecekteki sonucu garanti etmez.</div>`;
-}
-
 /* ============================ BAŞLAT ============================ */
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v !== VIEW && VIEWS.find(x => x.id === v)) { VIEW = v; render(); } });
+window.addEventListener('hashchange',()=>{const id=route();if(id!==VIEW){VIEW=id;render();window.scrollTo(0,0)}});
 render(); loadAll();
 
 let checkingLive=false;

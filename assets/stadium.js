@@ -29,3 +29,13 @@
  const internal=document.referrer.startsWith(new URL('./',location.href).href);
  if(!internal || performance.getEntriesByType('navigation')[0]?.type==='reload')play(true);
 })();
+(() => {
+ const sky=document.createElement('div');
+ sky.className='kong-night';sky.setAttribute('aria-hidden','true');
+ for(let n=0;n<38;n++){
+  const mote=document.createElement('i');
+  mote.style.cssText='--x:'+(Math.random()*110-10)+'%;--speed:'+(8+Math.random()*11)+'s;--delay:-'+Math.random()*20+'s;--glow:'+(n%4?'#27ff96':'#ffd53d');
+  sky.append(mote);
+ }
+ document.body.prepend(sky);
+})();
