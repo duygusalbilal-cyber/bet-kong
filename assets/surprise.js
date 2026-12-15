@@ -69,7 +69,7 @@ async function surpriseView(root){
  <label>Fark<select id="htTol"><option value="0" selected>Birebir oranlar</option>${[1,2,3,5,8].map(t=>`<option value="${t}">±${t} yüzde puan</option>`).join('')}</select></label>
  <label>Durum<select id="htState"><option value="next">Başlamamış</option><option value="all">Tüm bülten</option></select></label>
  <label>Örneklem<select id="htMin"><option value="0">Hepsi</option><option>50</option><option>100</option><option>500</option></select></label></div>
- <p>Türkiye saati · Bülten güncellemeleri　OddsPapi <span id="htStamp">${stamp(fx.live.generated_at)}</span>　/　Football-Data ${stamp(fx.generated_at)}. Bülten dakikada bir kontrol edilir. Oran saatleri maç bazındadır.</p>
+ <p>Türkiye saati · Bülten güncellemeleri　OddsPapi <span id="htStamp">${stamp(fx.live.generated_at)}</span>　/　Football-Data ${stamp(fx.generated_at)}. Oran saatleri maç bazındadır.</p>
  ${live.status==='rejected'||files.status==='rejected'?'<p role="alert">Bir veya daha fazla bülten yüklenemedi. Liste eksik olabilir.</p>':''}
  <div id="htResults"></div></div>`;
  let day=2;
@@ -133,7 +133,7 @@ async function surpriseView(root){
  el.refreshLive=live=>{
   if(trDay(Date.now())!==days[0])return surpriseView(root);
   const open=new Set([...el.querySelectorAll('details[open] h3')].map(h=>h.textContent));
-  fx.live=live;
+  fx.live=live;el.feedRows=live.rows;
   fixtures=htFixtures(fx,Date.now());
   $('#htStamp').textContent=stamp(live.generated_at);
   el.querySelectorAll('[data-day]').forEach(b=>{
@@ -143,7 +143,8 @@ async function surpriseView(root){
   draw();
   el.querySelectorAll('details h3').forEach(h=>{if(open.has(h.textContent))h.closest('details').open=true});
  };
- el.version=fx.live.generated_at;
+ el.feedRows=fx.live.rows;el.version=fx.live.generated_at;
+ scheduleFeed(fx.live);
  $('#htRefresh').onclick=()=>surpriseView(root);
  draw();
 }

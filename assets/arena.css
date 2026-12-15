@@ -61,3 +61,5 @@ main .card{padding:12px}.grid>*{min-width:0}
 #fl .on{order:-1}
 #fl small{margin-left:6px}
 @media(min-width:821px){.billboard .stadium:before{background-position:center 23%}}
+#feedInfo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;margin:12px 0;background:#08231bf5;border-radius:14px;border:1px solid var(--line2);color:#bfe6d3;font-size:13px}
+#feedInfo button{color:var(--acc)}

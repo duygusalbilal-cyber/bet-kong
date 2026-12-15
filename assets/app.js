@@ -398,6 +398,11 @@ function render() {
   $('#bookbar').querySelectorAll('[data-book]').forEach(x => x.onclick = () => { if (x.dataset.book !== BOOK) setBook(x.dataset.book); });
   document.querySelector('.brand small').textContent = BK.name.toUpperCase() + ' ARŞİVİ';
   const root = $('#view'); root.innerHTML = '';
+  $('#feedInfo')?.remove();
+  if(['today','surprise'].includes(VIEW)&&['b365','b365r'].includes(BOOK)){
+    root.insertAdjacentHTML('beforebegin','<div id="feedInfo"><span>Bet365 · Bülten kontrol ediliyor…</span><button class="btn sm">Şimdi kontrol et</button></div>');
+    $('#feedInfo button').onclick=()=>checkLive(true);
+  }
   if (!S.ready) { root.innerHTML = `<div class="empty">Veritabanı yükleniyor…<div class="progress"><i style="width:${S.total ? 100 * S.loaded / S.total : 5}%"></i></div></div>`; return; }
   if(BOOK==='b365'&&['manual','today','move','search'].includes(VIEW)){
     const info=document.createElement('div');info.className='note info archive-info';
@@ -421,7 +426,7 @@ const emptyManual = { h: '', d: '', a: '', o: '', u: '', l: '', x: '', y: '', to
 const manualState = { ...emptyManual, ...ls.get(manualKey, {}) };
 const T = manualState;
 let fixtureTol = 0;
-let FIX = null;
+let FIX = null, checkingLive=false,feedTimer,lastCheck=0;
 async function loadFixtures() {
   if (FIX) return FIX;
   try { const r = await fetch(DBASE + 'fixtures.json', { cache: 'no-cache' }); FIX = r.ok ? await r.json() : { rows: [] }; } catch { FIX = { rows: [] }; }
@@ -430,7 +435,7 @@ async function loadFixtures() {
     try { const r = await fetch('data/live/fixtures.json', { cache: 'no-cache' }); if (r.ok) FIX.live = await r.json(); } catch {}
     try { const r = await fetch('data/live/true_odds.json', { cache: 'no-cache' }); if (r.ok) FIX.liveTrue = (await r.json()).rows || {}; } catch {}
     // Biten maçlar: OddsPapi oran geçmişinden gerçek açılış ve kapanış, kartlardaki ilk/son görülen oranın yerine geçer
-    for (const r of FIX.live.rows || []) { const t = (FIX.liveTrue || {})[r.id]; if (t && t.oH) { Object.assign(r, t); r.trueOdds = true; } }
+    for (const r of FIX.live.rows || []) { const t = (FIX.liveTrue || {})[r.id]; if (t && t.oH && Date.parse(r.start)<=Date.now()) { Object.assign(r, t); r.trueOdds = true; } }
   }
   return FIX;
 }
@@ -584,13 +589,14 @@ function ukToTr(d, t) {
 }
 /** Kullanıcının elle eklediği maçlar (bu cihazda, bahisçiye göre ayrı) */
 const myFx = () => ls.get('myfx_' + BOOK, []);
+function fixtureId(r){return r.live?'live:'+r.id:r.man?'mine:'+r.id:JSON.stringify([r.trd,r.trt,r.h,r.a]);}
 function fxRows(fx) {
   const src = (fx.rows || []).filter(r => r.oH && r.oD && r.oA).map(r => { const tr = ukToTr(r.d, r.t); return { ...r, trd: tr.d, trt: tr.t }; });
   const mine = myFx().map(r => ({ ...r, trd: r.d, trt: r.t, man: true }));
-  // OddsPapi maçları: football-data listesinde zaten olanları tekrar gösterme
-  const key4 = (s) => normTeam(s).slice(0, 4), seen = new Set(src.map(r => r.trd + key4(r.h) + key4(r.a)));
-  const live = liveRows(fx.live || {}).filter(r => !seen.has(r.trd + key4(r.h) + key4(r.a)));
-  return [...src, ...live, ...mine].filter(r => r.trd >= todayStr()).sort((a, b) => (a.trd + a.trt).localeCompare(b.trd + b.trt) || (a.lg || '').localeCompare(b.lg || ''));
+  // Prefer the tracked Bet365 quote to an opening-only duplicate.
+  const key4 = (s) => normTeam(s).slice(0, 4), live = liveRows(fx.live || {}), seen = new Set(live.map(r => r.trd + key4(r.h) + key4(r.a)));
+  const early = src.filter(r => !seen.has(r.trd + key4(r.h) + key4(r.a)));
+  return [...early, ...live, ...mine].filter(r => r.trd >= todayStr()).sort((a, b) => (a.trd + a.trt).localeCompare(b.trd + b.trt) || (a.lg || '').localeCompare(b.lg || ''));
 }
 function addFxModal(after) {
   const names = [...new Set(DB.teams)].sort((a, b) => a.localeCompare(b, 'tr'));
@@ -663,12 +669,13 @@ function leagueCounts(fixtures) {
 async function vToday(root) {
   root.innerHTML = '<div class="empty">Günün maçları yükleniyor…</div>';
   const fx = await loadFixtures(); if (VIEW !== 'today') return;
+  scheduleFeed(fx.live);
   const V = FXS.view === 'c' ? 'c' : 'o';
   // Açılış sekmesi: açılış oranı olan maçlar (football-data, OddsPapi ilk görülen, elle girilen açılış)
   // Kapanış sekmesi: son/kapanış oranı olan maçlar (OddsPapi son oran, elle girilen güncel oran)
   const rows = fxRows(fx).filter(r => V === 'o' ? (r.man ? r.basis !== 'c' : true) : (r.man ? r.basis === 'c' : !!r.cH));
   for (const r of rows) if (!r.man) r.basis = V;
-  if (FXSEL != null && rows[FXSEL]) return fxDetail(root, rows[FXSEL], rows);
+  const selected=FXSEL && rows.find(r=>fixtureId(r)===FXSEL); if(selected) return fxDetail(root,selected,rows);
   FXSEL = null;
 
   const t0 = todayStr(), t1 = todayStr(1);
@@ -679,7 +686,7 @@ async function vToday(root) {
   const dayLbl = d => d === t0 ? 'Bugün' : d === t1 ? 'Yarın' : new Date(d + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   root.innerHTML = `
   <button class="btn pri" id="fxadd" style="width:100%;margin-bottom:12px;padding:11px">+ Maç ekle (Flashscore vb.'den ${esc(BK.name)} oranlarıyla)</button>
-  <div class="seg" id="fxview" style="display:flex;margin-bottom:12px"><button data-v="o" class="${V === 'o' ? 'on' : ''}" style="flex:1;text-align:center;padding:11px;font-size:14px;font-weight:700">AÇILIŞ ORANLARI</button><button data-v="c" class="${V === 'c' ? 'on' : ''}" style="flex:1;text-align:center;padding:11px;font-size:14px;font-weight:700">KAPANIŞ / SON ORANLAR</button></div>
+  <div class="seg" id="fxview" style="display:flex;margin-bottom:12px"><button data-v="o" class="${V === 'o' ? 'on' : ''}" style="flex:1;text-align:center;padding:11px;font-size:14px;font-weight:700">AÇILIŞ ORANLARI</button><button data-v="c" class="${V === 'c' ? 'on' : ''}" style="flex:1;text-align:center;padding:11px;font-size:14px;font-weight:700">SON ORANLAR</button></div>
   <div class="row" style="margin-bottom:12px">
     <div class="seg" id="fxday"><button data-v="today" class="${FXS.day === 'today' ? 'on' : ''}">Bugün (${rows.filter(r => r.trd === t0).length})</button><button data-v="tomorrow" class="${FXS.day === 'tomorrow' ? 'on' : ''}">Yarın (${rows.filter(r => r.trd === t1).length})</button><button data-v="all" class="${FXS.day === 'all' ? 'on' : ''}">Tümü (${rows.length})</button></div>
     <label class="chk"><input type="checkbox" id="fxsame" ${FXS.same ? 'checked' : ''}> Geçmiş maçları yalnız aynı ligde ara</label></div>
@@ -711,7 +718,7 @@ async function vToday(root) {
       const k = rows.indexOf(r);
       html += `<div class="grp" data-k="${k}" style="margin-bottom:8px;cursor:pointer">
         <div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><div style="min-width:0"><span class="mono muted" style="font-size:12px">${esc(r.trt)}</span> <b>${esc(r.h)} – ${esc(r.a)}</b>${r.man ? ` <span class="tag user">elle · ${r.basis === 'c' ? 'güncel→kapanış' : 'açılış'}</span>` : ''}${r.live && r.trueOdds ? ` <span class="tag real">bitti · gerçek açılış/kapanış</span>` : r.live && r.started ? ` <span class="tag real">başladı</span>` : ''}</div>${r.man ? `<button class="btn sm" data-rm="${esc(r.id)}" title="Sil">✕</button>` : ''}<span style="color:var(--acc);font-size:18px">›</span></div>
-        <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0">${[['1', 'H'], ['X', 'D'], ['2', 'A']].map(([l, c]) => `<div style="text-align:center;padding:7px;border-radius:9px;background:var(--bg);border:1px solid var(--line2)"><div class="muted" style="font-size:10px">MS ${l} ${V === 'o' ? (r.trueOdds ? 'gerçek açılış' : 'açılış') : (r.trueOdds ? 'gerçek kapanış' : r.started ? 'kapanış' : 'son')}</div><div class="mono" style="font-size:16px;font-weight:700;color:${HEX[c]}">${F2(fxOdd(r, c, V))}</div></div>`).join('')}</div>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0">${[['1', 'H'], ['X', 'D'], ['2', 'A']].map(([l, c]) => `<div style="text-align:center;padding:7px;border-radius:9px;background:var(--bg);border:1px solid var(--line2)"><div class="muted" style="font-size:10px">MS ${l} ${V === 'o' ? (r.trueOdds ? 'gerçek açılış' : 'açılış') : (r.trueOdds ? 'gerçek kapanış' : r.started ? 'son kayıt' : 'son')}</div><div class="mono" style="font-size:16px;font-weight:700;color:${HEX[c]}">${F2(fxOdd(r, c, V))}</div></div>`).join('')}</div>
         ${r.live && r.cH ? (() => { const mv = k => { const a = r['o' + k], b = r['c' + k]; if (!(a && b) || a === b) return ''; const pc = 100 * (b - a) / a; return `<span class="mv ${pc < 0 ? 'dn' : 'up'}">${pc < 0 ? '▼' : '▲'}${Math.abs(pc).toFixed(1)}%</span>`; };
           return V === 'o'
             ? `<div style="font-size:11.5px;margin:-2px 0 6px"><span class="muted">${r.trueOdds ? 'Gerçek kapanış' : 'Son görülen ' + trTime(r.lastAt)}:</span> <span class="mono">${F2(r.cH)} ${mv('H')} / ${F2(r.cD)} ${mv('D')} / ${F2(r.cA)} ${mv('A')}</span></div>`
@@ -721,7 +728,7 @@ async function vToday(root) {
         <div class="qs" data-q="${k}" style="font-size:12px;line-height:1.7"><span class="muted">hesaplanıyor…</span></div></div>`;
     }
     el.innerHTML = html;
-    el.querySelectorAll('[data-k]').forEach(d => d.onclick = e => { if (e.target.closest('[data-rm]')) return; FXSEL = +d.dataset.k; window.scrollTo(0, 0); render(); });
+    el.querySelectorAll('[data-k]').forEach(d => d.onclick = e => { if (e.target.closest('[data-rm]')) return; FXSEL = fixtureId(rows[+d.dataset.k]); window.scrollTo(0, 0); render(); });
     el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { if (!confirm('Bu maç listeden silinsin mi?')) return; ls.set('myfx_' + BOOK, myFx().filter(x => x.id !== b.dataset.rm)); render(); });
     // hızlı özetleri parça parça hesapla (arayüz donmasın)
     const qs = [...el.querySelectorAll('.qs')]; let j = 0;
@@ -770,7 +777,7 @@ function fxDetail(root, r, rows) {
   <button class="btn" id="fxback" style="margin-bottom:12px">‹ Günün maçları</button>
   <div class="card"><div class="muted" style="font-size:12px">${esc(lgName(r.lg))} · ${esc(r.trd)} ${esc(r.trt)} (TR)</div>
     <div style="font-size:20px;font-weight:700;margin:4px 0 10px">${esc(r.h)} – ${esc(r.a)}</div>
-    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px">${[['1', 'H'], ['X', 'D'], ['2', 'A']].map(([l, c]) => `<div style="text-align:center;padding:9px;border-radius:10px;background:var(--bg);border:1px solid var(--line2)"><div class="muted" style="font-size:10px">MS ${l} açılış${r.live ? '' : '*'}</div><div class="mono" style="font-size:20px;font-weight:700;color:${HEX[c]}">${F2(r['o' + c])}</div>${r.live && r.cH ? `<div class="muted" style="font-size:10px;margin-top:4px">${r.started ? 'kapanış' : 'son'}</div><div class="mono" style="font-size:16px;font-weight:700">${F2(r['c' + c])} ${mvPctTxt(r['o' + c], r['c' + c])}</div>` : ''}</div>`).join('')}</div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px">${[['1', 'H'], ['X', 'D'], ['2', 'A']].map(([l, c]) => `<div style="text-align:center;padding:9px;border-radius:10px;background:var(--bg);border:1px solid var(--line2)"><div class="muted" style="font-size:10px">MS ${l} açılış${r.live ? '' : '*'}</div><div class="mono" style="font-size:20px;font-weight:700;color:${HEX[c]}">${F2(r['o' + c])}</div>${r.live && r.cH ? `<div class="muted" style="font-size:10px;margin-top:4px">${r.started ? 'son kayıt' : 'son'}</div><div class="mono" style="font-size:16px;font-weight:700">${F2(r['c' + c])} ${mvPctTxt(r['o' + c], r['c' + c])}</div>` : ''}</div>`).join('')}</div>
     ${r.live && r.hist && r.hist.length > 1 ? `<div class="muted" style="font-size:11px;margin-top:8px">Oran geçmişi (1 / X / 2): ${r.hist.map(h => `<span class="mono">${trTime((r.openAt || '2026').slice(0, 4) + '-' + h[0] + ':00Z')} ${F2(h[1])}/${F2(h[2])}/${F2(h[3])}</span>`).join(' → ')}</div>` : ''}
     ${r.oO ? `<label class="chk" style="margin-top:10px"><input type="checkbox" id="fxou"> 2.5 Üst ${F2(r.oO)} / Alt ${F2(r.oU)} oranını da eşleştir</label>` : ''}
     ${r.ahL != null ? `<label class="chk" style="margin-top:10px"><input type="checkbox" id="fxah"> Asya handikap ${fmtV('l', r.ahL)} @ ${F2(r.ahH)} / ${F2(r.ahA)} da eşleştir</label>` : ''}
@@ -1074,45 +1081,67 @@ function vMove(root) {
 window.addEventListener('hashchange',()=>{const id=route();if(id!==VIEW){VIEW=id;render();window.scrollTo(0,0)}});
 render(); loadAll();
 
-let checkingLive=false;
-async function checkLive(){
-  if(document.hidden||checkingLive||!['b365','b365r'].includes(BOOK))return;
-  const tab=VIEW, el=document.querySelector('#surprises');
-  if(!(tab==='surprise'&&el?.refreshLive || tab==='today'&&FIX&&document.querySelector('#fxback,#fxview')))return;
-  checkingLive=true;
-  try{
-    const res=await fetch('data/live/fixtures.json',{cache:'no-cache'});
-    if(!res.ok)return;
-    const live=await res.json();
-    if(tab!==VIEW||!Array.isArray(live.rows)||!live.generated_at)return;
-    if(tab==='surprise'){
-      if(el.isConnected&&(!el.version||live.generated_at>el.version)){
-        el.version=live.generated_at;
-        el.refreshLive(live);
-      }
-      return;
-    }
-    if(!FIX||live.generated_at<=(FIX.live?.generated_at||''))return;
-    if(FXSEL!=null){
-      // Keep the selected fixture's index stable until the user returns.
-      const updates=new Map(live.rows.map(r=>[r.id,r]));
-      for(const row of FIX.live.rows){
-        const next=updates.get(row.id);
-        if(next&&!row.trueOdds&&next.start===row.start&&!!row.cH===!!next.cH)Object.assign(row,next);
-      }
-    }else{
-      for(const row of live.rows){
-        const truth=FIX.liveTrue?.[row.id];
-        if(truth?.oH)Object.assign(row,truth,{trueOdds:true});
-      }
-      FIX.live=live;
-    }
-    await vToday($('#view'));
-  }catch{/* Keep the last successful snapshot offline. */}
-  finally{checkingLive=false}
-}
-if(typeof document!=='undefined'){
-  setInterval(checkLive,60000);
-  document.addEventListener('visibilitychange',checkLive);
-}
 
+function feedNote(text){
+ const el=document.querySelector('#feedInfo span');
+ if(el)el.textContent=text;
+}
+function scheduleFeed(live){
+ if(!document.querySelector('#feedInfo'))return;
+ feedNote('Bet365 · Bülten '+(trTime(live?.generated_at)||'—')+' TR · Oran saatleri maça göre değişir.');
+ clearTimeout(feedTimer);
+ feedTimer=setTimeout(()=>checkLive(),Math.max(0,lastCheck+30000-Date.now()));
+}
+async function checkLive(force=false){
+ const panel=document.querySelector('#feedInfo');
+ if(!panel||document.hidden||checkingLive)return;
+ const tab=VIEW,el=document.querySelector('#surprises');
+ if(tab==='surprise'&&!el?.refreshLive||tab==='today'&&!FIX)return;
+ checkingLive=true;
+ const button=panel.querySelector('button');
+ button.disabled=true;
+ if(force===true)feedNote('Bülten kontrol ediliyor…');
+ try{
+   // Read the public source directly, without waiting for the Pages mirror deployment.
+   const bucket=Math.floor(Date.now()/30000);
+   const files=await Promise.allSettled([
+     'https://raw.githubusercontent.com/duygusalbilal-cyber/ORAN-KRALI/main/data/live/fixtures.json',
+     'data/live/fixtures.json'
+   ].map(async url=>{
+     const res=await fetch(url+'?v='+bucket,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+     if(!res.ok)throw Error();
+     const data=await res.json();
+     if(!Array.isArray(data.rows)||!Date.parse(data.generated_at)||data.bookmaker!=='bet365')throw Error();
+     return data;
+   }));
+   if(!panel.isConnected||tab!==VIEW)return;
+   const live=files.map(f=>f.value).filter(Boolean).sort((a,b)=>Date.parse(b.generated_at)-Date.parse(a.generated_at))[0];
+   if(!live)throw Error();
+   const current=tab==='surprise'?el.version:FIX.live?.generated_at;
+   const fresh=Date.parse(live.generated_at)>(Date.parse(current)||0);
+   if(fresh){
+     // A bulletin may advance while one individual quote is older.
+     const prior=new Map((tab==='surprise'?el.feedRows:FIX.live?.rows||[]).map(r=>[r.id,r]));
+     live.rows=live.rows.map(row=>{
+       const old=prior.get(row.id);
+       return old&&old.start===row.start&&((old.lastAt||'')>(row.lastAt||'')||old.trueOdds)?old:row;
+     });
+     if(tab==='surprise'){
+       el.version=live.generated_at;el.refreshLive(live);
+     }else{
+       for(const row of live.rows){
+         const truth=FIX.liveTrue?.[row.id];
+         if(truth?.oH&&Date.parse(row.start)<=Date.now())Object.assign(row,truth,{trueOdds:true});
+       }
+       FIX.live=live;
+       await vToday($('#view'));
+     }
+   }
+   if(panel.isConnected)feedNote('Kontrol '+new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul'})+' · Bülten '+trTime(fresh?live.generated_at:current)+' TR · '+(files[0].status==='rejected'?'Yedek kaynak':'30 sn arayla kontrol')+' · Fiyat saati maça göre değişir.');
+ }catch{if(panel.isConnected)feedNote('Bağlantı kurulamadı. Son kayıtlar gösteriliyor.');}
+ finally{
+   button.disabled=false;checkingLive=false;lastCheck=Date.now();
+   clearTimeout(feedTimer);feedTimer=setTimeout(checkLive,panel.isConnected?30000:0);
+ }
+}
+if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>checkLive());
