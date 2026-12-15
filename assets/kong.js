@@ -25,5 +25,5 @@ read('leagues/E0').then(data=>{
  }).join('')).join('')+'</div>';
  document.querySelectorAll('strong').forEach((s,i)=>s.textContent=r[3+i])
  }
- show();document.querySelectorAll('button').forEach((b,i)=>{b.disabled=false;b.onclick=()=>{pos=(pos+rows.length+(i?1:-1))%rows.length;show()}})
+ show();document.querySelectorAll('article .row button').forEach((b,i)=>{b.disabled=false;b.onclick=()=>{pos=(pos+rows.length+(i?1:-1))%rows.length;show()}})
 }).catch(()=>$('match').textContent='Maç önizlemesi yüklenemedi.');
