@@ -1,0 +1,375 @@
+{
+ "month": "2026-12",
+ "calls_month": 124,
+ "last_run": "2026-12-15T19:43:58Z",
+ "log": [
+  {
+   "at": "2026-12-04T12:24:21Z",
+   "status": "OK: 212 maç, 25 turnuva",
+   "calls": 8
+  },
+  {
+   "at": "2026-12-04T12:28:20Z",
+   "status": "OK: 261 maç, 25 turnuva",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-04T12:32:13Z",
+   "status": "OK: 279 maç, 25 turnuva",
+   "calls": 7
+  },
+  {
+   "at": "2026-12-04T12:54:00Z",
+   "status": "OK (sabah): 215 maç alındı, 0 yeni, 215 güncellendi, listede 279",
+   "calls": 5
+  },
+  {
+   "at": "2026-12-04T15:50:10Z",
+   "status": "OK (akşam): 119 maç alındı, 6 yeni, 113 güncellendi, listede 285",
+   "calls": 2
+  },
+  {
+   "at": "2026-12-05T07:34:03Z",
+   "status": "OK (sabah): 175 maç alındı, 3 yeni, 172 güncellendi, listede 288",
+   "calls": 4
+  },
+  {
+   "at": "2026-12-05T15:31:11Z",
+   "status": "OK (akşam): 100 maç alındı, 0 yeni, 100 güncellendi, listede 288",
+   "calls": 2
+  },
+  {
+   "at": "2026-12-05T19:10:43Z",
+   "status": "OK (sabah): 230 maç alındı, 6 yeni, 224 güncellendi, listede 294",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-05T19:13:37Z",
+   "status": "OK (sabah): 241 maç alındı, 21 yeni, 220 güncellendi, listede 315",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-06T07:33:12Z",
+   "status": "OK (sabah): 246 maç alındı, 21 yeni, 225 güncellendi, listede 336",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-06T15:32:25Z",
+   "status": "OK (akşam): 49 maç alındı, 0 yeni, 49 güncellendi, listede 336",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-07T07:56:35Z",
+   "status": "OK (sabah): 222 maç alındı, 28 yeni, 194 güncellendi, listede 351",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-07T15:51:43Z",
+   "status": "OK (akşam): 54 maç alındı, 14 yeni, 40 güncellendi, listede 328",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-08T07:41:39Z",
+   "status": "OK (sabah): 251 maç alındı, 32 yeni, 219 güncellendi, listede 333",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-08T15:49:32Z",
+   "status": "OK (akşam): 38 maç alındı, 0 yeni, 38 güncellendi, listede 298",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-09T08:11:30Z",
+   "status": "OK (sabah): 264 maç alındı, 27 yeni, 237 güncellendi, listede 301",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-09T16:27:31Z",
+   "status": "OK (akşam): 38 maç alındı, 0 yeni, 38 güncellendi, listede 295",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-10T08:24:00Z",
+   "status": "OK (sabah): 268 maç alındı, 20 yeni, 248 güncellendi, listede 302",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-10T16:26:41Z",
+   "status": "OK (akşam): 35 maç alındı, 0 yeni, 35 güncellendi, listede 301",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-11T08:10:35Z",
+   "status": "OK (sabah): 232 maç alındı, 0 yeni, 232 güncellendi, listede 284",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-11T16:19:05Z",
+   "status": "OK (akşam): 70 maç alındı, 5 yeni, 65 güncellendi, listede 289",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-12T07:57:59Z",
+   "status": "OK (sabah): 215 maç alındı, 1 yeni, 214 güncellendi, listede 274",
+   "calls": 7
+  },
+  {
+   "at": "2026-12-12T15:47:01Z",
+   "status": "OK (akşam): 54 maç alındı, 0 yeni, 54 güncellendi, listede 273",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-13T08:19:58Z",
+   "status": "OK (sabah): 176 maç alındı, 11 yeni, 165 güncellendi, listede 249",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-13T15:51:31Z",
+   "status": "OK (akşam): 44 maç alındı, 0 yeni, 44 güncellendi, listede 249",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-14T08:49:19Z",
+   "status": "OK (sabah): 196 maç alındı, 71 yeni, 125 güncellendi, listede 308",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-14T16:25:06Z",
+   "status": "OK (akşam): 56 maç alındı, 11 yeni, 45 güncellendi, listede 278",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-15T08:17:47Z",
+   "status": "OK (sabah): 205 maç alındı, 9 yeni, 196 güncellendi, listede 268",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-15T16:22:04Z",
+   "status": "OK (akşam): 18 maç alındı, 0 yeni, 18 güncellendi, listede 231",
+   "calls": 1
+  },
+  {
+   "at": "2026-12-15T19:33:03Z",
+   "status": "OK (sabah): 203 maç alındı, 0 yeni, 203 güncellendi, listede 221",
+   "calls": 6
+  },
+  {
+   "at": "2026-12-15T19:43:58Z",
+   "status": "OK (akşam): 16 maç alındı, 0 yeni, 16 güncellendi, listede 221",
+   "calls": 1
+  }
+ ],
+ "sportId": 10,
+ "participants_at": "2026-12-12T07:58:02.128058+00:00",
+ "participants_status": "200: 20800 takım",
+ "status": "OK (akşam): 16 maç alındı, 0 yeni, 16 güncellendi, listede 221",
+ "turkey_tournaments": [
+  "52: Turkiye - Super Lig (1/198)",
+  "95: Turkiye - Antalya Tournament (0/0)",
+  "96: Turkiye - Turkiye Kupasi (0/27)",
+  "97: Turkiye Amateur - 2. Lig (0/357)",
+  "98: Turkiye - 1. Lig (1/230)",
+  "99: Turkiye - Bilyoner.com Cup (0/0)",
+  "100: Turkiye - Cornerspor Cup (0/0)",
+  "164: Turkiye Amateur - Urgup Cup (0/0)",
+  "228: Turkiye - Kartepe Tournament (0/0)",
+  "249: Turkiye Amateur - Mackolik.com Cup (0/0)",
+  "252: Turkiye - Cappadocia Cup (0/0)",
+  "505: Turkiye - Super Kupa (0/0)",
+  "847: Turkiye Amateur - A2 Ligi (0/0)",
+  "945: Turkiye Amateur - 3. Lig (0/0)",
+  "1048: Turkiye - Spor Toto Cup (0/0)"
+ ],
+ "market_sample": [
+  "101886/101886: 593283597 | 10894",
+  "10296/10296: 423309768 | 10224",
+  "104563/104563: 591470668 | 10230",
+  "101681/101681: 423343705 | 10593",
+  "101681/101682: 423344488 | 10593",
+  "1014/1015: 423309481 | 10202",
+  "1014/1014: 423309480 | 10202",
+  "10256/10256: 423309885 | 10538",
+  "10256/10257: 423309892 | 10538",
+  "102210/102211: 423311358 | 10879",
+  "102210/102210: 423311337 | 10879",
+  "10805/10806: 423304562 | 10164",
+  "10805/10805: 423304550 | 10164",
+  "10211/10211: 423309621 | 10208",
+  "10211/10212: 423309623 | 10208",
+  "10211/10213: 423309626 | 10208",
+  "1010/1011: 423298187 | 981",
+  "1010/1010: 423298182 | 981",
+  "102432/102433: 423309616 | 10207",
+  "102432/102432: 423309614 | 10207",
+  "102432/102434: 423309618 | 10207",
+  "101905/101905: 423303356 | 10257",
+  "101905/101907: 423303335 | 10257",
+  "101905/101906: 423303348 | 10257",
+  "10775/10775: 423343456 | 10234",
+  "10775/10776: 423343465 | 10234",
+  "101661/101662: 423344028 | 10889",
+  "101661/101661: 423343996 | 10889",
+  "101456/101457: 423343957 | 10888",
+  "101456/101456: 423343947 | 10888",
+  "101736/101737: 423343612 | 10886",
+  "101736/101736: 423343790 | 10886",
+  "10604/10605: 423340555 | 50265",
+  "10604/10604: 423340550 | 50265",
+  "104545/104545: 591470667 | 10230",
+  "101693/101693: 423344508 | 10893",
+  "101693/101694: 423344548 | 10893",
+  "101440/101441: 423343932 | 10888",
+  "101440/101440: 423343921 | 10888",
+  "10500/10500: 423340607 | 50266",
+  "10500/10501: 423340611 | 50266",
+  "102250/102251: 423311483 | 10884",
+  "102250/102250: 423310006 | 10884",
+  "101822/101822: 423344065 | 10890",
+  "101822/101823: 423344096 | 10890",
+  "101547/101547: 423344761 | 10539",
+  "101547/101548: 423344783 | 10539",
+  "10843/10843: 423343548 | 10234",
+  "10843/10844: 423343558 | 10234",
+  "1022/1023: 423309515 | 10202",
+  "1022/1022: 423309508 | 10202",
+  "10600/10600: 423298294 | 50137",
+  "10600/10601: 423298328 | 50137",
+  "10146/10148: 423309566 | 10204",
+  "10146/10146: 423309563 | 10204",
+  "10146/10147: 423309564 | 10204",
+  "10270/10270: 423309629 | 10209",
+  "10270/10271: 423309632 | 10209",
+  "10236/10237: 423309438 | 10127",
+  "10236/10236: 423309436 | 10127"
+ ],
+ "markets_status": "200: 18 pazar eşlendi",
+ "chosen": [
+  {
+   "tournamentId": 52,
+   "categoryName": "Turkiye",
+   "tournamentName": "Super Lig"
+  },
+  {
+   "tournamentId": 96,
+   "categoryName": "Turkiye",
+   "tournamentName": "Turkiye Kupasi"
+  },
+  {
+   "tournamentId": 505,
+   "categoryName": "Turkiye",
+   "tournamentName": "Super Kupa"
+  },
+  {
+   "tournamentId": 98,
+   "categoryName": "Turkiye",
+   "tournamentName": "1. Lig"
+  },
+  {
+   "tournamentId": 7,
+   "categoryName": "International Clubs",
+   "tournamentName": "UEFA Champions League"
+  },
+  {
+   "tournamentId": 679,
+   "categoryName": "International Clubs",
+   "tournamentName": "UEFA Europa League"
+  },
+  {
+   "tournamentId": 34480,
+   "categoryName": "International Clubs",
+   "tournamentName": "UEFA Conference League"
+  },
+  {
+   "tournamentId": 17,
+   "categoryName": "England",
+   "tournamentName": "Premier League"
+  },
+  {
+   "tournamentId": 8,
+   "categoryName": "Spain",
+   "tournamentName": "LaLiga"
+  },
+  {
+   "tournamentId": 54,
+   "categoryName": "Spain",
+   "tournamentName": "LaLiga 2"
+  },
+  {
+   "tournamentId": 23,
+   "categoryName": "Italy",
+   "tournamentName": "Serie A"
+  },
+  {
+   "tournamentId": 44,
+   "categoryName": "Germany",
+   "tournamentName": "2. Bundesliga"
+  },
+  {
+   "tournamentId": 35,
+   "categoryName": "Germany",
+   "tournamentName": "Bundesliga"
+  },
+  {
+   "tournamentId": 34,
+   "categoryName": "France",
+   "tournamentName": "Ligue 1"
+  },
+  {
+   "tournamentId": 19,
+   "categoryName": "England",
+   "tournamentName": "FA Cup"
+  },
+  {
+   "tournamentId": 21,
+   "categoryName": "England",
+   "tournamentName": "EFL Cup"
+  },
+  {
+   "tournamentId": 329,
+   "categoryName": "Spain",
+   "tournamentName": "Copa del Rey"
+  },
+  {
+   "tournamentId": 217,
+   "categoryName": "Germany",
+   "tournamentName": "DFB Pokal"
+  },
+  {
+   "tournamentId": 328,
+   "categoryName": "Italy",
+   "tournamentName": "Coppa Italia"
+  },
+  {
+   "tournamentId": 335,
+   "categoryName": "France",
+   "tournamentName": "Coupe de France"
+  },
+  {
+   "tournamentId": 37,
+   "categoryName": "Netherlands",
+   "tournamentName": "Eredivisie"
+  },
+  {
+   "tournamentId": 330,
+   "categoryName": "Netherlands",
+   "tournamentName": "KNVB beker"
+  },
+  {
+   "tournamentId": 238,
+   "categoryName": "Portugal",
+   "tournamentName": "Liga Portugal"
+  },
+  {
+   "tournamentId": 34900,
+   "categoryName": "Portugal",
+   "tournamentName": "Liga Portugal 3"
+  },
+  {
+   "tournamentId": 239,
+   "categoryName": "Portugal",
+   "tournamentName": "Liga Portugal 2"
+  }
+ ],
+ "near_day": "2026-12-15",
+ "near_count": 1
+}

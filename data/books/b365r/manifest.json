@@ -1,0 +1,985 @@
+{
+ "leagues": {
+  "D1": {
+   "matches": 250,
+   "first": "2026-01-13",
+   "last": "2026-12-13",
+   "coverage": {
+    "n": 250,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 71.2,
+    "closeOU": 71.2
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 142,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 49.3,
+     "closeOU": 49.3
+    },
+    "2026/27": {
+     "n": 108,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Almanya",
+   "name": "Bundesliga",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 27913,
+   "sha": "c2f39b1dff"
+  },
+  "I1": {
+   "matches": 280,
+   "first": "2026-01-14",
+   "last": "2026-12-14",
+   "coverage": {
+    "n": 280,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 67.9,
+    "closeOU": 67.9
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 156,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 42.3,
+     "closeOU": 42.3
+    },
+    "2026/27": {
+     "n": 124,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İtalya",
+   "name": "Serie A",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 29529,
+   "sha": "4dac7e4654"
+  },
+  "D2": {
+   "matches": 247,
+   "first": "2026-01-16",
+   "last": "2026-12-13",
+   "coverage": {
+    "n": 247,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 67.2,
+    "closeOU": 67.2
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 121,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 33.1,
+     "closeOU": 33.1
+    },
+    "2026/27": {
+     "n": 126,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Almanya",
+   "name": "2. Bundesliga",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 27738,
+   "sha": "850009ec90"
+  },
+  "F1": {
+   "matches": 254,
+   "first": "2026-01-16",
+   "last": "2026-12-13",
+   "coverage": {
+    "n": 254,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 72.8,
+    "closeOU": 72.8
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 128,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 46.1,
+     "closeOU": 46.1
+    },
+    "2026/27": {
+     "n": 126,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Fransa",
+   "name": "Ligue 1",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 26869,
+   "sha": "7ef7ed7a17"
+  },
+  "SP1": {
+   "matches": 322,
+   "first": "2026-01-16",
+   "last": "2026-12-14",
+   "coverage": {
+    "n": 322,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 68.9,
+    "closeOU": 68.9
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 161,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 37.9,
+     "closeOU": 37.9
+    },
+    "2026/27": {
+     "n": 161,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İspanya",
+   "name": "La Liga",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 34765,
+   "sha": "730b2dfbc6"
+  },
+  "E0": {
+   "matches": 295,
+   "first": "2026-01-17",
+   "last": "2026-12-14",
+   "coverage": {
+    "n": 295,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 73.2,
+    "closeOU": 73.2
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 145,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 45.5,
+     "closeOU": 45.5
+    },
+    "2026/27": {
+     "n": 150,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İngiltere",
+   "name": "Premier League",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 32500,
+   "sha": "188bde06f4"
+  },
+  "T1": {
+   "matches": 254,
+   "first": "2026-01-17",
+   "last": "2026-12-14",
+   "coverage": {
+    "n": 254,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 69.7,
+    "closeOU": 69.7
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 119,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 35.3,
+     "closeOU": 35.3
+    },
+    "2026/27": {
+     "n": 135,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Türkiye",
+   "name": "Süper Lig",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 28419,
+   "sha": "aece43cfa9"
+  },
+  "SP2": {
+   "matches": 327,
+   "first": "2026-03-20",
+   "last": "2026-12-14",
+   "coverage": {
+    "n": 327,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 59.9,
+    "closeOU": 59.9
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 130,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 197,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 99.5,
+     "closeOU": 99.5
+    }
+   },
+   "country": "İspanya",
+   "name": "Segunda",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 35440,
+   "sha": "04926e079f"
+  },
+  "E1": {
+   "matches": 425,
+   "first": "2026-01-16",
+   "last": "2026-12-13",
+   "coverage": {
+    "n": 425,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 73.9,
+    "closeOU": 73.9
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 173,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 35.8,
+     "closeOU": 35.8
+    },
+    "2026/27": {
+     "n": 252,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İngiltere",
+   "name": "Championship",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 46395,
+   "sha": "0a5a4e3636"
+  },
+  "N1": {
+   "matches": 243,
+   "first": "2026-01-17",
+   "last": "2026-12-13",
+   "coverage": {
+    "n": 243,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 50.6,
+    "closeOU": 50.6
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 122,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 1.6,
+     "closeOU": 1.6
+    },
+    "2026/27": {
+     "n": 121,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Hollanda",
+   "name": "Eredivisie",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 27095,
+   "sha": "a423a2ee47"
+  },
+  "P1": {
+   "matches": 195,
+   "first": "2026-03-20",
+   "last": "2026-12-14",
+   "coverage": {
+    "n": 195,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 62.1,
+    "closeOU": 62.1
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 73,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 122,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 99.2,
+     "closeOU": 99.2
+    }
+   },
+   "country": "Portekiz",
+   "name": "Liga Portugal",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 21416,
+   "sha": "d2f603468a"
+  },
+  "B1": {
+   "matches": 177,
+   "first": "2026-01-16",
+   "last": "2026-12-11",
+   "coverage": {
+    "n": 177,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 50.3,
+    "closeOU": 50.3
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 88,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 1.1,
+     "closeOU": 1.1
+    },
+    "2026/27": {
+     "n": 89,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 98.9,
+     "closeOU": 98.9
+    }
+   },
+   "country": "Belçika",
+   "name": "Pro League",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 19767,
+   "sha": "bbe2dbbdb3"
+  },
+  "G1": {
+   "matches": 140,
+   "first": "2026-01-17",
+   "last": "2026-12-06",
+   "coverage": {
+    "n": 140,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 46.4,
+    "closeOU": 46.4
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 76,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 1.3,
+     "closeOU": 1.3
+    },
+    "2026/27": {
+     "n": 64,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Yunanistan",
+   "name": "Super League",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 15581,
+   "sha": "182688e50a"
+  },
+  "F2": {
+   "matches": 207,
+   "first": "2026-01-16",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 207,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 57.0,
+    "closeOU": 57.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 89,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 118,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Fransa",
+   "name": "Ligue 2",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 22091,
+   "sha": "af32e6766c"
+  },
+  "I2": {
+   "matches": 235,
+   "first": "2026-03-17",
+   "last": "2026-12-09",
+   "coverage": {
+    "n": 235,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 66.0,
+    "closeOU": 66.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 80,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 155,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İtalya",
+   "name": "Serie B",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 25481,
+   "sha": "5cd2dbe87f"
+  },
+  "E2": {
+   "matches": 404,
+   "first": "2026-01-17",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 404,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 50.2,
+    "closeOU": 50.2
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 199,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 205,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 99.0,
+     "closeOU": 99.0
+    }
+   },
+   "country": "İngiltere",
+   "name": "League One",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 44642,
+   "sha": "ec94b4b40b"
+  },
+  "E3": {
+   "matches": 378,
+   "first": "2026-01-17",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 378,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 51.6,
+    "closeOU": 51.6
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 183,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 195,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İngiltere",
+   "name": "League Two",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 42054,
+   "sha": "aac713dbb5"
+  },
+  "SC0": {
+   "matches": 130,
+   "first": "2026-01-14",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 130,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 100.0,
+    "ft": 100.0,
+    "ou": 55.4,
+    "closeOU": 55.4
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 59,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 1.7,
+     "closeOU": 1.7
+    },
+    "2026/27": {
+     "n": 71,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 100.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İskoçya",
+   "name": "Premiership",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 14372,
+   "sha": "df3266787d"
+  },
+  "POL": {
+   "matches": 260,
+   "first": "2026-01-30",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 260,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 56.2,
+    "closeOU": 56.2
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 113,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 147,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 99.3,
+     "closeOU": 99.3
+    }
+   },
+   "country": "Polonya",
+   "name": "Ekstraklasa",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 31355,
+   "sha": "6ae342bf54"
+  },
+  "AUT": {
+   "matches": 104,
+   "first": "2026-02-07",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 104,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 61.5,
+    "closeOU": 61.5
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 40,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 64,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Avusturya",
+   "name": "Bundesliga",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 11909,
+   "sha": "0790b8307e"
+  },
+  "SWZ": {
+   "matches": 149,
+   "first": "2026-01-14",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 149,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 51.7,
+    "closeOU": 51.7
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 72,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 77,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "İsviçre",
+   "name": "Super League",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 16869,
+   "sha": "3fe55e2b25"
+  },
+  "DNK": {
+   "matches": 119,
+   "first": "2026-02-08",
+   "last": "2026-12-06",
+   "coverage": {
+    "n": 119,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 58.0,
+    "closeOU": 58.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 49,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 70,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 98.6,
+     "closeOU": 98.6
+    }
+   },
+   "country": "Danimarka",
+   "name": "Superliga",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 13952,
+   "sha": "ebb796c096"
+  },
+  "ROU": {
+   "matches": 233,
+   "first": "2026-01-16",
+   "last": "2026-12-12",
+   "coverage": {
+    "n": 233,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 54.9,
+    "closeOU": 54.9
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 105,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0
+    },
+    "2026/27": {
+     "n": 128,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0
+    }
+   },
+   "country": "Romanya",
+   "name": "Liga 1",
+   "source": "OddsPapi oran geçmişi + football-data sonuçları",
+   "source_url": "https://oddspapi.io",
+   "type": "main",
+   "bytes": 28356,
+   "sha": "8898b69097"
+  }
+ },
+ "book": "b365r",
+ "book_name": "Bet365 Gerçek (OddsPapi)",
+ "cols": [
+  "d",
+  "t",
+  "s",
+  "h",
+  "a",
+  "fh",
+  "fa",
+  "hh",
+  "ha",
+  "oH",
+  "oD",
+  "oA",
+  "cH",
+  "cD",
+  "cA",
+  "oO",
+  "oU",
+  "cO",
+  "cU"
+ ],
+ "schema": 3,
+ "generated_at": "2026-12-15T17:59:33Z",
+ "total_matches": 5628,
+ "last_run": {
+  "added": 0,
+  "dup": 0,
+  "files": 23,
+  "skipped_no_b365": 490,
+  "queue": 0
+ },
+ "field_notes": {
+  "oH/oD/oA": "Bet365 GERÇEK açılış: OddsPapi oran geçmişindeki ilk oran.",
+  "cH/cD/cA": "Bet365 kapanış: maç başlamadan önceki son oran.",
+  "fh/fa/hh/ha": "Skorlar football-data.co.uk'tan tarih + takım adı eşleşmesiyle."
+ }
+}

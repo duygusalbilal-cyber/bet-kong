@@ -1,0 +1,27 @@
+name: Önbellek sürümü
+
+# assets/ değişince analiz.html'deki ?v= sürüm numarasını yeniler; telefonlar eski dosyayı göstermesin
+on:
+  push:
+    branches: [main]
+    paths: ["assets/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          V=$(date -u +%Y%m%d%H%M)
+          sed -i -E "s#assets/(app\.js|desk\.js|analysis\.js|surprise\.js|style\.css)(\?v=[0-9]+)?\"#assets/\1?v=$V\"#g" analiz.html
+          git config user.name "odds-data-bot"; git config user.email "odds-data-bot@users.noreply.github.com"
+          git add analiz.html
+          git diff --cached --quiet || { git commit -m "Önbellek sürümü $V"; git pull --rebase origin main; git push; }
+
