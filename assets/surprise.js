@@ -57,8 +57,8 @@ function htFixtures(fx,now){
   if(!validOdds(odds))continue;
   const name=x=>normTeam(x.replace(/\b(FC|CF|AFC|SC)\b/gi,''));
   const key=[trDay(start),name(r.h),name(r.a)].join('|');
-  const ouOpen=[q.oO,q.oU],ouClose=use?[q.cO,q.cU]:[NaN,NaN];
-  const row={opening,close,ouOpen,ouClose,confirmed:!!truth&&use,h:r.h,a:r.a,start,day:days.indexOf(trDay(start)),odds,source:live?'OddsPapi':'Football-Data',league:live?r.tour:lgName(r.lg)||r.lg,stamp:live?(use?r.lastAt:r.openAt):fx.generated_at,early:!use};
+  const ouOpen=[q.oO,q.oU],ouClose=use?[q.cO,q.cU]:[NaN,NaN],kgOpen=[q.kY,q.kN],kgClose=use?[q.ckY,q.ckN]:[NaN,NaN];
+  const row={opening,close,ouOpen,ouClose,kgOpen,kgClose,confirmed:!!truth&&use,h:r.h,a:r.a,start,day:days.indexOf(trDay(start)),odds,source:live?'OddsPapi':'Football-Data',league:live?lgName(typeof liveLg==='function'?liveLg(r.cat,r.tour):r.tour)||r.tour:lgName(r.lg)||r.lg,stamp:live?(use?r.lastAt:r.openAt):fx.generated_at,early:!use};
   if(!map.has(key)||row.confirmed||(!map.get(key).confirmed&&(Number(use)>Number(!map.get(key).early)||(use===!map.get(key).early&&Date.parse(row.stamp)>Date.parse(map.get(key).stamp)))))map.set(key,row);
  }
  return [...map.values()];
@@ -71,7 +71,7 @@ const HT_CSS=`
 #surprises .kx-hero h2{display:block!important;margin:0 0 6px;font-size:22px}
 #surprises .kx-label{display:block;font-weight:700;color:#d9f5e8;margin-bottom:6px;font-size:14px}
 #surprises .kx-hint{display:block;color:#8fb5a4;font-size:12px;margin-top:5px;font-weight:400}
-#surprises .kx-fields{display:grid;align-items:start;grid-template-columns:repeat(5,1fr);gap:14px;margin:16px 0 10px}
+#surprises .kx-fields{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 10px}
 #surprises .kx-fields select{width:100%;padding:11px 12px;font-size:14px;background:#031711;color:#e6ebf2;border:1px solid #365e4d;border-radius:11px}
 #surprises .kx-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
 #surprises .kx-tile{all:unset;cursor:pointer;background:#0a261d;border:1px solid #2b5c47;border-radius:14px;padding:12px 14px}
@@ -92,7 +92,7 @@ const HT_CSS=`
 #surprises .kx-row{background:#0b2d22;border-radius:12px;padding:12px 14px;border:1px solid #23503d}
 #surprises .kx-row .lbl{font-size:12px;color:#9fc4b3;text-transform:uppercase;letter-spacing:.06em}
 #surprises .kx-odds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-#surprises .kx-odds span.ou{background:#1b1638}
+#surprises .kx-odds span.ou{background:#1b1638}#surprises .kx-odds span.kg{background:#2d1f10}
 #surprises .kx-odds span{background:#04170f;border-radius:8px;padding:4px 8px;font:600 13px var(--mono)}
 #surprises .kx-odds span i{font-style:normal;color:#8fb5a4;margin-right:4px}
 #surprises .kx-big{font-size:26px;font-weight:800;color:#fff;font-family:var(--mono)}
@@ -108,10 +108,18 @@ const HT_CSS=`
 #surprises .kx-dist>div{display:grid;grid-template-columns:44px minmax(0,1fr) 90px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
 #surprises .kx-dist>div.on{color:#3ee6a1;font-weight:700}
 #surprises .kx-dist .kx-bar{margin:0}
+#surprises .kx-lg{margin:12px 0;border:1px solid #2b5c47;border-radius:16px;background:#06201a}
+#surprises .kx-lg>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#surprises .kx-lg>summary::-webkit-details-marker{display:none}
+#surprises .kx-lg>summary b{font-size:17px;color:#fff}
+#surprises .kx-lg>summary small{color:#9fc4b3}
+#surprises .kx-lg>summary .kx-more::after{content:' ▼'}#surprises .kx-lg[open]>summary .kx-more::after{content:' ▲'}
+#surprises .kx-lg>.kx-in{padding:0 12px 4px}
+#surprises .kx-lg .kx-card{margin:10px 0}
 #surprises .kx-how{margin:10px 0;background:#061d15;border:1px solid #23503d;border-radius:12px;padding:10px 14px}
 #surprises .kx-how summary{cursor:pointer;font-weight:700;color:#3ee6a1}
 #surprises .kx-how li{margin:6px 0}
-@media(max-width:1100px){#surprises .kx-fields{grid-template-columns:repeat(3,1fr)}}
+
 @media(max-width:820px){#surprises .kx-steps,#surprises .kx-rows{grid-template-columns:1fr}#surprises .kx-fields.r-fields,#surprises .kx-tiles{grid-template-columns:1fr 1fr}}
 `;
 async function surpriseView(root){
@@ -142,6 +150,8 @@ async function surpriseView(root){
  <label><span class="kx-label">Oran ne kadar benzesin?</span><select id="htTol"><option value="0" selected>Birebir aynı oran</option><option value="1">Çok yakın</option><option value="2">Yakın</option><option value="3">Biraz yakın</option><option value="5">Geniş</option><option value="8">Çok geniş</option></select><span class="kx-hint">Genişlettikçe daha çok eski maç bulunur.</span></label>
  <label><span class="kx-label">2,5 Alt/Üst de aynı olsun mu?</span><select id="htOu"><option value="1" selected>Evet, 2,5 Alt/Üst de eşleşsin</option><option value="0">Hayır, sadece 1 / X / 2</option></select><span class="kx-hint">Evet: daha az ama daha benzer eski maç.</span></label>
  <label><span class="kx-label">Hangi maçlar görünsün?</span><select id="htState"><option value="next">Henüz başlamamış olanlar</option><option value="all">Hepsi (başlamış olanlar dahil)</option></select></label>
+ <label><span class="kx-label">Lig</span><select id="htLeague"><option value="">Tüm ligler</option></select><span class="kx-hint">Tek bir lige bakmak için seç.</span></label>
+ <label><span class="kx-label">Lig içinde sıralama</span><select id="htSort"><option value="time">Maç saatine göre</option><option value="score">Sürpriz ihtimaline göre</option></select></label>
  <label><span class="kx-label">Az veriyi gizle</span><select id="htMin"><option value="0">Hiçbirini gizleme</option><option value="50">En az 50 eski maç olsun</option><option value="100">En az 100 eski maç olsun</option><option value="500">En az 500 eski maç olsun</option></select><span class="kx-hint">Az eski maç = daha az güvenilir sonuç.</span></label></div>
  <p class="kx-hint">Oranlar son güncelleme: ${stamp(fx.live.generated_at)} (OddsPapi) · ${stamp(fx.generated_at)} (Football-Data) · Saatler Türkiye saati.<span id="htStamp" hidden>${stamp(fx.live.generated_at)}</span></p>
  ${live.status==='rejected'||files.status==='rejected'?'<p role="alert">Bazı maç listeleri yüklenemedi, liste eksik olabilir.</p>':''}
@@ -154,19 +164,19 @@ async function surpriseView(root){
    return pools.get(closing);
   });
   const base=pair.map(p=>p.counts.map(v=>p.codes.length?v/p.codes.length:0));
-  const useOu=$('#htOu').value==='1',chosen=+$('#htPick').value,tol=+$('#htTol').value/100,min=+$('#htMin').value;
+  const lgSel=$('#htLeague').value,sortBy=$('#htSort').value,useOu=$('#htOu').value==='1',chosen=+$('#htPick').value,tol=+$('#htTol').value/100,min=+$('#htMin').value;
   el.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.day===day));
   const ranked=[];
   for(const f of fixtures){
-   if((day!==2&&day!==f.day)||($('#htState').value==='next'&&f.start<=Date.now()))continue;
+   if((lgSel&&f.league!==lgSel)||(day!==2&&day!==f.day)||($('#htState').value==='next'&&f.start<=Date.now()))continue;
    const sides=[f.opening,f.close].map((odds,i)=>{
-    const ou=[f.ouOpen,f.ouClose][i],hasOu=validOdds(ou||[]);
+    const ou=[f.ouOpen,f.ouClose][i],hasOu=validOdds(ou||[]),kg=[f.kgOpen,f.kgClose][i];
     const label=i?(f.confirmed?'Kapanış oranı':'Son görülen oran'):'Açılış oranı';
     if(!validOdds(odds))return {label,n:0,share:-1,i};
     const ouUsed=useOu&&hasOu?ou:null;
     const {n,counts}=htCompare(pair[i],odds,tol,false,ouUsed);
     const k=chosen<0?top(counts,4):chosen;
-    return {label,odds,ou:hasOu?ou:null,ouUsed,n,counts,k,i,share:n?counts[k]/n:-1};
+    return {label,odds,kg:validOdds(kg||[])?kg:null,ou:hasOu?ou:null,ouUsed,n,counts,k,i,share:n?counts[k]/n:-1};
    });
    if(!sides.some(x=>x.n>=min))continue;
    // Az örnekli maçlar öne çıkmasın: oran, genel ortalamaya doğru çekilerek (50 maçlık ağırlık) sıralanır
@@ -174,6 +184,15 @@ async function surpriseView(root){
    ranked.push({...f,sides,score});
   }
   ranked.sort((a,b)=>b.score-a.score||a.start-b.start);
+  {const sel=$('#htLeague'),all=[...new Set(fixtures.filter(f=>day===2||day===f.day).map(f=>f.league))].sort((a,b)=>a.localeCompare(b,'tr'));
+   sel.innerHTML='<option value="">Tüm ligler ('+all.length+')</option>'+all.map(l=>`<option ${l===lgSel?'selected':''}>${esc(l)}</option>`).join('');
+   if(lgSel&&!all.includes(lgSel))sel.value='';}
+  const isTr=n=>/türk|turk|süper lig|tff/i.test(n);
+  const groups=new Map();
+  for(const r of ranked){if(!groups.has(r.league))groups.set(r.league,[]);groups.get(r.league).push(r)}
+  const lgList=[...groups.entries()].sort((a,b)=>(isTr(b[0])-isTr(a[0]))||b[1][0].score-a[1][0].score);
+  for(const [,list] of lgList)if(sortBy==='time')list.sort((a,b)=>a.start-b.start);
+  const order=lgList.flatMap(([,l])=>l);
   const badge=(share,b,n)=>{
    if(!(b>0)||share<0)return '';
    if(n<30)return '<span class="kx-badge kx-low">Az eski maç: karşılaştırma güvenilmez</span>';
@@ -181,9 +200,9 @@ async function surpriseView(root){
    return x>=1.5?`<span class="kx-badge kx-hot">🔥 Normalin ${x.toFixed(1).replace('.',',')} katı</span>`:x>=1.05?`<span class="kx-badge kx-up">Normalden biraz fazla (${x.toFixed(1).replace('.',',')}×)</span>`:`<span class="kx-badge kx-low">Normal ya da daha az</span>`;
   };
   function side(x){
-   const {label,odds,n,k,counts,i,ou,ouUsed}=x;
+   const {label,odds,n,k,counts,i,ou,ouUsed,kg}=x;
    if(!odds)return `<div class="kx-row"><div class="lbl">${label}</div><p>Bu maç için oran yok.</p></div>`;
-   const o=`<div class="kx-odds">${odds.map((v,j)=>`<span><i>${['1','X','2'][j]}</i>${v.toFixed(2)}</span>`).join('')}${ou?`<span class="ou"><i>Ü 2,5</i>${ou[0].toFixed(2)}</span><span class="ou"><i>A 2,5</i>${ou[1].toFixed(2)}</span>`:''}</div>${useOu&&!ouUsed?'<p class="kx-hint" style="margin:0 0 6px">Bu maçın 2,5 Alt/Üst oranı yok, sadece 1 / X / 2 ile eşleştirildi.</p>':''}`;
+   const o=`<div class="kx-odds">${odds.map((v,j)=>`<span><i>${['1','X','2'][j]}</i>${v.toFixed(2)}</span>`).join('')}${ou?`<span class="ou"><i>Ü 2,5</i>${ou[0].toFixed(2)}</span><span class="ou"><i>A 2,5</i>${ou[1].toFixed(2)}</span>`:''}${kg?`<span class="kg"><i>KG Var</i>${kg[0].toFixed(2)}</span><span class="kg"><i>KG Yok</i>${kg[1].toFixed(2)}</span>`:''}</div>${useOu&&!ouUsed?'<p class="kx-hint" style="margin:0 0 6px">Bu maçın 2,5 Alt/Üst oranı yok, sadece 1 / X / 2 ile eşleştirildi.</p>':''}`;
    if(!n)return `<div class="kx-row"><div class="lbl">${label}</div>${o}<p class="kx-sent">Arşivde bu oranla oynanmış maç bulunamadı. Yukarıdan "Oran ne kadar benzesin?" ayarını genişlet${ouUsed?' ya da 2,5 Alt/Üst eşleşmesini kapat':''}.</p></div>`;
    const sh=counts[k]/n,b=base[i][k],scale=Math.max(sh,b)*1.25||1;
    return `<div class="kx-row"><div class="lbl">${label}</div>${o}
@@ -204,7 +223,7 @@ async function surpriseView(root){
     <h4>${htCodes[k]} ile biten son eski maçlar</h4><div class="htExamples" data-side="${x.i}"></div>`;
   }
   function card(r){
-   return `<details class="kx-card"><summary><div class="kx-top"><div><small>${hour(r.start)} · ${esc(r.league)}</small><h3>${esc(r.h)} – ${esc(r.a)}</h3></div><span class="kx-more">Detay</span></div>
+   return `<details class="kx-card" data-idx="${order.indexOf(r)}"><summary><div class="kx-top"><div><small>${hour(r.start)} · ${esc(r.league)}</small><h3>${esc(r.h)} – ${esc(r.a)}</h3></div><span class="kx-more">Detay</span></div>
    <div class="kx-rows">${r.sides.map(side).join('')}</div></summary><div class="kx-body">${r.sides.map(body).join('')}</div></details>`;
   }
   const pick=chosen<0?-1:chosen;
@@ -214,17 +233,22 @@ async function surpriseView(root){
   <details class="kx-how"><summary>Bu hesap nasıl yapılıyor?</summary><ul>
   <li><b>1</b> ev sahibi, <b>0</b> beraberlik, <b>2</b> deplasman demek. "İY/MS" ilk yarı sonucu / maç sonucu: örneğin <b>2/1</b> = ilk yarı deplasman önde, maçı ev sahibi kazandı.</li>
   <li><b>Açılış oranı</b>: maç için ilk kaydedilen oran. <b>Kapanış oranı</b>: maç başlamadan önceki son oran. İkisi ayrı ayrı kendi arşiviyle karşılaştırılır.</li>
+  <li>KG Var/Yok oranları kartlarda gösterilir ama eşleştirmede henüz kullanılmaz: arşivdeki eski maçlarda bu oran kayıtlı değil. 2026 maçları için toplanmaya başlandı.</li>
   <li>${useOu?'2,5 Alt/Üst eşleşmesi açık: eski maçın 2,5 Üst ve 2,5 Alt oranları da aynı (ya da benzerlik ayarı kadar yakın) olmalı. Bu oran 2019 öncesi maçların çoğunda kayıtlı olmadığı için eski maç sayısı azalır.':'Sadece 1, X, 2 oranları karşılaştırılır.'}</li>
   <li>${tol===0?'"Birebir aynı oran" seçiliyken 1, X ve 2 oranlarının üçü de aynı olmalı.':'Benzerlik ayarı açıkken oranlar olasılığa çevrilip yakın olanlar alınır.'}</li>
   <li>Maçlar, seçtiğin sürprizin en sık görüldüğü (ve yeterince eski maçı olan) maç en üstte olacak şekilde sıralanır.</li>
   <li>Bunlar geçmiş sıklıklardır, kesin tahmin değildir. Arşivdeki açılış kaydı: ${NF(pair[0].codes.length)} maç, kapanış kaydı: ${NF(pair[1].codes.length)} maç.</li></ul></details>
-  <p style="font-weight:700;margin:16px 0 4px">${ranked.length} maç listelendi${pick>=0?` · sıralama: ${htCodes[pick]} (${htWords[pick][0]})`:' · sıralama: her maçın en sık sürprizi'}</p>
-  ${ranked.map(card).join('')||'<div class="empty">Bu seçimlerle gösterilecek maç yok. Gün ya da filtreleri değiştir.</div>'}`;
+  <p style="font-weight:700;margin:16px 0 4px">${groups.size} ligde ${ranked.length} maç${pick>=0?` · sıralama: ${htCodes[pick]} (${htWords[pick][0]})`:' · sıralama: her maçın en sık sürprizi'}</p>
+  ${lgList.length>1?'<div class="hubLinks"><button class="btn" id="lgOpen">Tüm ligleri aç</button><button class="btn" id="lgClose">Tüm ligleri kapat</button></div>':''}
+  ${lgList.map(([name,list])=>{const b=list.reduce((x,y)=>y.score>x.score?y:x),sd=b.sides.filter(x=>x.n).sort((x,y)=>y.share-x.share)[0];
+   return `<details class="kx-lg" ${lgList.length<=3||lgSel?'open':''}><summary><div><b>🏆 ${esc(name)}</b><br><small>${list.length} maç${sd?` · öne çıkan: ${esc(b.h)} – ${esc(b.a)} · ${htCodes[sd.k]} ${pct(sd.counts[sd.k],sd.n)}`:''}</small></div><span class="kx-more">Maçları göster</span></summary><div class="kx-in">${list.map(card).join('')}</div></details>`}).join('')||'<div class="empty">Bu seçimlerle gösterilecek maç yok. Gün ya da filtreleri değiştir.</div>'}`;
+  $('#lgOpen')&&($('#lgOpen').onclick=()=>el.querySelectorAll('.kx-lg').forEach(d=>d.open=true));
+  $('#lgClose')&&($('#lgClose').onclick=()=>el.querySelectorAll('.kx-lg').forEach(d=>d.open=false));
   el.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{$('#htPick').value=+b.dataset.focus===chosen?-1:b.dataset.focus;draw()});
-  el.querySelectorAll('.kx-card').forEach((card,i)=>card.ontoggle=()=>{
+  el.querySelectorAll('.kx-card').forEach(card=>card.ontoggle=()=>{const i=+card.dataset.idx;
    for(const box of card.querySelectorAll('.htExamples')){
    if(!card.open||box.childElementCount)return;
-   const side=+box.dataset.side,r=ranked[i].sides[side],pool=pair[side],c=DB.cols;
+   const side=+box.dataset.side,r=order[i].sides[side],pool=pair[side],c=DB.cols;
    const hits=htCompare(pool,r.odds,tol,true,r.ouUsed).rows.filter(j=>halfResult(c.hh[j],c.ha[j])+'/'+halfResult(c.fh[j],c.fa[j])===htCodes[r.k]).sort((a,b)=>c.dt[b]-c.dt[a]).slice(0,10);
    box.innerHTML=hits.length?hits.map(j=>`<button class="fixtureLink" data-past="${j}">${dateStr(c.dt[j])} · ${esc(DB.teams[c.ht[j]])} – ${esc(DB.teams[c.at[j]])} · İlk yarı ${c.hh[j]}–${c.ha[j]} · Maç sonu ${c.fh[j]}–${c.fa[j]}</button>`).join(''):'<p class="kx-hint">Örnek yok.</p>';
    box.onclick=e=>{const b=e.target.closest('[data-past]');if(b)matchModal(+b.dataset.past)};
@@ -235,7 +259,7 @@ async function surpriseView(root){
  el.querySelectorAll('select').forEach(s=>s.onchange=draw);
  el.refreshLive=live=>{
   if(trDay(Date.now())!==days[0])return surpriseView(root);
-  const open=new Set([...el.querySelectorAll('details[open] h3')].map(h=>h.textContent));
+  const open=new Set([...el.querySelectorAll('details[open] h3')].map(h=>h.textContent)),openLg=new Set([...el.querySelectorAll('.kx-lg[open] b')].map(b=>b.textContent));
   fx.live=live;el.feedRows=live.rows;
   fixtures=htFixtures(fx,Date.now());
   $('#htStamp').textContent=stamp(live.generated_at);
@@ -244,6 +268,7 @@ async function surpriseView(root){
    if(d<2)b.textContent=b.textContent.split(' (')[0]+' ('+fixtures.filter(f=>f.day===d).length+' maç)';
   });
   draw();
+  el.querySelectorAll('.kx-lg').forEach(d=>{if(openLg.has(d.querySelector('b').textContent))d.open=true});
   el.querySelectorAll('details h3').forEach(h=>{if(open.has(h.textContent))h.closest('details').open=true});
  };
  el.feedRows=fx.live.rows;el.version=fx.live.generated_at;
