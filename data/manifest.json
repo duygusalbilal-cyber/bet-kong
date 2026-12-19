@@ -6537,8 +6537,8 @@
      "closeAH": 100.0
     }
    },
-   "bytes": 734390,
-   "sha": "afd0e3c78a",
+   "bytes": 734392,
+   "sha": "7f0c4c5475",
    "country": "Yunanistan",
    "name": "Super League",
    "source": "football-data.co.uk",
@@ -24165,13 +24165,13 @@
   "cahH",
   "cahA"
  ],
- "generated_at": "2026-12-19T08:48:33Z",
+ "generated_at": "2026-12-19T12:54:05Z",
  "total_matches": 440932,
  "last_run": {
   "added": 0,
   "dup": 16889,
   "filled": 0,
-  "corrected": 0,
+  "corrected": 12,
   "skipped_no_odds": 58442,
   "files": 60,
   "errors": 0,
@@ -24191,7 +24191,7 @@
   "url": "https://www.football-data.co.uk/fixtures.csv",
   "matches": 179,
   "with_odds": 179,
-  "at": "2026-12-19T08:48:33Z"
+  "at": "2026-12-19T12:54:05Z"
  },
  "schema": 3,
  "book": "b365",
