@@ -68,6 +68,25 @@ def hist_get(fid):
     return {"error": "retry"}, 429
 
 
+def kg_backfill(done, t_end):
+    """Daha önce alınmış maçlar için KG Var/Yok ilk ve son fiyatını tamamla (kota harcamaz, artan süre kadar)."""
+    n = 0
+    for fid, r in done.items():
+        if time.time() > t_end:
+            break
+        if r.get("kg") or not r.get("oH") or r.get("skip"):
+            continue
+        j, code = hist_get(fid)
+        if code != 200:
+            r["kg"] = -1
+            continue
+        op, cl = open_close(j, r.get("start"))
+        r.update({"kY": (op or {}).get("kY"), "kN": (op or {}).get("kN"), "ckY": (cl or {}).get("kY"), "ckN": (cl or {}).get("kN"), "kg": 1})
+        n += 1
+    left = sum(1 for r in done.values() if r.get("oH") and not r.get("kg") and not r.get("skip"))
+    return f"KG tamamlama: {n} maç, kalan {left}"
+
+
 def open_close(j, start):
     """Yanıttan açılış ve kapanış: {oH..}, {cH..}"""
     books = (j or {}).get("bookmakers") or {}
@@ -341,12 +360,14 @@ def main():
         if op and op.get("oH") and op.get("oD") and op.get("oA"):
             rec.update({k: op.get(k) for k in ("oH", "oD", "oA", "oO", "oU")})
             rec.update({"c" + k[1:]: cl.get(k) for k in ("oH", "oD", "oA", "oO", "oU")})
+            rec.update({"kY": op.get("kY"), "kN": op.get("kN"), "ckY": cl.get("kY"), "ckN": cl.get("kN"), "kg": 1})
             got += 1
         else:
             rec["skip"] = "bet365 yok"
         arc["done"][fid] = rec
         del arc["queue"][fid]
     msgs.append(f"oran geçmişi: {got} maç, {fail} hata, kuyrukta {len(arc['queue'])}")
+    msgs.append(kg_backfill(arc["done"], t_end))
     json.dump(arc, open(ap, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # 3b) Listede takip edilen (canlı) maçlar için gerçek açılış/kapanış: sitede kartlardaki oranların yerine geçer
