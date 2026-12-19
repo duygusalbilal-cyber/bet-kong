@@ -7,6 +7,7 @@
 | [ronaldoaf / OddsPortal](https://www.kaggle.com/datasets/ronaldoaf/football-matches-with-odds-from-oddsportal) | 213.013 | CC0. Sadece b_o1, b_oX, b_o2. Tek fiyatın kayıt zamanı bilinmiyor |
 | [archangel0x01 / Football Odds Movements](https://www.kaggle.com/datasets/archangel0x01/football-odds-movements-2018-2026) | 35.743 | MIT. Bet365 ilk ve son fiyat. Asya handikapları aktarılmadı. Gol pazarı yalnızca çizgi 2,5 ise kullanıldı |
 | [archangel0x01 / Africa sample](https://www.kaggle.com/datasets/archangel0x01/football-odds-africa-sample) | 322 | MIT. Mısır Premier Ligi, 2025/26. Başlama vaktinden önceki ilk ve son Bet365 fiyatı |
+| [OddsPapi oran geçmişi](https://oddspapi.io/en/docs/get-historical-odds) + [ESPN skorları](https://www.espn.com/soccer/) | otomatik büyür | 2026 başından beri ana arşivde kaydı olmayan ~50 lig ve kupa (X- grupları). Bet365 ilk ve maç öncesi son fiyat. Uzatma/penaltı ile biten maçlar alınmaz |
 
 Toplam 440.920 kayıt. Skoru bulunan 440.918 maç, iki tam fiyat seti bulunan 92.483 karşılaşma. 230 grup, farklı dönem veya isimlerle ayrılmış ligleri ve kupaları da içerir. 230 benzersiz ulusal lig anlamına gelmez. Ek kaynakların ülke ve kulüp adlarında yazım farkları olabilir. Eski dönem ile yeni dönem aynı takım adına eşleşmeyebilir.
 

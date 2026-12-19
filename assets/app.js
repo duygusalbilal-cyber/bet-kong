@@ -153,7 +153,7 @@ async function loadAll() {
   } catch (e) { S.err = 'nomanifest'; }
   if (S.manifest) {
     if (BOOK==='b365') {
-      for(const [i,src,name] of [[1,'snapshot','OddsPortal · ronaldoaf · kayıt zamanı belirsiz'],[2,'vig','VigArchive · ilk ve son fiyat'],[3,'egy','VigArchive · Mısır']]){
+      for(const [i,src,name] of [[1,'snapshot','OddsPortal · ronaldoaf · kayıt zamanı belirsiz'],[2,'vig','VigArchive · ilk ve son fiyat'],[3,'egy','VigArchive · Mısır'],[4,'oddspapi','OddsPapi · Bet365 ilk ve son fiyat · ESPN skor']]){
         const meta=Object.values(S.manifest.leagues).find(l=>l.source===src);
         DB.sources[i]={id:i,name,url:meta?.source_url,rel:2};
       }
@@ -191,7 +191,7 @@ async function loadAll() {
           const j = await readLeague(code,m), ci = {}; j.cols.forEach((c, i) => ci[c] = i);
           for (const row of j.rows) {
             const rec = {}; for (const c in ci) rec[c] = row[ci[c]];
-            DB.put(rec, code, ({snapshot:1,vig:2,egy:3})[m.source] || 0, 2);
+            DB.put(rec, code, ({snapshot:1,vig:2,egy:3,oddspapi:4})[m.source] || 0, 2);
           }
         } catch (e) { S.failed.push(code); console.warn('lig yüklenemedi', code, e); }
         S.loaded++; setLoad(S.loaded / S.total);
@@ -1015,7 +1015,7 @@ function matchModal(i) {
   const C = DB.cols, r = res(i), L = DB.leagues[C.lg[i]], src = DB.sources[C.src[i]];
   const ob = (o, lbl, col) => { const a = C['o' + o][i], b = C['c' + o][i], mx = Math.max(a || 0, b || 0, 1);
     return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between;font-size:12px"><span>${lbl}</span><span class="mono">${F2(a)} → ${F2(b)} ${mvHtml(i, o)}</span></div>
-      <div class="hb" style="grid-template-columns:56px 1fr 44px;margin:3px 0"><span class="muted">${BOOK==='b365'&&C.src[i]===1?'Tek kayıt':BOOK==='b365r'||(BOOK==='b365'&&[2,3].includes(C.src[i]))?'İlk':'Erken'}</span><div class="tr"><i style="width:${100 * (a || 0) / mx}%;background:${col};opacity:.5"></i></div><span class="v">${F2(a)}</span></div>
+      <div class="hb" style="grid-template-columns:56px 1fr 44px;margin:3px 0"><span class="muted">${BOOK==='b365'&&C.src[i]===1?'Tek kayıt':BOOK==='b365r'||(BOOK==='b365'&&[2,3,4].includes(C.src[i]))?'İlk':'Erken'}</span><div class="tr"><i style="width:${100 * (a || 0) / mx}%;background:${col};opacity:.5"></i></div><span class="v">${F2(a)}</span></div>
       <div class="hb" style="grid-template-columns:56px 1fr 44px;margin:3px 0"><span class="muted">Kapanış</span><div class="tr"><i style="width:${100 * (b || 0) / mx}%;background:${col}"></i></div><span class="v">${F2(b)}</span></div></div>`; };
   $('#modalBody').innerHTML = `<h3>${esc(L.country)} ${esc(L.name)} · ${esc(DB.seasons[C.se[i]])}<button class="btn sm" id="mx" style="margin-left:auto">✕</button></h3>
     <div style="font-size:20px;font-weight:650">${esc(DB.teams[C.ht[i]])} <span class="mono" style="color:var(--acc)">${r ? C.fh[i] + ' - ' + C.fa[i] : 'vs'}</span> ${esc(DB.teams[C.at[i]])}</div>
