@@ -24136,6 +24136,42 @@
    "source_url": "https://www.kaggle.com/datasets/archangel0x01/football-odds-movements-2018-2026",
    "type": "supplement",
    "pack": "5-886e6cde18.bin"
+  },
+  "X-UEFA-CL": {
+   "matches": 166,
+   "first": "2026-07-07",
+   "last": "2026-12-09",
+   "coverage": {
+    "n": 166,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 100.0,
+    "closeOU": 100.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2026/27": {
+     "n": 166,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 25212,
+   "sha": "95a4400f8c",
+   "country": "UEFA",
+   "name": "UEFA Champions League",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   }
  },
  "cols": [
@@ -24166,7 +24202,7 @@
   "cahA"
  ],
  "generated_at": "2026-12-19T12:54:05Z",
- "total_matches": 440932,
+ "total_matches": 441098,
  "last_run": {
   "added": 0,
   "dup": 16889,
