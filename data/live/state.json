@@ -1,13 +1,8 @@
 {
  "month": "2026-12",
- "calls_month": 148,
- "last_run": "2026-12-20T15:25:40Z",
+ "calls_month": 150,
+ "last_run": "2026-12-21T07:42:01Z",
  "log": [
-  {
-   "at": "2026-12-05T15:31:11Z",
-   "status": "OK (akşam): 100 maç alındı, 0 yeni, 100 güncellendi, listede 288",
-   "calls": 2
-  },
   {
    "at": "2026-12-05T19:10:43Z",
    "status": "OK (sabah): 230 maç alındı, 6 yeni, 224 güncellendi, listede 294",
@@ -202,12 +197,17 @@
    "at": "2026-12-20T15:25:40Z",
    "status": "OK (akşam): 29 maç alındı, 0 yeni, 29 güncellendi, listede 264",
    "calls": 1
+  },
+  {
+   "at": "2026-12-21T07:42:01Z",
+   "status": "OK (sabah): 80 maç alındı, 30 yeni, 50 güncellendi, listede 275",
+   "calls": 2
   }
  ],
  "sportId": 10,
  "participants_at": "2026-12-20T07:12:27.380459+00:00",
  "participants_status": "200: 20863 takım",
- "status": "OK (akşam): 29 maç alındı, 0 yeni, 29 güncellendi, listede 264",
+ "status": "OK (sabah): 80 maç alındı, 30 yeni, 50 güncellendi, listede 275",
  "turkey_tournaments": [
   "52: Turkiye - Super Lig (1/198)",
   "95: Turkiye - Antalya Tournament (0/0)",
@@ -320,11 +320,6 @@
    "tournamentName": "UEFA Europa League"
   },
   {
-   "tournamentId": 34480,
-   "categoryName": "International Clubs",
-   "tournamentName": "UEFA Conference League"
-  },
-  {
    "tournamentId": 17,
    "categoryName": "England",
    "tournamentName": "Premier League"
@@ -400,6 +395,11 @@
    "tournamentName": "KNVB beker"
   },
   {
+   "tournamentId": 239,
+   "categoryName": "Portugal",
+   "tournamentName": "Liga Portugal 2"
+  },
+  {
    "tournamentId": 238,
    "categoryName": "Portugal",
    "tournamentName": "Liga Portugal"
@@ -410,9 +410,9 @@
    "tournamentName": "Liga Portugal 3"
   },
   {
-   "tournamentId": 239,
-   "categoryName": "Portugal",
-   "tournamentName": "Liga Portugal 2"
+   "tournamentId": 18,
+   "categoryName": "England",
+   "tournamentName": "Championship"
   }
  ],
  "near_day": "2026-12-20",
