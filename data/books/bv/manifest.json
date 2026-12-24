@@ -337,11 +337,11 @@
    "type": "main"
   },
   "E2": {
-   "matches": 11116,
+   "matches": 11117,
    "first": "2005-08-06",
-   "last": "2026-12-19",
+   "last": "2026-12-22",
    "coverage": {
-    "n": 11116,
+    "n": 11117,
     "pre1x2": 100.0,
     "close1x2": 30.4,
     "ht": 100.0,
@@ -489,15 +489,15 @@
      "ft": 100.0
     },
     "2026/27": {
-     "n": 231,
+     "n": 232,
      "pre1x2": 100.0,
      "close1x2": 99.6,
      "ht": 100.0,
      "ft": 100.0
     }
    },
-   "bytes": 1006570,
-   "sha": "2455fb5fce",
+   "bytes": 1006664,
+   "sha": "6027eae5cf",
    "country": "İngiltere",
    "name": "League One",
    "source": "football-data.co.uk",
@@ -1009,11 +1009,11 @@
    "type": "main"
   },
   "SC1": {
-   "matches": 3600,
+   "matches": 3602,
    "first": "2005-08-06",
-   "last": "2026-12-19",
+   "last": "2026-12-23",
    "coverage": {
-    "n": 3600,
+    "n": 3602,
     "pre1x2": 100.0,
     "close1x2": 30.1,
     "ht": 100.0,
@@ -1161,15 +1161,15 @@
      "ft": 100.0
     },
     "2026/27": {
-     "n": 94,
+     "n": 96,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0
     }
    },
-   "bytes": 322533,
-   "sha": "375cc4b303",
+   "bytes": 322708,
+   "sha": "e3902cf6ba",
    "country": "İskoçya",
    "name": "Championship",
    "source": "football-data.co.uk",
@@ -1177,11 +1177,11 @@
    "type": "main"
   },
   "SC2": {
-   "matches": 3571,
+   "matches": 3573,
    "first": "2005-08-06",
-   "last": "2026-12-19",
+   "last": "2026-12-23",
    "coverage": {
-    "n": 3571,
+    "n": 3573,
     "pre1x2": 99.8,
     "close1x2": 29.4,
     "ht": 100.0,
@@ -1329,15 +1329,15 @@
      "ft": 100.0
     },
     "2026/27": {
-     "n": 95,
+     "n": 97,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0
     }
    },
-   "bytes": 319487,
-   "sha": "9ec50b9865",
+   "bytes": 319667,
+   "sha": "d6fe388426",
    "country": "İskoçya",
    "name": "League One",
    "source": "football-data.co.uk",
@@ -1345,11 +1345,11 @@
    "type": "main"
   },
   "SC3": {
-   "matches": 3566,
+   "matches": 3568,
    "first": "2005-08-06",
-   "last": "2026-12-19",
+   "last": "2026-12-23",
    "coverage": {
-    "n": 3566,
+    "n": 3568,
     "pre1x2": 99.7,
     "close1x2": 29.5,
     "ht": 100.0,
@@ -1497,15 +1497,15 @@
      "ft": 100.0
     },
     "2026/27": {
-     "n": 89,
+     "n": 91,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0
     }
    },
-   "bytes": 323740,
-   "sha": "1d399cc0a1",
+   "bytes": 323919,
+   "sha": "f8a14dba2c",
    "country": "İskoçya",
    "name": "League Two",
    "source": "football-data.co.uk",
@@ -3193,11 +3193,11 @@
    "type": "main"
   },
   "P1": {
-   "matches": 5703,
+   "matches": 5705,
    "first": "2005-08-19",
-   "last": "2026-12-21",
+   "last": "2026-12-22",
    "coverage": {
-    "n": 5703,
+    "n": 5705,
     "pre1x2": 99.6,
     "close1x2": 34.4,
     "ht": 100.0,
@@ -3345,15 +3345,15 @@
      "ft": 100.0
     },
     "2026/27": {
-     "n": 132,
+     "n": 134,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0
     }
    },
-   "bytes": 508105,
-   "sha": "aba9cbace9",
+   "bytes": 508292,
+   "sha": "0e063ee252",
    "country": "Portekiz",
    "name": "Primeira Liga",
    "source": "football-data.co.uk",
@@ -3529,11 +3529,11 @@
    "type": "main"
   },
   "G1": {
-   "matches": 4930,
+   "matches": 4931,
    "first": "2005-08-27",
-   "last": "2026-12-20",
+   "last": "2026-12-23",
    "coverage": {
-    "n": 4930,
+    "n": 4931,
     "pre1x2": 98.2,
     "close1x2": 30.9,
     "ht": 99.8,
@@ -3681,15 +3681,15 @@
      "ft": 100.0
     },
     "2026/27": {
-     "n": 104,
-     "pre1x2": 92.3,
+     "n": 105,
+     "pre1x2": 92.4,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0
     }
    },
-   "bytes": 439421,
-   "sha": "31cbe9dff2",
+   "bytes": 439506,
+   "sha": "d85b533c08",
    "country": "Yunanistan",
    "name": "Super League",
    "source": "football-data.co.uk",
@@ -3700,9 +3700,9 @@
  "fixtures": {
   "status": "ok",
   "url": "https://www.football-data.co.uk/fixtures.csv",
-  "matches": 10,
-  "with_odds": 10,
-  "at": "2026-12-24T06:00:36Z"
+  "matches": 96,
+  "with_odds": 96,
+  "at": "2026-12-24T15:42:07Z"
  },
  "book": "bv",
  "book_name": "BetVictor",
@@ -3724,10 +3724,10 @@
   "cA"
  ],
  "schema": 3,
- "generated_at": "2026-12-24T06:00:36Z",
- "total_matches": 157241,
+ "generated_at": "2026-12-24T15:42:07Z",
+ "total_matches": 157251,
  "last_run": {
-  "added": 0,
+  "added": 10,
   "dup": 11094,
   "filled": 0,
   "corrected": 0,
