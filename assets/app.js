@@ -666,6 +666,20 @@ function leagueCounts(fixtures) {
   return [...counts].sort(([a], [b]) => a.localeCompare(b, 'tr'));
 }
 
+/** Arşiv günlüğü: her gün arşive eklenen maçlar (data/daily.json) */
+let DAILY=null;
+async function fillDaily(){
+  try{ DAILY = DAILY || await (await fetch('data/daily.json',{cache:'no-store'})).json(); }catch(e){ return; }
+  const box=$('#dailyLog'); if(!box||!DAILY.days) return;
+  const days=Object.entries(DAILY.days).reverse(), t0=todayStr();
+  const today=DAILY.days[t0]||{added:0,total:DB.n,by:{}};
+  const week=days.slice(0,7).reduce((s,[,v])=>s+v.added,0);
+  const lbl=d=>d===t0?'Bugün':d===todayStr(-1)?'Dün':new Date(d+'T12:00').toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'long'});
+  box.innerHTML=`<details class="card" style="margin-bottom:12px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700;list-style:none">
+   📈 Arşiv günlüğü · Bugün <span style="color:var(--accent,#3ee6a1)">+${NF(today.added)}</span> maç · Son 7 gün +${NF(week)} · Toplam ${NF(today.total)} <small style="font-weight:400;opacity:.75">▼ gün gün gör</small></summary>
+   <p style="font-size:13px;opacity:.8;margin:10px 0">Oynanmış maçlar sonuç ve Bet365 oranıyla her gün kendiliğinden arşive eklenir: Football-Data 4 saatte bir (sonuçlar genelde hafta sonundan sonraki 1–2 gün içinde gelir), OddsPapi ve yeni ligler 2 saatte bir.</p>
+   <div style="display:grid;gap:6px">${days.slice(0,30).map(([d,v])=>`<div style="display:grid;grid-template-columns:130px 80px 1fr;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid #ffffff14"><b>${lbl(d)}</b><span class="mono" style="color:${v.added?'var(--accent,#3ee6a1)':'inherit'}">+${NF(v.added)}</span><span style="opacity:.85">${Object.entries(v.by).slice(0,5).map(([n,c])=>`${esc(n)} +${c}`).join(' · ')||'Yeni maç yok'}${Object.keys(v.by).length>5?` · +${Object.keys(v.by).length-5} lig daha`:''}</span></div>`).join('')}</div></details>`;
+}
 async function vToday(root) {
   root.innerHTML = '<div class="empty">Günün maçları yükleniyor…</div>';
   const fx = await loadFixtures(); if (VIEW !== 'today') return;
@@ -684,7 +698,9 @@ async function vToday(root) {
   const leagues = leagueCounts(shown);
   if (!leagues.some(([name]) => name === fixtureFilter.league)) fixtureFilter.league = '';
   const dayLbl = d => d === t0 ? 'Bugün' : d === t1 ? 'Yarın' : new Date(d + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  fillDaily();
   root.innerHTML = `
+  <div id="dailyLog"></div>
   <button class="btn pri" id="fxadd" style="width:100%;margin-bottom:12px;padding:11px">+ Maç ekle (Flashscore vb.'den ${esc(BK.name)} oranlarıyla)</button>
   <div class="seg" id="fxview" style="display:flex;margin-bottom:12px"><button data-v="o" class="${V === 'o' ? 'on' : ''}" style="flex:1;text-align:center;padding:11px;font-size:14px;font-weight:700">AÇILIŞ ORANLARI</button><button data-v="c" class="${V === 'c' ? 'on' : ''}" style="flex:1;text-align:center;padding:11px;font-size:14px;font-weight:700">SON ORANLAR</button></div>
   <div class="row" style="margin-bottom:12px">

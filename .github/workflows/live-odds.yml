@@ -32,11 +32,12 @@ jobs:
         run: |
           python3 scripts/prematch.py
           if [ -f data/live/expand_rows.json ]; then python3 scripts/merge_expand.py data/live/expand_rows.json; fi
+          python3 scripts/daily_log.py
       - name: Kaydet
         run: |
           git config user.name "odds-data-bot"
           git config user.email "odds-data-bot@users.noreply.github.com"
-          git add data/live data/leagues data/manifest.json
+          git add data/live data/leagues data/manifest.json data/daily.json
           if git diff --cached --quiet; then echo "Değişiklik yok."; else
             git commit -m "Güncel maçlar: $(date -u +%Y-%m-%dT%H:%M)"
             git pull --rebase origin main
