@@ -24172,6 +24172,125 @@
    "source": "oddspapi",
    "type": "supplement",
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-UEFA-ECL": {
+   "matches": 116,
+   "first": "2026-07-07",
+   "last": "2026-07-30",
+   "coverage": {
+    "n": 116,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 100.0,
+    "closeOU": 100.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2026/27": {
+     "n": 116,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 17702,
+   "sha": "226493f028",
+   "country": "UEFA",
+   "name": "UEFA Conference League",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-UEFA-EL": {
+   "matches": 25,
+   "first": "2026-07-09",
+   "last": "2026-07-30",
+   "coverage": {
+    "n": 25,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 100.0,
+    "closeOU": 100.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2026/27": {
+     "n": 25,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 3904,
+   "sha": "1c19644f71",
+   "country": "UEFA",
+   "name": "UEFA Europa League",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-WC": {
+   "matches": 92,
+   "first": "2026-06-11",
+   "last": "2026-07-18",
+   "coverage": {
+    "n": 92,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 100.0,
+    "closeOU": 100.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 73,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    },
+    "2026/27": {
+     "n": 19,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 100.0,
+     "closeOU": 100.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 13302,
+   "sha": "4ccd3d9829",
+   "country": "FIFA",
+   "name": "FIFA World Cup",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   }
  },
  "cols": [
@@ -24202,7 +24321,7 @@
   "cahA"
  ],
  "generated_at": "2026-12-25T12:34:48Z",
- "total_matches": 441311,
+ "total_matches": 441544,
  "last_run": {
   "added": 0,
   "dup": 17102,
