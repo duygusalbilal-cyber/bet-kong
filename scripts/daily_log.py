@@ -71,7 +71,7 @@ def backfill(log):
             continue
         record(fresh, d, man)
     for d, v in log.get("days", {}).items():
-        fresh.setdefault("days", {})[d] = v
+        fresh.setdefault("days", {}).setdefault(d, v)
     return fresh
 
 
