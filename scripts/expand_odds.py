@@ -83,6 +83,32 @@ TARGETS = {
     "X-RUS-1": ("Rusya", "Premier League", ["203"], "rus.1", None),
 }
 TID = {tid: code for code, t in TARGETS.items() for tid in t[2]}
+SHARED = os.environ.get("EXPAND_SHARED") == "1"   # ayrı anahtar yoksa canlı listenin anahtarı, onun payı korunarak
+
+
+def shared_budget():
+    """Ortak anahtarda maç listesi için kalan istek: aylık sınırdan canlı liste + arşiv harcaması ve
+    ay sonuna kadar canlı liste için günde 6 istek pay düşülür."""
+    import calendar
+    sp = os.path.join(LIVE, "state.json")
+    stl = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
+    month = now().strftime("%Y-%m")
+    used = stl.get("calls_month", 0) if stl.get("month") == month else 0
+    ap = os.path.join(LIVE, "archive.json")
+    arc = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
+    used += arc.get("calls", {}).get(month, 0)
+    today = now().date()
+    left_days = calendar.monthrange(today.year, today.month)[1] - today.day + 1
+    return L.MONTHLY_CAP - used - 4 * left_days
+
+
+def charge_shared(n):
+    """Ortak anahtarla yapılan istekleri arşiv sayacına yaz: canlı liste kendi hesabında görsün."""
+    ap = os.path.join(LIVE, "archive.json")
+    arc = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
+    m = now().strftime("%Y-%m")
+    arc.setdefault("calls", {})[m] = arc["calls"].get(m, 0) + n
+    json.dump(arc, open(ap, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 def now():
@@ -189,7 +215,7 @@ def main():
     got = fail = 0
     t_end = time.time() + TIME_BUDGET
     if not L.KEY:
-        msgs.append("EXPAND_ODDSPAPI_KEY yok: yeni maç listesi ve oran geçmişi alınamadı")
+        msgs.append("OddsPapi anahtarı yok: yeni maç listesi ve oran geçmişi alınamadı")
     elif not L.MK:
         msgs.append("markets.json yok")
     else:
@@ -200,9 +226,14 @@ def main():
             if st["calls"].get(month, 0) + 1 > CAP:
                 msgs.append("aylık kota sınırı")
                 break
+            if SHARED and shared_budget() < 1:
+                msgs.append("ortak anahtarda canlı liste payı korunuyor, kalan turnuvalar sonraki aya")
+                break
             L.calls = 0
             j, sc = L.get("fixtures", tournamentId=tid, statusId=2, **{"from": FROM})
             st["calls"][month] = st["calls"].get(month, 0) + L.calls
+            if SHARED:
+                charge_shared(L.calls)
             n = 0
             for fx in L.as_list(j):
                 if not isinstance(fx, dict) or fx.get("statusId", 2) != 2:

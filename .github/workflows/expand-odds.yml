@@ -23,13 +23,14 @@ jobs:
           python-version: "3.12"
       - name: Oran geçmişi + skorlar
         env:
-          ODDSPAPI_KEY: ${{ secrets.EXPAND_ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.EXPAND_ODDSPAPI_KEY || secrets.ODDSPAPI_KEY }}
+          EXPAND_SHARED: ${{ secrets.EXPAND_ODDSPAPI_KEY && '0' || '1' }}
         run: python3 scripts/expand_odds.py
       - name: Kaydet
         run: |
           git config user.name "odds-data-bot"
           git config user.email "odds-data-bot@users.noreply.github.com"
-          git add data/live/expand.json data/live/expand_rows.json data/live/espn_cache.json
+          git add data/live/expand.json data/live/expand_rows.json data/live/espn_cache.json data/live/archive.json
           if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
           git commit -m "Yeni ligler arşivi: $(date -u +%Y-%m-%dT%H:%M)"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 7; done
