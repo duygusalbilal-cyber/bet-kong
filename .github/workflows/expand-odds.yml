@@ -1,0 +1,36 @@
+name: Yeni ligler - Bet365 ilk/son fiyat (OddsPapi + ESPN skor)
+
+on:
+  schedule:
+    - cron: "11 1-23/2 * * *"   # 2 saatte bir; oran geçmişi kota harcamaz
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expand
+  cancel-in-progress: false
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Oran geçmişi + skorlar
+        env:
+          ODDSPAPI_KEY: ${{ secrets.EXPAND_ODDSPAPI_KEY }}
+        run: python3 scripts/expand_odds.py
+      - name: Kaydet
+        run: |
+          git config user.name "odds-data-bot"
+          git config user.email "odds-data-bot@users.noreply.github.com"
+          git add data/live/expand.json data/live/expand_rows.json data/live/espn_cache.json
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git commit -m "Yeni ligler arşivi: $(date -u +%Y-%m-%dT%H:%M)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 7; done
+          exit 1
