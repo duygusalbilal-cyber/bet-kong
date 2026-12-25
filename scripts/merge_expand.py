@@ -25,7 +25,8 @@ for code, g in sorted(inp.get("leagues", {}).items()):
     if ov and ov in L:
         since = (dt.date.fromisoformat(L[ov]["last"]) + dt.timedelta(days=1)).isoformat()
         seen = set(bd.load_existing(ov).keys())
-    recs = {}
+    old = bd.load_existing(code) if code in L else {}
+    recs = dict(old)   # önceki çalıştırmalarda eklenenler korunur
     for r in g.get("rows", []):
         if since and r["d"] < since:
             continue
@@ -39,13 +40,13 @@ for code, g in sorted(inp.get("leagues", {}).items()):
         if k in seen or k in recs:
             continue
         recs[k] = rec
-    if not recs:
+    if len(recs) == len(old):
         continue
     info = bd.write_league(code, recs)
     info.update(country=g["country"], name=g["name"], source="oddspapi", type="supplement",
                 source_url="https://oddspapi.io/en/docs/get-historical-odds")
     L[code] = info
-    added += len(recs)
+    added += len(recs) - len(old)
 man["total_matches"] = sum(v["matches"] for v in L.values())
 json.dump(man, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"ek gruplar: {added} maç, toplam {man['total_matches']}")
