@@ -1,0 +1,41 @@
+name: Gece eklemesi - dünkü bülten maçları arşive (açılış + kapanış + skor)
+
+on:
+  schedule:
+    - cron: "5 21 * * *"   # Türkiye 00:05: bir önceki günün maçları
+    - cron: "5 4 * * *"    # Türkiye 07:05: gece geç biten maçlar
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dünkü maçları ekle
+        run: |
+          python3 scripts/nightly_add.py 3
+          python3 scripts/daily_log.py
+      - name: Kaydet
+        run: |
+          git config user.name "odds-data-bot"
+          git config user.email "odds-data-bot@users.noreply.github.com"
+          git add data/leagues data/manifest.json data/daily.json
+          if git diff --cached --quiet; then echo "Yeni maç yok."; exit 0; fi
+          git commit -m "Gece eklemesi: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
