@@ -5,6 +5,7 @@ const tools=[
  ['move','Oran Hareketi','Erken fiyat ve kapanış farkını incele.','M2 18l7-8 4 4 9-10M16 4h6v6'],
  ['search','Benzer Oranlar','Benzer oranlarda sonuç dağılımını gör.','M3 5l7-2v8l-4 5-3-5zM14 9l7-2v8l-4 5-3-5z'],
  ['surprise','Sürpriz İY/MS','İlk yarı ve maç sonucu dönüşlerini araştır.','M3 6h4l10 12h5m-4-4 4 4-4 4M3 18h4l3-4m4-5 3-3h5m-4-4 4 4-4 4'],
+ ['isabet','Gerçek İsabet','Yöntem geçmiş maçlarda kaç kez tuttu?','M4 12l5 5L20 6'],
 ];
 $('tools').innerHTML=tools.map(([id,t,d,path])=>'<a href="analiz.html#'+id+'"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg><i>↗</i><h3>'+t+'</h3>'+d+'</a>').join('');
 async function read(path){const res=await fetch('data/'+path+'.json');if(!res.ok)throw Error(path);return res.json()}

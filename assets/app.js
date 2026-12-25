@@ -376,7 +376,9 @@ const VIEWS = [
  {id:'surprise',t:'Sürpriz İY/MS',short:'Sürpriz',ic:'tools',sub:'İlk yarı ve maç sonucu değişen karşılaşmaları incele.'},
  {id:'manual',t:'Oran Gir',short:'Oran Gir',ic:'stats',sub:'Elindeki oranları gir ve arşivdeki eşleşmeleri bul.'},
  {id:'search',t:'Benzer Oranlar',short:'Benzer',ic:'search',sub:'Oran aralıklarına göre geçmiş maçları ve skor dağılımını keşfet.'},
- {id:'move',t:'Oran Hareketi',short:'Hareket',ic:'move',sub:'Erken ve kapanış fiyatlarını karşılaştır, favorinin nasıl değiştiğini gör.'}
+ {id:'move',t:'Oran Hareketi',short:'Hareket',ic:'move',sub:'Erken ve kapanış fiyatlarını karşılaştır, favorinin nasıl değiştiğini gör.'},
+ {id:'isabet',t:'Gerçek İsabet',short:'İsabet',ic:'dash',sub:'Benzer oran yöntemi geçmiş maçlarda kaç kez tuttu?'},
+ {id:'sinir',t:'Sınır ve Mola',short:'Sınır',ic:'src',sub:'Aylık tutarını belirle, gerektiğinde ara ver.'}
 ];
 function route(){
  const id=location.hash.slice(1);
@@ -409,7 +411,7 @@ function render() {
     info.textContent='Açılış* erken, ilk veya zamanı bilinmeyen fiyatı gösterir. Tek fiyatlar hareket hesabına katılmaz.';
     root.before(info);
   }
-  ({surprise:surpriseView,today:vToday,manual:vManual,search:vSearch,move:vMove})[VIEW](root);
+  ({surprise:surpriseView,today:vToday,manual:vManual,search:vSearch,move:vMove,isabet:isabetView,sinir:sinirView})[VIEW](root);
 }
 function emptyDB(root) {
   root.insertAdjacentHTML('beforeend', `<div class="empty"><h3 style="color:var(--tx)">Henüz gerçek veri yüklenmedi</h3>
