@@ -1,0 +1,55 @@
+name: Maç listesi ve Bet365 oranları (OddsPapi)
+
+on:
+  schedule:
+    - cron: "7 7 * * *"        # sabah: tüm liste (2-3 istek)
+    - cron: "33 15 * * *"      # akşam: oran güncellemesi (1 istek)
+    - cron: "*/30 8-21 * * *"  # maça yakın: kota uygunsa
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full / evening / near"
+        default: full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Maç listesini çek
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            case "${{ github.event.schedule }}" in
+              "7 7 * * *") MODE=full ;;
+              "33 15 * * *") MODE=evening ;;
+              *) MODE=near ;;
+            esac
+          fi
+          case "$MODE" in
+            evening) python3 scripts/live_odds.py --evening ;;
+            near) python3 scripts/live_odds.py --near ;;
+            *) python3 scripts/live_odds.py ;;
+          esac
+      - name: Kaydet
+        run: |
+          git config user.name "odds-data-bot"
+          git config user.email "odds-data-bot@users.noreply.github.com"
+          git add data/live
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git commit -m "Maç listesi (OddsPapi): $(date -u +%Y-%m-%dT%H:%M)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1

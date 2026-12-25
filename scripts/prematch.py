@@ -57,8 +57,8 @@ def parse(value):
 
 def main():
     path = folder/"fixtures.json"
-    upstream = read(Path("upstream")/path)
-    data = merge(read(path),upstream)
+    up = Path("upstream")/path
+    data = merge(read(path),read(up)) if up.exists() else read(path)
     cap = int(os.getenv("PREMATCH_MONTHLY_LIMIT") or 0)
     if api.KEY and cap > 0:
         api.MK.update(read(folder/"markets.json"))

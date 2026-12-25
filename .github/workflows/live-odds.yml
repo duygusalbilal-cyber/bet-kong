@@ -25,23 +25,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: duygusalbilal-cyber/ORAN-KRALI
-          path: upstream
-          sparse-checkout: data/live
-          persist-credentials: false
       - name: Maç öncesi oranları birleştir
         env:
-          ODDSPAPI_KEY: ${{ secrets.PREMATCH_ODDSPAPI_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.PREMATCH_ODDSPAPI_KEY || secrets.ODDSPAPI_KEY }}
           PREMATCH_MONTHLY_LIMIT: ${{ vars.PREMATCH_MONTHLY_LIMIT }}
         run: |
           python3 scripts/prematch.py
-          cp upstream/data/live/{true_odds,archive,state,markets,participants}.json data/live/
-          if [ -f upstream/data/live/expand_rows.json ]; then
-            cp upstream/data/live/expand_rows.json data/live/
-            python3 scripts/merge_expand.py data/live/expand_rows.json
-          fi
+          if [ -f data/live/expand_rows.json ]; then python3 scripts/merge_expand.py data/live/expand_rows.json; fi
       - name: Kaydet
         run: |
           git config user.name "odds-data-bot"
