@@ -1121,7 +1121,7 @@ async function checkLive(force=false){
    // Read the public source directly, without waiting for the Pages mirror deployment.
    const bucket=Math.floor(Date.now()/30000);
    const files=await Promise.allSettled([
-     'https://raw.githubusercontent.com/duygusalbilal-cyber/ORAN-KRALI/main/data/live/fixtures.json',
+     'https://raw.githubusercontent.com/duygusalbilal-cyber/bet-kong/main/data/live/fixtures.json',
      'data/live/fixtures.json'
    ].map(async url=>{
      const res=await fetch(url+'?v='+bucket,{cache:'no-store',signal:AbortSignal.timeout(10000)});

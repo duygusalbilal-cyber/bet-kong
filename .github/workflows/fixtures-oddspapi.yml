@@ -51,5 +51,9 @@ jobs:
           git add data/live
           if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
           git commit -m "Maç listesi (OddsPapi): $(date -u +%Y-%m-%dT%H:%M)"
-          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
           exit 1

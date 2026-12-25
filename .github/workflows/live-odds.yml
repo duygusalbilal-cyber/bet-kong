@@ -40,6 +40,10 @@ jobs:
           git add data/live data/leagues data/manifest.json data/daily.json
           if git diff --cached --quiet; then echo "Değişiklik yok."; else
             git commit -m "Güncel maçlar: $(date -u +%Y-%m-%dT%H:%M)"
-            git pull --rebase origin main
-            git push
+            for i in 1 2 3 4 5; do
+              if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            exit 1
           fi
