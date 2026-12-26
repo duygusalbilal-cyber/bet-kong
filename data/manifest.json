@@ -24174,11 +24174,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-UEFA-ECL": {
-   "matches": 210,
+   "matches": 274,
    "first": "2026-07-07",
-   "last": "2026-10-22",
+   "last": "2026-12-17",
    "coverage": {
-    "n": 210,
+    "n": 274,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24190,7 +24190,7 @@
    },
    "seasons": {
     "2026/27": {
-     "n": 210,
+     "n": 274,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24201,8 +24201,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 31899,
-   "sha": "71d7fb5d4a",
+   "bytes": 41547,
+   "sha": "26323bea30",
    "country": "UEFA",
    "name": "UEFA Conference League",
    "source": "oddspapi",
@@ -24210,11 +24210,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-UEFA-EL": {
-   "matches": 104,
+   "matches": 161,
    "first": "2026-07-09",
-   "last": "2026-10-22",
+   "last": "2026-12-10",
    "coverage": {
-    "n": 104,
+    "n": 161,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24226,7 +24226,7 @@
    },
    "seasons": {
     "2026/27": {
-     "n": 104,
+     "n": 161,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24237,8 +24237,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 15870,
-   "sha": "9772ce084d",
+   "bytes": 24528,
+   "sha": "7c615fd1b8",
    "country": "UEFA",
    "name": "UEFA Europa League",
    "source": "oddspapi",
@@ -24293,11 +24293,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-UEFA-NL": {
-   "matches": 104,
+   "matches": 155,
    "first": "2026-09-24",
-   "last": "2026-10-06",
+   "last": "2026-11-17",
    "coverage": {
-    "n": 104,
+    "n": 155,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24309,7 +24309,7 @@
    },
    "seasons": {
     "2026/27": {
-     "n": 104,
+     "n": 155,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24320,8 +24320,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 15302,
-   "sha": "c3629e8419",
+   "bytes": 22702,
+   "sha": "0527ce280e",
    "country": "UEFA",
    "name": "UEFA Nations League",
    "source": "oddspapi",
@@ -24357,7 +24357,7 @@
   "cahA"
  ],
  "generated_at": "2026-12-25T21:20:27Z",
- "total_matches": 441821,
+ "total_matches": 441993,
  "last_run": {
   "added": 0,
   "dup": 17102,
