@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-27T05:40:04Z",
+ "generated_at": "2026-12-27T15:20:11Z",
  "summary": {
   "files": 60,
   "errors": 0,
   "books": {
    "b365": {
-    "added": 0,
+    "added": 11,
     "dup": 17102,
     "filled": 0,
     "corrected": 0,
     "skipped_no_odds": 58442
    },
    "bw": {
-    "added": 0,
+    "added": 11,
     "dup": 11116,
     "filled": 0,
     "corrected": 0,
     "skipped_no_odds": 64428
    },
    "bv": {
-    "added": 0,
+    "added": 11,
     "dup": 11104,
     "filled": 0,
     "corrected": 0,
@@ -122,11 +122,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/EC.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 267,
-    "bw": 267,
-    "bv": 267
+    "b365": 278,
+    "bw": 278,
+    "bv": 278
    },
-   "rows": 267
+   "rows": 278
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/SC0.csv",
