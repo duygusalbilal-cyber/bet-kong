@@ -1,19 +1,19 @@
 {
  "leagues": {
   "E0": {
-   "matches": 9287,
+   "matches": 9290,
    "first": "2002-08-17",
-   "last": "2026-12-26",
+   "last": "2026-12-27",
    "coverage": {
-    "n": 9287,
+    "n": 9290,
     "pre1x2": 100.0,
-    "close1x2": 30.4,
+    "close1x2": 30.5,
     "ht": 100.0,
     "ft": 100.0,
-    "ou": 41.2,
-    "closeOU": 30.4,
+    "ou": 41.3,
+    "closeOU": 30.5,
     "ah": 38.3,
-    "closeAH": 30.4
+    "closeAH": 30.3
    },
    "seasons": {
     "2002/03": {
@@ -281,19 +281,19 @@
      "closeAH": 100.0
     },
     "2026/27": {
-     "n": 167,
+     "n": 170,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0,
      "ou": 100.0,
      "closeOU": 100.0,
-     "ah": 95.8,
-     "closeAH": 95.8
+     "ah": 94.1,
+     "closeAH": 94.1
     }
    },
-   "bytes": 1288661,
-   "sha": "44d304428a",
+   "bytes": 1289085,
+   "sha": "26add60bed",
    "country": "İngiltere",
    "name": "Premier League",
    "source": "football-data.co.uk",
@@ -5668,11 +5668,11 @@
    "type": "main"
   },
   "P1": {
-   "matches": 6931,
+   "matches": 6932,
    "first": "2002-08-22",
-   "last": "2026-12-22",
+   "last": "2026-12-27",
    "coverage": {
-    "n": 6931,
+    "n": 6932,
     "pre1x2": 100.0,
     "close1x2": 32.8,
     "ht": 100.0,
@@ -5948,19 +5948,19 @@
      "closeAH": 100.0
     },
     "2026/27": {
-     "n": 134,
+     "n": 135,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0,
      "ou": 100.0,
      "closeOU": 100.0,
-     "ah": 100.0,
-     "closeAH": 100.0
+     "ah": 99.3,
+     "closeAH": 99.3
     }
    },
-   "bytes": 959935,
-   "sha": "9064fdda44",
+   "bytes": 960072,
+   "sha": "65ec4d22d7",
    "country": "Portekiz",
    "name": "Primeira Liga",
    "source": "football-data.co.uk",
@@ -24357,7 +24357,7 @@
   "cahA"
  ],
  "generated_at": "2026-12-27T20:40:33Z",
- "total_matches": 442022,
+ "total_matches": 442026,
  "last_run": {
   "added": 0,
   "dup": 17113,
