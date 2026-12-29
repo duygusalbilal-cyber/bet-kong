@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-28T19:00:07Z",
+ "generated_at": "2026-12-29T02:58:05Z",
  "summary": {
   "files": 60,
   "errors": 0,
   "books": {
    "b365": {
-    "added": 0,
-    "dup": 17113,
-    "filled": 0,
-    "corrected": 0,
+    "added": 71,
+    "dup": 17135,
+    "filled": 132,
+    "corrected": 109,
     "skipped_no_odds": 58442
    },
    "bw": {
-    "added": 0,
+    "added": 93,
     "dup": 11127,
     "filled": 0,
     "corrected": 0,
     "skipped_no_odds": 64428
    },
    "bv": {
-    "added": 0,
+    "added": 93,
     "dup": 11115,
     "filled": 0,
     "corrected": 0,
@@ -42,11 +42,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 160,
-    "bw": 160,
-    "bv": 160
+    "b365": 170,
+    "bw": 170,
+    "bv": 170
    },
-   "rows": 160
+   "rows": 170
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/E1.csv",
@@ -62,11 +62,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 264,
-    "bw": 264,
-    "bv": 264
+    "b365": 276,
+    "bw": 276,
+    "bv": 276
    },
-   "rows": 264
+   "rows": 276
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/E2.csv",
@@ -82,11 +82,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/E2.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 232,
-    "bw": 230,
-    "bv": 232
+    "b365": 244,
+    "bw": 242,
+    "bv": 244
    },
-   "rows": 232
+   "rows": 244
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/E3.csv",
@@ -102,11 +102,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/E3.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 238,
-    "bw": 237,
-    "bv": 238
+    "b365": 250,
+    "bw": 249,
+    "bv": 250
    },
-   "rows": 238
+   "rows": 250
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/EC.csv",
@@ -122,11 +122,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/EC.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 278,
-    "bw": 278,
-    "bv": 278
+    "b365": 287,
+    "bw": 287,
+    "bv": 287
    },
-   "rows": 278
+   "rows": 287
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/SC0.csv",
@@ -142,11 +142,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/SC0.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 111,
-    "bw": 111,
-    "bv": 111
+    "b365": 117,
+    "bw": 117,
+    "bv": 117
    },
-   "rows": 111
+   "rows": 117
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/SC1.csv",
@@ -162,11 +162,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/SC1.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 96,
-    "bw": 96,
-    "bv": 96
+    "b365": 99,
+    "bw": 99,
+    "bv": 99
    },
-   "rows": 96
+   "rows": 99
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/SC2.csv",
@@ -182,11 +182,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/SC2.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 97,
-    "bw": 97,
-    "bv": 97
+    "b365": 100,
+    "bw": 100,
+    "bv": 100
    },
-   "rows": 97
+   "rows": 100
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/SC3.csv",
@@ -202,11 +202,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/SC3.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 91,
-    "bw": 90,
-    "bv": 91
+    "b365": 94,
+    "bw": 93,
+    "bv": 94
    },
-   "rows": 91
+   "rows": 94
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
@@ -282,11 +282,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/I2.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 180,
-    "bw": 180,
-    "bv": 180
+    "b365": 190,
+    "bw": 190,
+    "bv": 190
    },
-   "rows": 180
+   "rows": 190
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
@@ -402,11 +402,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 135,
-    "bw": 135,
-    "bv": 135
+    "b365": 144,
+    "bw": 144,
+    "bv": 144
    },
-   "rows": 135
+   "rows": 144
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
@@ -422,11 +422,11 @@
    "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
    "status": "ok",
    "odds_rows": {
-    "b365": 134,
-    "bw": 134,
-    "bv": 134
+    "b365": 138,
+    "bw": 138,
+    "bv": 138
    },
-   "rows": 134
+   "rows": 138
   },
   {
    "url": "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
