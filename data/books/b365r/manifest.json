@@ -329,17 +329,17 @@
    "sha": "13f57f40a5"
   },
   "E1": {
-   "matches": 436,
+   "matches": 437,
    "first": "2026-01-16",
    "last": "2026-12-26",
    "coverage": {
-    "n": 436,
+    "n": 437,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 100.0,
     "ft": 100.0,
-    "ou": 74.5,
-    "closeOU": 74.5
+    "ou": 74.6,
+    "closeOU": 74.6
    },
    "seasons": {
     "2025/26": {
@@ -352,7 +352,7 @@
      "closeOU": 35.8
     },
     "2026/27": {
-     "n": 263,
+     "n": 264,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
@@ -366,8 +366,8 @@
    "source": "OddsPapi oran geçmişi + football-data sonuçları",
    "source_url": "https://oddspapi.io",
    "type": "main",
-   "bytes": 47567,
-   "sha": "86124c8ca1"
+   "bytes": 47675,
+   "sha": "1218d4f8ec"
   },
   "N1": {
    "matches": 251,
@@ -411,17 +411,17 @@
    "sha": "f8e8a03185"
   },
   "P1": {
-   "matches": 205,
+   "matches": 208,
    "first": "2026-03-20",
-   "last": "2026-12-27",
+   "last": "2026-12-28",
    "coverage": {
-    "n": 205,
+    "n": 208,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 100.0,
     "ft": 100.0,
-    "ou": 63.9,
-    "closeOU": 63.9
+    "ou": 64.4,
+    "closeOU": 64.4
    },
    "seasons": {
     "2025/26": {
@@ -434,13 +434,13 @@
      "closeOU": 0.0
     },
     "2026/27": {
-     "n": 132,
+     "n": 135,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0,
-     "ou": 99.2,
-     "closeOU": 99.2
+     "ou": 99.3,
+     "closeOU": 99.3
     }
    },
    "country": "Portekiz",
@@ -448,8 +448,8 @@
    "source": "OddsPapi oran geçmişi + football-data sonuçları",
    "source_url": "https://oddspapi.io",
    "type": "main",
-   "bytes": 22507,
-   "sha": "a93ee8bbe3"
+   "bytes": 22829,
+   "sha": "352a645f73"
   },
   "B1": {
    "matches": 177,
@@ -968,13 +968,13 @@
   "cU"
  ],
  "schema": 3,
- "generated_at": "2026-12-28T19:26:21Z",
- "total_matches": 5735,
+ "generated_at": "2026-12-29T03:13:05Z",
+ "total_matches": 5739,
  "last_run": {
-  "added": 0,
+  "added": 3,
   "dup": 0,
   "files": 23,
-  "skipped_no_b365": 492,
+  "skipped_no_b365": 491,
   "queue": 0
  },
  "field_notes": {
