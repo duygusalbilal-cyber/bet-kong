@@ -424,7 +424,7 @@ function baseIdxAll() { const C = DB.cols, o = new Int32Array(DB.n); let k = 0; 
 const kpi = (l, v, d) => `<div class="card kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="det">${d}</div></div>`;
 /* ---------- BUGÜNÜN MAÇLARI ---------- */
 const manualKey = 'manualOdds_' + BOOK;
-const emptyManual = { h: '', d: '', a: '', o: '', u: '', l: '', x: '', y: '', tol: 0, basis: 'o', lg: '', title: '' };
+const emptyManual = { h: '', d: '', a: '', o: '', u: '', l: '', x: '', y: '', kY: '', tol: 0, basis: 'o', lg: '', title: '' };
 const manualState = { ...emptyManual, ...ls.get(manualKey, {}) };
 const T = manualState;
 let fixtureTol = 0;
@@ -479,6 +479,7 @@ function vManual(root) {
     <div class="fgrid ${BOOK !== 'b365' ? 'hide' : ''}" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
       ${[['l', 'AH çizgi (ops.)'], ['x', 'AH ev (ops.)'], ['y', 'AH dep (ops.)']].map(([k, l]) => `<div class="fld"><label>${l}</label><input data-t="${k}" readonly placeholder="seç" value="${T[k] === '' ? '' : esc(fmtV(k, T[k]))}" style="font-size:16px;text-align:center;cursor:pointer;caret-color:transparent"></div>`).join('')}
     </div>
+    <div class="fld" style="margin-top:10px"><label>KG Var (ops.) · kayıtlı oran</label><input data-t="kY" readonly placeholder="seç" value="${esc(T.kY)}" style="font-size:18px;text-align:center;cursor:pointer;caret-color:transparent"></div>
     <div class="fld" style="margin-top:12px"><label>Tolerans (±)</label><div class="chips" id="ttol">${[0, 0.01, 0.02, 0.03, 0.05, 0.1].map(t => `<span class="chip ${+T.tol === t ? 'on' : ''}" data-v="${t}">${t ? '±' + t : 'Birebir aynı'}</span>`).join('')}</div></div>
     <div class="fld" style="margin-top:12px"><label>Hangi geçmiş oranla karşılaştırılsın?</label>
       <div class="seg" id="tbas"><button data-v="o" class="${T.basis === 'o' ? 'on' : ''}">Açılış* (2002 →, çok maç)</button><button data-v="c" class="${T.basis === 'c' ? 'on' : ''}">Kapanış (2019 →)</button></div></div>
@@ -500,9 +501,9 @@ function vManual(root) {
   if (lastResult && lastResult.today && !lastResult.fx) renderToday();
 }
 
-const TF = { h: 'H', d: 'D', a: 'A', o: 'O', u: 'U' }, TL = { h: 'MS 1', d: 'MS X', a: 'MS 2', o: '2.5 Üst', u: '2.5 Alt', l: 'Asya handikap çizgisi (ev)', x: 'AH ev oranı', y: 'AH dep oranı' };
-const TK = ['h', 'd', 'a', 'o', 'u', 'l', 'x', 'y'];
-const tfield = (k, basis = T.basis) => { const ah = { l: 0, x: 1, y: 2 }; return k in ah ? (basis === 'o' ? ['ahL', 'ahH', 'ahA'] : ['cahL', 'cahH', 'cahA'])[ah[k]] : basis + TF[k]; };
+const TF = { h: 'H', d: 'D', a: 'A', o: 'O', u: 'U' }, TL = { h: 'MS 1', d: 'MS X', a: 'MS 2', o: '2.5 Üst', u: '2.5 Alt', l: 'Asya handikap çizgisi (ev)', x: 'AH ev oranı', y: 'AH dep oranı', kY: 'KG Var' };
+const TK = ['h', 'd', 'a', 'o', 'u', 'l', 'x', 'y', 'kY'];
+const tfield = (k, basis = T.basis) => { if (k === 'kY') return 'kY'; const ah = { l: 0, x: 1, y: 2 }; return k in ah ? (basis === 'o' ? ['ahL', 'ahH', 'ahA'] : ['cahL', 'cahH', 'cahA'])[ah[k]] : basis + TF[k]; };
 const fmtV = (k, v) => k === 'l' ? (v > 0 ? '+' : '') + (+v).toFixed(2) : (+v).toFixed(2);
 /** Oran kutusuna dokununca: veritabanında (diğer seçili oranlarla birlikte) gerçekten bulunan oranları listeler */
 function openPicker(k, all) {
@@ -521,13 +522,13 @@ function openPicker(k, all) {
   };
   const showAll = all || !others.length;
   const vals = count(!showAll), nAll = showAll ? vals.length : count(false).length, nFit = others.length ? (showAll ? count(true).length : vals.length) : 0;
-  const basisTxt = T.basis === 'o' ? 'Açılış' : 'Kapanış';
+  const basisTxt = k === 'kY' ? 'Kayıtlı oran' : T.basis === 'o' ? 'Açılış' : 'Kapanış';
   // Hızlı atlama: oran aralıkları
   const RNG = k === 'l' ? [] : [[1, 1.5], [1.5, 2], [2, 3], [3, 5], [5, 1000]];
   $('#modalBody').innerHTML = `<h3>${TL[k]} — dokunarak seç <span class="tag">${basisTxt}</span><button class="btn sm" id="pkx" style="margin-left:auto">✕</button></h3>
     ${others.length ? `<div class="seg" id="pkmode" style="display:flex;margin-bottom:8px"><button data-a="0" class="${showAll ? '' : 'on'}" style="flex:1;text-align:center">Diğer seçimlerle uyumlu (${nFit})</button><button data-a="1" class="${showAll ? 'on' : ''}" style="flex:1;text-align:center">Tüm oranlar (${nAll})</button></div>` : ''}
     ${RNG.length && vals.length > 30 ? `<div class="chips" id="pkjump" style="margin-bottom:8px">${RNG.map(([lo, hi]) => `<span class="chip" data-lo="${lo}">${hi > 100 ? lo.toFixed(2) + '+' : lo.toFixed(2) + '–' + hi.toFixed(2)}</span>`).join('')}</div>` : ''}
-    <div class="muted" style="font-size:11.5px;margin-bottom:6px">Bir orana dokun: geçmişte bu oranla ${T.basis === 'o' ? 'açılmış' : 'kapanmış'} maçlar hemen listelenir.</div>
+    <div class="muted" style="font-size:11.5px;margin-bottom:6px">Bir orana dokun: geçmişte bu oranla ${k === 'kY' ? 'kaydedilmiş' : T.basis === 'o' ? 'açılmış' : 'kapanmış'} maçlar hemen listelenir.</div>
     <div id="pkgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:52vh;overflow:auto;padding-bottom:4px"></div>
     <div class="row" style="margin-top:10px;gap:6px"><button class="btn" id="pkclr" style="flex:1">Boş bırak</button>
       <details style="flex:2"><summary class="muted" style="font-size:12px;cursor:pointer;padding:8px 0">Listede yoksa elle yaz</summary>
