@@ -968,13 +968,13 @@
   "cU"
  ],
  "schema": 3,
- "generated_at": "2026-12-30T19:54:13Z",
+ "generated_at": "2026-12-31T01:20:28Z",
  "total_matches": 5755,
  "last_run": {
-  "added": 0,
+  "added": 11,
   "dup": 0,
   "files": 23,
-  "skipped_no_b365": 492,
+  "skipped_no_b365": 500,
   "queue": 0
  },
  "field_notes": {
