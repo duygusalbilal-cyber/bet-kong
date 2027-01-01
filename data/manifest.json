@@ -24329,11 +24329,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-ARG-2": {
-   "matches": 16,
+   "matches": 26,
    "first": "2026-02-13",
-   "last": "2026-02-16",
+   "last": "2026-02-23",
    "coverage": {
-    "n": 16,
+    "n": 26,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24345,7 +24345,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 16,
+     "n": 26,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24356,8 +24356,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 2706,
-   "sha": "5d1a10b71c",
+   "bytes": 4304,
+   "sha": "a2793e78ab",
    "country": "Arjantin",
    "name": "Primera Nacional",
    "source": "oddspapi",
@@ -24545,11 +24545,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-PER-1": {
-   "matches": 24,
+   "matches": 26,
    "first": "2026-01-30",
-   "last": "2026-02-15",
+   "last": "2026-02-22",
    "coverage": {
-    "n": 24,
+    "n": 26,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24561,7 +24561,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 24,
+     "n": 26,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24572,8 +24572,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 3893,
-   "sha": "d9ea264884",
+   "bytes": 4206,
+   "sha": "2ccc13134b",
    "country": "Peru",
    "name": "Liga 1",
    "source": "oddspapi",
@@ -24615,6 +24615,42 @@
    "source": "oddspapi",
    "type": "supplement",
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-ECU-1": {
+   "matches": 4,
+   "first": "2026-02-21",
+   "last": "2026-02-22",
+   "coverage": {
+    "n": 4,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 4,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 797,
+   "sha": "36b341b7e8",
+   "country": "Ekvador",
+   "name": "LigaPro",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   }
  },
  "cols": [
@@ -24645,7 +24681,7 @@
   "cahA"
  ],
  "generated_at": "2027-01-01T22:16:40Z",
- "total_matches": 442306,
+ "total_matches": 442322,
  "last_run": {
   "added": 0,
   "dup": 17264,
