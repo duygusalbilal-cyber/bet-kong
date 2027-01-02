@@ -1,11 +1,11 @@
 {
  "leagues": {
   "E0": {
-   "matches": 9300,
+   "matches": 9301,
    "first": "2002-08-17",
-   "last": "2026-12-30",
+   "last": "2027-01-01",
    "coverage": {
-    "n": 9300,
+    "n": 9301,
     "pre1x2": 100.0,
     "close1x2": 30.5,
     "ht": 100.0,
@@ -281,19 +281,19 @@
      "closeAH": 100.0
     },
     "2026/27": {
-     "n": 180,
+     "n": 181,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0,
      "ou": 100.0,
      "closeOU": 100.0,
-     "ah": 100.0,
-     "closeAH": 100.0
+     "ah": 99.4,
+     "closeAH": 99.4
     }
    },
-   "bytes": 1290442,
-   "sha": "7a5c212ca4",
+   "bytes": 1290577,
+   "sha": "45798efe1f",
    "country": "İngiltere",
    "name": "Premier League",
    "source": "football-data.co.uk",
@@ -301,16 +301,16 @@
    "type": "main"
   },
   "E1": {
-   "matches": 13530,
+   "matches": 13541,
    "first": "2002-08-10",
-   "last": "2026-12-29",
+   "last": "2027-01-01",
    "coverage": {
-    "n": 13530,
+    "n": 13541,
     "pre1x2": 100.0,
     "close1x2": 30.7,
     "ht": 100.0,
     "ft": 100.0,
-    "ou": 40.5,
+    "ou": 40.6,
     "closeOU": 30.7,
     "ah": 38.6,
     "closeAH": 30.7
@@ -581,19 +581,19 @@
      "closeAH": 100.0
     },
     "2026/27": {
-     "n": 288,
+     "n": 299,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
      "ft": 100.0,
      "ou": 100.0,
      "closeOU": 100.0,
-     "ah": 100.0,
-     "closeAH": 100.0
+     "ah": 96.3,
+     "closeAH": 96.3
     }
    },
-   "bytes": 1871660,
-   "sha": "c39ed0e518",
+   "bytes": 1873181,
+   "sha": "d9b14907e3",
    "country": "İngiltere",
    "name": "Championship",
    "source": "football-data.co.uk",
@@ -24681,7 +24681,7 @@
   "cahA"
  ],
  "generated_at": "2027-01-01T22:16:40Z",
- "total_matches": 442322,
+ "total_matches": 442334,
  "last_run": {
   "added": 0,
   "dup": 17264,
