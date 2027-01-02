@@ -24329,11 +24329,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-ARG-2": {
-   "matches": 26,
+   "matches": 42,
    "first": "2026-02-13",
-   "last": "2026-02-23",
+   "last": "2026-03-23",
    "coverage": {
-    "n": 26,
+    "n": 42,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24345,7 +24345,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 26,
+     "n": 42,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24356,8 +24356,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 4304,
-   "sha": "a2793e78ab",
+   "bytes": 6838,
+   "sha": "e3a6a67e4d",
    "country": "Arjantin",
    "name": "Primera Nacional",
    "source": "oddspapi",
@@ -24365,11 +24365,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-ARG-COPA": {
-   "matches": 11,
+   "matches": 13,
    "first": "2026-01-18",
-   "last": "2026-02-26",
+   "last": "2026-03-26",
    "coverage": {
-    "n": 11,
+    "n": 13,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24381,7 +24381,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 11,
+     "n": 13,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24392,8 +24392,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 1930,
-   "sha": "a70d1c6cc3",
+   "bytes": 2234,
+   "sha": "adb2f9a0c7",
    "country": "Arjantin",
    "name": "Copa Argentina",
    "source": "oddspapi",
@@ -24437,11 +24437,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-CRC-1": {
-   "matches": 32,
+   "matches": 37,
    "first": "2026-01-13",
-   "last": "2026-02-15",
+   "last": "2026-03-23",
    "coverage": {
-    "n": 32,
+    "n": 37,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24453,7 +24453,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 32,
+     "n": 37,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24464,8 +24464,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 5106,
-   "sha": "4182974463",
+   "bytes": 5878,
+   "sha": "756acc3ffc",
    "country": "Kosta Rika",
    "name": "Primera División",
    "source": "oddspapi",
@@ -24473,11 +24473,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-NED-2": {
-   "matches": 42,
+   "matches": 55,
    "first": "2026-01-16",
-   "last": "2026-02-20",
+   "last": "2026-03-24",
    "coverage": {
-    "n": 42,
+    "n": 55,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24489,7 +24489,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 42,
+     "n": 55,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24500,8 +24500,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 6560,
-   "sha": "dc43fc31bf",
+   "bytes": 8526,
+   "sha": "84c293275c",
    "country": "Hollanda",
    "name": "Eerste Divisie",
    "source": "oddspapi",
@@ -24545,11 +24545,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-PER-1": {
-   "matches": 26,
+   "matches": 34,
    "first": "2026-01-30",
-   "last": "2026-02-22",
+   "last": "2026-03-22",
    "coverage": {
-    "n": 26,
+    "n": 34,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24561,7 +24561,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 26,
+     "n": 34,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24572,8 +24572,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 4206,
-   "sha": "2ccc13134b",
+   "bytes": 5462,
+   "sha": "53cab91b51",
    "country": "Peru",
    "name": "Liga 1",
    "source": "oddspapi",
@@ -24581,11 +24581,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-BRA-CDB": {
-   "matches": 2,
+   "matches": 6,
    "first": "2026-02-18",
-   "last": "2026-02-18",
+   "last": "2026-03-19",
    "coverage": {
-    "n": 2,
+    "n": 6,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24597,7 +24597,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 2,
+     "n": 6,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24608,8 +24608,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 465,
-   "sha": "fbc3f6f7a2",
+   "bytes": 1061,
+   "sha": "e4551eb055",
    "country": "Brezilya",
    "name": "Copa do Brasil",
    "source": "oddspapi",
@@ -24617,9 +24617,81 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-ECU-1": {
-   "matches": 4,
+   "matches": 20,
    "first": "2026-02-21",
-   "last": "2026-02-22",
+   "last": "2026-03-24",
+   "coverage": {
+    "n": 20,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 20,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 3278,
+   "sha": "112cfa22e9",
+   "country": "Ekvador",
+   "name": "LigaPro",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-ARG-3": {
+   "matches": 10,
+   "first": "2026-03-20",
+   "last": "2026-03-23",
+   "coverage": {
+    "n": 10,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 10,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 1748,
+   "sha": "685becb83c",
+   "country": "Arjantin",
+   "name": "Primera B",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-BRA-B": {
+   "matches": 4,
+   "first": "2026-03-21",
+   "last": "2026-03-22",
    "coverage": {
     "n": 4,
     "pre1x2": 100.0,
@@ -24644,10 +24716,370 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 797,
-   "sha": "36b341b7e8",
-   "country": "Ekvador",
-   "name": "LigaPro",
+   "bytes": 755,
+   "sha": "a3b5685baa",
+   "country": "Brezilya",
+   "name": "Serie B",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-CAF-CC": {
+   "matches": 4,
+   "first": "2026-03-21",
+   "last": "2026-03-22",
+   "coverage": {
+    "n": 4,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 4,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 766,
+   "sha": "a72412d469",
+   "country": "CAF",
+   "name": "CAF Confederation Cup",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-CAF-CL": {
+   "matches": 2,
+   "first": "2026-03-21",
+   "last": "2026-03-22",
+   "coverage": {
+    "n": 2,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 2,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 469,
+   "sha": "9df18f43b0",
+   "country": "CAF",
+   "name": "CAF Champions League",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-CONCACAF-CC": {
+   "matches": 6,
+   "first": "2026-03-18",
+   "last": "2026-03-20",
+   "coverage": {
+    "n": 6,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 6,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 1104,
+   "sha": "0ad06b3ce1",
+   "country": "CONCACAF",
+   "name": "CONCACAF Champions Cup",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-IND-ISL": {
+   "matches": 4,
+   "first": "2026-03-19",
+   "last": "2026-03-21",
+   "coverage": {
+    "n": 4,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 4,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 812,
+   "sha": "ee48d1f63f",
+   "country": "Hindistan",
+   "name": "Indian Super League",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-RSA-1": {
+   "matches": 8,
+   "first": "2026-03-18",
+   "last": "2026-03-22",
+   "coverage": {
+    "n": 8,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 8,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 1402,
+   "sha": "3a0520610d",
+   "country": "Güney Afrika",
+   "name": "Premiership",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-URU-1": {
+   "matches": 16,
+   "first": "2026-03-20",
+   "last": "2026-03-26",
+   "coverage": {
+    "n": 16,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 16,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 2654,
+   "sha": "3bcee3f164",
+   "country": "Uruguay",
+   "name": "Primera División",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-USA-OC": {
+   "matches": 28,
+   "first": "2026-03-17",
+   "last": "2026-03-20",
+   "coverage": {
+    "n": 28,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 28,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 4684,
+   "sha": "e811a4eed2",
+   "country": "ABD",
+   "name": "US Open Cup",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-USA-USL": {
+   "matches": 13,
+   "first": "2026-03-21",
+   "last": "2026-03-25",
+   "coverage": {
+    "n": 13,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 13,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 2244,
+   "sha": "d46061b952",
+   "country": "ABD",
+   "name": "USL Championship",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-USA-USL1": {
+   "matches": 4,
+   "first": "2026-03-21",
+   "last": "2026-03-24",
+   "coverage": {
+    "n": 4,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 4,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 799,
+   "sha": "3d3a0c3a18",
+   "country": "ABD",
+   "name": "USL League One",
+   "source": "oddspapi",
+   "type": "supplement",
+   "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
+  },
+  "X-VEN-1": {
+   "matches": 8,
+   "first": "2026-03-17",
+   "last": "2026-03-21",
+   "coverage": {
+    "n": 8,
+    "pre1x2": 100.0,
+    "close1x2": 100.0,
+    "ht": 0.0,
+    "ft": 100.0,
+    "ou": 0.0,
+    "closeOU": 0.0,
+    "ah": 0.0,
+    "closeAH": 0.0
+   },
+   "seasons": {
+    "2025/26": {
+     "n": 8,
+     "pre1x2": 100.0,
+     "close1x2": 100.0,
+     "ht": 0.0,
+     "ft": 100.0,
+     "ou": 0.0,
+     "closeOU": 0.0,
+     "ah": 0.0,
+     "closeAH": 0.0
+    }
+   },
+   "bytes": 1407,
+   "sha": "ba9c89b173",
+   "country": "Venezuela",
+   "name": "Primera División",
    "source": "oddspapi",
    "type": "supplement",
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
@@ -24681,7 +25113,7 @@
   "cahA"
  ],
  "generated_at": "2027-01-02T06:02:07Z",
- "total_matches": 442336,
+ "total_matches": 442507,
  "last_run": {
   "added": 0,
   "dup": 17264,
