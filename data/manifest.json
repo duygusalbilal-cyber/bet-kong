@@ -24365,11 +24365,11 @@
    "source_url": "https://oddspapi.io/en/docs/get-historical-odds"
   },
   "X-ARG-COPA": {
-   "matches": 9,
+   "matches": 11,
    "first": "2026-01-18",
-   "last": "2026-02-18",
+   "last": "2026-02-26",
    "coverage": {
-    "n": 9,
+    "n": 11,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 0.0,
@@ -24381,7 +24381,7 @@
    },
    "seasons": {
     "2025/26": {
-     "n": 9,
+     "n": 11,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 0.0,
@@ -24392,8 +24392,8 @@
      "closeAH": 0.0
     }
    },
-   "bytes": 1598,
-   "sha": "a923776a32",
+   "bytes": 1930,
+   "sha": "a70d1c6cc3",
    "country": "Arjantin",
    "name": "Copa Argentina",
    "source": "oddspapi",
@@ -24681,7 +24681,7 @@
   "cahA"
  ],
  "generated_at": "2027-01-01T22:16:40Z",
- "total_matches": 442334,
+ "total_matches": 442336,
  "last_run": {
   "added": 0,
   "dup": 17264,
