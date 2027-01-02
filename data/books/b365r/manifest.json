@@ -206,17 +206,17 @@
    "sha": "56e599860c"
   },
   "E0": {
-   "matches": 325,
+   "matches": 326,
    "first": "2026-01-17",
-   "last": "2026-12-30",
+   "last": "2027-01-01",
    "coverage": {
-    "n": 325,
+    "n": 326,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 100.0,
     "ft": 100.0,
-    "ou": 75.7,
-    "closeOU": 75.7
+    "ou": 75.8,
+    "closeOU": 75.8
    },
    "seasons": {
     "2025/26": {
@@ -229,7 +229,7 @@
      "closeOU": 45.5
     },
     "2026/27": {
-     "n": 180,
+     "n": 181,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
@@ -243,8 +243,8 @@
    "source": "OddsPapi oran geçmişi + football-data sonuçları",
    "source_url": "https://oddspapi.io",
    "type": "main",
-   "bytes": 35764,
-   "sha": "30c3a54272"
+   "bytes": 35869,
+   "sha": "897c2a8812"
   },
   "T1": {
    "matches": 263,
@@ -329,17 +329,17 @@
    "sha": "13f57f40a5"
   },
   "E1": {
-   "matches": 449,
+   "matches": 460,
    "first": "2026-01-16",
-   "last": "2026-12-29",
+   "last": "2027-01-01",
    "coverage": {
-    "n": 449,
+    "n": 460,
     "pre1x2": 100.0,
     "close1x2": 100.0,
     "ht": 100.0,
     "ft": 100.0,
-    "ou": 75.3,
-    "closeOU": 75.3
+    "ou": 75.9,
+    "closeOU": 75.9
    },
    "seasons": {
     "2025/26": {
@@ -352,7 +352,7 @@
      "closeOU": 35.8
     },
     "2026/27": {
-     "n": 276,
+     "n": 287,
      "pre1x2": 100.0,
      "close1x2": 100.0,
      "ht": 100.0,
@@ -366,8 +366,8 @@
    "source": "OddsPapi oran geçmişi + football-data sonuçları",
    "source_url": "https://oddspapi.io",
    "type": "main",
-   "bytes": 48973,
-   "sha": "e6eedb0df8"
+   "bytes": 50164,
+   "sha": "5ea8ede6c6"
   },
   "N1": {
    "matches": 251,
@@ -968,13 +968,13 @@
   "cU"
  ],
  "schema": 3,
- "generated_at": "2027-01-02T00:11:31Z",
- "total_matches": 5764,
+ "generated_at": "2027-01-02T07:07:21Z",
+ "total_matches": 5776,
  "last_run": {
-  "added": 12,
+  "added": 0,
   "dup": 0,
   "files": 23,
-  "skipped_no_b365": 504,
+  "skipped_no_b365": 492,
   "queue": 0
  },
  "field_notes": {
